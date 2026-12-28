@@ -3401,10 +3401,12 @@ statusSearching:"搜索中…",
   fitSpacer();
 
   /* ---------- 探しもの案内: first-visit guide window ----------
-     Opens by itself only on the first visit (remembered in localStorage).
-     Minimize (_) or close (×) leaves a taskbar-style button above the
-     paint dock; tapping it reopens the window. No overlay, so the page
-     behind it keeps scrolling. */
+     Opens by itself only on the first visit, at the moment the visitor
+     scrolls down to the games section (#games entering the viewport).
+     Until then only the taskbar-style button sits above the paint dock;
+     opening the window from that button cancels the automatic opening,
+     so it never pops up twice. Minimize (_) or close (×) returns to the
+     button. No overlay, so the page behind it keeps scrolling. */
   var guidePop = document.getElementById("guidePop");
   var guideBody = document.getElementById("guideBody");
   var guideBarBtn = document.getElementById("guideBarBtn");
@@ -3467,9 +3469,38 @@ statusSearching:"搜索中…",
     guidePop.hidden = !open;
     guideBarBtn.hidden = open;
   }
+  /* the automatic opening fires at most once, and only until the
+     visitor opens the window themselves from the taskbar button */
+  var guideAutoDone = false;
+  var guideObserver = null;
+  function markGuideSeen(){
+    try{ window.localStorage.setItem(GUIDE_KEY, "1"); }catch(e){}
+  }
+  function cancelGuideAuto(){
+    guideAutoDone = true;
+    if(guideObserver){ guideObserver.disconnect(); guideObserver = null; }
+    window.removeEventListener("scroll", guideScrollCheck);
+  }
+  function openGuideAuto(){
+    if(guideAutoDone) return;
+    cancelGuideAuto();
+    markGuideSeen();
+    if(guidePop.hidden) setGuideOpen(true);
+  }
+  /* fallback for browsers without IntersectionObserver: the games
+     section counts as reached once its top crosses 60% of the
+     viewport height, matching the observer's rootMargin below */
+  function guideScrollCheck(){
+    var games = document.getElementById("games");
+    if(games && games.getBoundingClientRect().top <= window.innerHeight * 0.6){
+      openGuideAuto();
+    }
+  }
   document.getElementById("guideMin").addEventListener("click", function(){ setGuideOpen(false); });
   document.getElementById("guideClose").addEventListener("click", function(){ setGuideOpen(false); });
   guideBarBtn.addEventListener("click", function(){
+    cancelGuideAuto();
+    markGuideSeen();
     setGuideOpen(true);
     guidePop.focus({ preventScroll:true });
   });
@@ -3479,12 +3510,27 @@ statusSearching:"搜索中…",
   renderGuide();
   var guideSeen = false;
   try{ guideSeen = !!window.localStorage.getItem(GUIDE_KEY); }catch(e){}
+  /* start minimized to the taskbar button either way; on a first visit
+     the window opens by itself when the games section scrolls into
+     view (its top reaching 60% of the viewport height). The seen flag
+     is only set once the window has actually opened, so a first visit
+     that never reaches the games still gets the guide next time. */
+  setGuideOpen(false);
   if(guideSeen){
-    setGuideOpen(false);
+    guideAutoDone = true;
   } else {
-    try{ window.localStorage.setItem(GUIDE_KEY, "1"); }catch(e){}
-    setGuideOpen(false);
-    setTimeout(function(){ setGuideOpen(true); }, reduced ? 0 : 700);
+    var gamesSection = document.getElementById("games");
+    if(gamesSection && window.IntersectionObserver){
+      guideObserver = new IntersectionObserver(function(entries){
+        for(var i = 0; i < entries.length; i++){
+          if(entries[i].isIntersecting){ openGuideAuto(); break; }
+        }
+      }, { rootMargin:"0px 0px -40% 0px", threshold:0 });
+      guideObserver.observe(gamesSection);
+    } else if(gamesSection){
+      window.addEventListener("scroll", guideScrollCheck, { passive:true });
+      guideScrollCheck();
+    }
   }
 
   /* ---------- translation tab bar: switch the whole site ---------- */
