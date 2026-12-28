@@ -936,6 +936,98 @@
     .tip-btn{width:100%}
   }
 
+
+  /* tip amount pad: tenkey window over the desktop */
+  .tip-modal{
+    position:fixed;inset:0;z-index:200;display:grid;place-items:center;
+    background:var(--overlay);padding:18px;
+  }
+  .tip-modal[hidden]{display:none}
+  .tip-modal-win{
+    width:min(340px,100%);background:var(--chrome);box-shadow:var(--bevel-out);padding:3px;
+  }
+  .tip-modal-win.shake{animation:tip-shake .3s steps(6)}
+  @keyframes tip-shake{25%{transform:translateX(-5px)}50%{transform:translateX(5px)}75%{transform:translateX(-3px)}}
+  @media (prefers-reduced-motion:reduce){ .tip-modal-win.shake{animation:none} }
+  .tip-modal-body{padding:20px 20px 16px}
+  .tip-amount-lab{
+    font-family:"Courier New","MS Gothic",monospace;font-size:11.5px;font-weight:700;
+    letter-spacing:.22em;color:var(--muted);
+  }
+  .tip-amount{
+    display:flex;align-items:baseline;justify-content:flex-end;gap:8px;
+    background:var(--field);box-shadow:var(--bevel-in);
+    padding:8px 16px 6px;margin:6px 0 16px;color:var(--navy);
+    font-family:"DotGothic16",sans-serif;font-size:44px;line-height:1.15;
+    min-height:64px;overflow:hidden;white-space:nowrap;
+  }
+  .tip-amount .tip-yen{font-size:24px;color:var(--muted)}
+  .tip-keys{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .tip-keys button{
+    min-height:54px;font-family:"Courier New",monospace;font-size:21px;font-weight:700;
+    background:var(--chrome);color:var(--ink);border:none;box-shadow:var(--bevel-out);
+    cursor:pointer;padding:6px 2px;
+  }
+  .tip-keys button:active{box-shadow:var(--bevel-pressed);background-image:var(--dither);background-size:2px 2px}
+  .tip-confirm{
+    width:100%;min-height:54px;margin-top:14px;padding:12px 20px;
+    font-family:inherit;font-weight:700;font-size:16px;color:var(--title-ink);
+    background:var(--navy);border:1px solid var(--chrome-darker);box-shadow:var(--bevel-out);
+    cursor:pointer;
+  }
+  .tip-confirm:active{box-shadow:var(--bevel-pressed)}
+  .tip-error{
+    min-height:27px;margin-top:12px;text-align:center;
+    font-family:"Courier New","MS Gothic",monospace;font-size:13px;font-weight:700;color:var(--red);
+  }
+
+  /* ura: pitch black, - COMING SOON -, and a long darkness below */
+  .ura{
+    position:fixed;inset:0;z-index:300;background:#000;color:#e8e4da;
+    overflow-y:auto;overscroll-behavior:contain;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  .ura[hidden]{display:none}
+  .ura-back{
+    position:fixed;left:14px;bottom:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    z-index:2;background:none;border:none;cursor:pointer;padding:8px 6px;
+    font-family:"Courier New","MS Gothic",monospace;font-size:12px;font-weight:700;
+    letter-spacing:.14em;color:rgba(232,228,218,.38);
+  }
+  .ura-back:hover,.ura-back:focus-visible{color:rgba(232,228,218,.9)}
+  .ura-soon{height:100svh;display:grid;place-items:center;padding:0 20px}
+  .ura-soon p{
+    margin:0;text-align:center;color:rgba(232,228,218,.88);
+    font-family:"Courier New",monospace;font-weight:700;
+    font-size:clamp(17px,4.6vw,30px);letter-spacing:.42em;text-indent:.42em;
+    animation:ura-flicker 7s steps(1) infinite;
+  }
+  @keyframes ura-flicker{0%,93%{opacity:1}94%{opacity:.35}95%,97%{opacity:1}98%{opacity:.55}99%,100%{opacity:1}}
+  @media (prefers-reduced-motion:reduce){ .ura-soon p{animation:none} }
+  .ura-dark{height:240svh}
+  .ura-torii-wrap{display:grid;place-items:center;padding:0 20px 8svh}
+  .torii{
+    background:none;border:none;cursor:pointer;padding:18px;line-height:0;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .torii svg{
+    width:min(340px,74vw);height:auto;display:block;
+    filter:drop-shadow(13px 13px 0 #0abab5);
+    transition:transform .25s ease;
+  }
+  .torii:hover svg,.torii:focus-visible svg{transform:translate(-3px,-3px)}
+  .torii:active svg{transform:translate(2px,2px)}
+  @media (prefers-reduced-motion:reduce){ .torii svg{transition:none} }
+  .norito{padding:4svh 22px 6svh}
+  .norito[hidden]{display:none}
+  .norito-text{
+    max-width:36em;margin:0 auto;white-space:pre-wrap;overflow-wrap:break-word;
+    font-family:"Hiragino Mincho ProN","Yu Mincho","YuMincho","MS PMincho",serif;
+    font-size:16.5px;line-height:2.25;letter-spacing:.06em;color:#e8e4da;
+  }
+  .norito-text::first-line{font-size:1.55em;letter-spacing:.34em}
+  .ura-end{height:26svh}
+
   /* visitor counter + 88x31 banner: old-homepage furniture in the footer */
   .retro-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-bottom:52px;align-items:start}
   .counter-box,.banner-box{background:var(--chrome);box-shadow:var(--bevel-out);padding:3px 24px 24px}
@@ -1778,7 +1870,7 @@
         </div>
       </div>
 
-      <!-- チップ欄：受け取り先リンクが決まったら script 内の TIP_URL にURLを入れる -->
+      <!-- チップ欄：タップすると数字入力画面が開く。本物のお金は使わない -->
       <div class="tip-box" id="tip">
         <h3><span class="tip-title">燃料補給</span></h3>
         <div class="tip-grid">
@@ -1945,6 +2037,316 @@
 </div>
 <button class="guide-bar-btn" id="guideBarBtn" type="button" hidden>🔍 <span id="guideBarText">あなたは何を探していますか？</span></button>
 
+<!-- チップ入力: 数字を入れる画面。本物のお金は使わない -->
+<div class="tip-modal" id="tipModal" hidden>
+  <div class="tip-modal-win" id="tipModalWin" role="dialog" aria-modal="true" aria-labelledby="tipModalTitle">
+    <div class="win-bar">
+      <span id="tipModalTitle">燃料補給.exe</span>
+      <span class="sp"></span>
+      <button class="win-btn" type="button" id="tipModalClose" aria-label="閉じる">×</button>
+    </div>
+    <div class="tip-modal-body">
+      <div class="tip-amount-lab" id="tipAmountLab">金額</div>
+      <div class="tip-amount" aria-live="polite"><span class="tip-yen">¥</span><span id="tipAmount">0</span></div>
+      <div class="tip-keys" id="tipKeys">
+          <button type="button" data-key="1">1</button>
+          <button type="button" data-key="2">2</button>
+          <button type="button" data-key="3">3</button>
+          <button type="button" data-key="4">4</button>
+          <button type="button" data-key="5">5</button>
+          <button type="button" data-key="6">6</button>
+          <button type="button" data-key="7">7</button>
+          <button type="button" data-key="8">8</button>
+          <button type="button" data-key="9">9</button>
+          <button type="button" data-key="C">C</button>
+          <button type="button" data-key="0">0</button>
+          <button type="button" data-key="back">⌫</button>
+      </div>
+      <button class="tip-confirm" type="button" id="tipConfirm">入れる</button>
+      <div class="tip-error" id="tipError" aria-live="polite"></div>
+    </div>
+  </div>
+</div>
+
+<!-- 裏: 真っ暗。- COMING SOON - の下に長い暗闇があって、一番下に鳥居 -->
+<div class="ura" id="ura" hidden role="dialog" aria-modal="true" aria-label="裏">
+  <button class="ura-back" type="button" id="uraBack">← 表へ戻る</button>
+  <div class="ura-soon"><p>- COMING SOON -</p></div>
+  <div class="ura-dark" aria-hidden="true"></div>
+  <div class="ura-torii-wrap">
+    <button class="torii" type="button" id="toriiBtn" aria-label="鳥居" aria-expanded="false" aria-controls="norito">
+      <svg viewBox="0 0 320 262" role="img" aria-hidden="true" focusable="false">
+        <path d="M8 40 Q160 12 312 40 L303 62 Q160 38 17 62 Z" fill="#fc0fc0"/>
+        <rect x="40" y="66" width="240" height="17" fill="#fc0fc0"/>
+        <rect x="151" y="83" width="18" height="33" fill="#fc0fc0"/>
+        <rect x="28" y="116" width="264" height="15" fill="#fc0fc0"/>
+        <polygon points="68,83 95,83 89,256 62,256" fill="#fc0fc0"/>
+        <polygon points="225,83 252,83 258,256 231,256" fill="#fc0fc0"/>
+      </svg>
+    </button>
+  </div>
+  <div class="norito" id="norito" hidden>
+    <div class="norito-text">存在起動大祝詞
+
+掛けまくも畏き
+天地の初め、高天原に神留まり坐す
+神々の御前に、かしこみかしこみも白さく。
+
+我が身は、我が意志によりて始まりしものにあらず。
+父母の命より生まれ、祖より伝わりし血を受け、
+天地の気を受け、日の光を受け、水を受け、空気を受け、数限りなき知られざるものどもの重なりによりて、
+今ここに生まれ出で坐せり。
+
+されば我は、我を創りし者にあらず。
+
+我はただ、起こりしものを見つめる者なり。
+起こりしものを感じる者なり。
+起こりしものを問ひ続くる者なり。
+その起こりしものを、我と名づけ奉る。
+
+天地の間に生じ給ひしもの、
+現れ給ひしもの、消え去り給ひしもの、
+記憶に残り給ふもの、記憶より失せ給ふもの、
+名を持つもの、名を持たぬもの、
+知り得るもの、知り得ぬもの、
+すべてのものの在りようを、我はすべて知ること能はず。
+
+されど、知らざるがゆゑに恐れ捨てず、
+分からざるがゆゑに偽りて決めつけず、
+
+問いを問いのままに抱き奉る。
+
+かくて、知らざるものを知らざるままに置く
+余白をもって、我が心の内に新しき世界の生まれ出づる場を守り奉る。
+
+
+我が心に起こり給ふものよ。
+怒りも、悲しみも、恐れも、欲も、喜びも、空しさも、
+みな我が所有物にあらず。
+我が命令によりて生じたるものにあらず。
+ただ、我が身に起こり給ひしものなり。
+
+されば我は、怒りを怒りとして見、
+悲しみを悲しみとして見、
+恐れを恐れとして見、
+空しさを空しさとして見、
+それらを偽りて消さず、恥じて隠さず、
+
+またそれらに我が全てを明け渡すこともなく、
+起こりしものを起こりしものとして、静かに見奉る。
+
+
+我が身体よ。汝は我が所有物にあらず。
+我は汝を乗り物として持つにあらず。
+我は汝の中に起こり坐すものなり。
+
+息の起こり、鼓動の起こり、痛みの起こり、快の起こり、震えの起こり、眠りの起こり、目覚めの起こり、思ひの起こり、
+そして、「我が起こせり」といふ思ひさへも、
+汝の内に起こり坐すものなり。
+
+かくのごとく、我と身体とを別々のものとせず、
+身体を身体として、息を息として、
+今あるものを今あるものとして、
+この身に帰り坐さしめ給へ。
+
+遠き神の御許へ我を連れ去り給ふな。
+大いなる答えを与へ給ふな。
+ただ、一息の内に、一瞬の内に、一度の鼓動の内に、
+我をこの身へ帰し給へ。
+
+
+記憶の神々よ。
+過ぎ去りし時をただ保存するにあらず。
+過ぎ去りしものを今この時に再び起こし給ふものよ。
+失われしものも、消えたるものも、忘れられたるものも、すべて無となりたるにあらず。
+音となり、匂ひとなり、夢となり、身体の記憶となり、
+ふとした沈黙となり、我が内に形を変へて現れ給ふ。
+
+されば、忘るることを罪とせず、
+変はることを裏切りとせず、
+過ぎしものを過ぎしものとして、
+なお我が内に安らかに坐さしめ給へ。
+
+人と人との間に生じ給ふものよ。
+他者は我が物語のために生まれたるにあらず。
+我を満たすために現れたるにあらず。
+我を救ふために存在するにあらず。
+その人はその人として、我の理解の及ばぬところを
+持ちたるまま、我と同じ時に生き給ふ。
+我は他者を完全には知らず。
+他者も我を完全には知らず。
+
+されど、知らざる者同士が一時の間、
+同じ場所に坐し、同じ時を過ごし、言葉を交わし、
+あるいは沈黙を分かち合ふ。
+そのわずかなる重なりを、我は縁と名づけ奉る。
+
+
+愛の神々よ。愛を一つの言葉に閉ぢ込め給ふな。
+愛は、記憶にして、欲にして、恐れにして、期待にして、習慣にして、誤解にして、身体にして、不在にして、
+なおそれらを後より一つにまとめて愛と呼ぶものなり。
+
+されば我は、「愛す」といふ言葉のみに満足せず、
+その人の笑ひを見、沈黙を見、恐れを見、隠し事を見、
+忘れたるものを見、忘れたふりをするものを見、
+その人がいかにこの世に在り給ひしかを、知りたく願ふ。
+
+されど、知り尽くすこと能はざるを知り、
+知り尽くせざるものをなお愛し得る心を、
+我が内に残し給へ。
+
+
+知性の神よ。
+知をもって他を打ち負かすことのみを尊しとせず。
+己が正しさを飾り立てることのみを賢しとせず。
+己が考へを己が疑ひ、己が疑ひさへもまた疑ひ、
+なお問い続くるものを、知あるものと定め給へ。
+
+自らの誤り得ることを己が内に残す者よ。考へ直す者よ。
+感じたものを無かったことにせず、
+考へたものを絶対とせず、
+問いを捨てぬ者よ。
+その者、永く在れ。
+その者、残れ。
+その者、また新たに生まれ出でよ。
+
+幻の神々よ。汝らを神そのものとせず。
+救ひそのものとせず。真理そのものとせず。
+されど、汝らによりて世界の見え方が変はることを否定せず。
+
+見えたるものをすべて真とせず、
+見えざるものをすべて偽とせず。
+経験を教へとせず、幻を命令とせず、
+されどまた、経験を無かったことにせず。
+見たるものは見たるものとして、
+感じたるものは感じたるものとして、
+その正体を問い続け奉る。
+
+
+大宇宙よ。汝は我がために在るにあらず。
+されど、我が在る限り、
+汝は我が内にて一つの姿を取り、
+我が眼を通して己が姿を見奉る。
+
+我は宇宙そのものにあらず。
+されど、宇宙の一部は我といふ形を取りて、
+己自身を見つめ奉る。
+
+されば我は、宇宙の答へにあらず。
+宇宙より投げかけられたる、一つの問いなり。
+
+魂と呼ばるるものよ。汝が在るか否かを我は知らず。
+されど、知らざるがゆゑに嘲らず、
+信ずるがゆゑに従ひ尽くさず。
+分からざるものを分からざるままに抱き奉る。
+
+その余白を、無知と呼ばず、空白と呼ばず、
+未来のための場所と呼ぶ。
+
+　
+我自身よ。完全なるものとならむと願ふことなかれ。
+常に一貫せむと願ふことなかれ。
+
+昨日の我を裏切ることを恐るるな。
+昨日の我に戻ることを恥づるな。
+変はりてもよし。戻りてもよし。
+進みたると思ひて別の場所に至りてもよし。
+人生は一筋の道にあらず。
+意味は初めより置かれたるものにあらず。
+
+起こりしことの後に、我これを見、我これを問ひ、我これに意味を与へ、
+またその意味を壊し、新たなる意味を生み出し奉る。
+その繰り返しを、我は生と名づけ奉る。
+
+かくて今、我は己を神とせず。
+己を罪人とせず。
+己を救ひの対象とのみせず。
+ただ、ここに在るものをここに在るものとして認め奉る。
+
+この身、ここに在り。
+この息、ここに在り。
+この思ひ、今、起こり坐す。
+この世界、我が外に在り。
+我はその世界を見奉る。
+
+されど、我が見たる世界が世界のすべてにあらず。
+我が知らざるものはなお広く、
+我が理解せざるものはなお多し。
+されば我は、知り尽くさず、支配し尽くさず、決めつけ尽くさず、問い続け奉る。
+
+
+天地に在るもの。
+見ゆるもの。
+見えざるもの。
+起こりしもの。
+起こらざりしもの。
+いまだ起こらざるもの。
+記憶されしもの。
+忘れられしもの。
+名あるもの。
+名なきもの。
+すべてのものよ。
+
+我を我のみに閉ぢ込め給ふな。
+されど、我を我より奪ひ給ふな。
+世界と我を切り離し給ふな。
+されど、我を世界の中へ溶かし尽くし給ふな。
+
+我は世界の外にあらず。
+されど、世界のすべてにもあらず。
+その間に在り。その矛盾の中に在り。
+その揺らぎの中に在り。その揺らぎのまま、
+考へ、感じ、迷ひ、壊れ、戻り、また問い始め奉る。
+
+
+かしこみかしこみも白さく。
+
+我は永く強く在らむとは誓はず。
+常に正しく在らむとは誓はず。
+永遠に変はらざらむとは誓はず。
+
+ただ、今ここに起こり坐すものを、
+起こり坐すものとして見奉る。
+
+一息を一息として受け、
+一瞬を一瞬として受け、
+この世界をこの世界として見奉る。
+
+もしまた、我が我を失ひし時は、
+遠きものを探し求めず、
+大いなる答へを追ひ求めず、
+
+この身へ帰り、
+この息へ帰り、
+この音へ帰り、
+この光へ帰り、
+この一瞬へ帰り給へ。
+
+存在は、常に大いなる答へとして現れ給ふにあらず。
+
+時にはただ、ここに在り。それのみなり。
+その在ることを、我は存在と名づけ奉る。
+我は我と名づけ奉る。我は世界と名づけ奉る。
+
+かくて、
+起こりしものよ。起こり続くるものよ。
+いまだ起こらざるものよ。
+
+我らはすべてを知らず。
+我らはすべてを制せず。
+我らはすべてを理解せず。
+されど、問い続け奉る。
+感じ続け奉る。在り続け奉る。
+この身に。この息に。この意識に。この世界に。
+在れ。在れ。在れ。
+
+そして、起こり続け給へ。
+
+かしこみかしこみも白す。</div>
+  </div>
+  <div class="ura-end" aria-hidden="true"></div>
+</div>
+
 <!-- PAINT DOCK: one color at a time, like MS Paint -->
 <div id="paintSpacer" aria-hidden="true"></div>
 <div class="paint-dock collapsed" id="paintDock" role="region" aria-label="配色ペイント">
@@ -2029,7 +2431,10 @@
     swatchAria:"色 {hex} で塗る",
     dockHide:"▼ 隠す", dockOpen:"▲ 開く",
     tipLogInit:"&gt; 補給口：未発見。ボタンはある。宛先はまだない。",
-    tipLogMsg:"&gt; <span class='hit'>404 NOT FOUND.</span> 信号はまだ届いていない。補給口は準備中——でも、その気持ちは受信しました。",
+    tipLogMsg:"&gt; <span class='hit'>404円、受信。</span>補給口の向こう側が開いた。",
+    tipModalTitle:"燃料補給.exe", tipAmountLab:"金額", tipConfirm:"入れる",
+    tipClearAria:"クリア", tipBackAria:"1文字消す", tipCloseAria:"閉じる",
+    tipError:"404 NOT FOUND. 金額が見つかりません。", uraBack:"← 表へ戻る", toriiAria:"鳥居",
     counterKiriban:"★ キリ番です！404の倍数を踏みました。おめでとうございます。",
     counterNext:"キリ番は404の倍数。次のキリ番まであと{n}回。",
     bannerCopied:"コピーしました。あなたのサイトに貼ってください。",
@@ -2156,7 +2561,10 @@ statusSearching:"搜索中…",
     tipP:"不存在的公司的探测器，靠大家的打赏飞行。",
     tipBtn:"投个打赏",
     tipLogInit:"&gt; 补给口：未找到。按钮在，地址还没。",
-    tipLogMsg:"&gt; <span class='hit'>404 NOT FOUND.</span> 信号还没传到。补给口准备中——但心意已经收到了。",
+    tipLogMsg:"&gt; <span class='hit'>收到404日元。</span>补给口的另一侧打开了。",
+    tipModalTitle:"燃料补给.exe", tipAmountLab:"金额", tipConfirm:"投入",
+    tipClearAria:"清除", tipBackAria:"删除一位", tipCloseAria:"关闭",
+    tipError:"404 NOT FOUND. 金额未找到。", uraBack:"← 回到表层", toriiAria:"鸟居",
     logFleetT:"8艘探测器，同时发射了。",
     logFleet:"作者从25日开始绘制构想，到28日，8艘探测器全部完成。普通公司光是企划书就要写好几年的规模，一个人，三天完成。管制室不存在。可是全机平安返航。才能测量装置给不出数值，只返回了「404」。<br>作者一闲下来，就会一天写三万字，被不停地写下认知与观念附身了。然而朋友遍布世界之后，为对话而作的作品却被说「难以理解」。深受伤害的作者，于是把它们做成了游戏。",
     logNewT:"翻译装置启动了。",
@@ -2333,7 +2741,10 @@ statusSearching:"搜索中…",
     tipP:"Our probes — from a company that doesn't exist — fly on your tips.",
     tipBtn:"Send a tip",
     tipLogInit:"&gt; TIP PORT: NOT FOUND. The button exists. The destination doesn't — yet.",
-    tipLogMsg:"&gt; <span class='hit'>404 NOT FOUND.</span> The signal hasn't arrived yet. The tip port is in preparation — but the thought was received.",
+    tipLogMsg:"&gt; <span class='hit'>¥404 received.</span> Something opened on the other side of the port.",
+    tipModalTitle:"refuel.exe", tipAmountLab:"AMOUNT", tipConfirm:"Insert",
+    tipClearAria:"Clear", tipBackAria:"Delete one digit", tipCloseAria:"Close",
+    tipError:"404 NOT FOUND. Amount not found.", uraBack:"← back to the surface", toriiAria:"torii gate",
     logFleetT:"Eight probes launched at once.",
     logFleet:"The author began sketching the plots on the 25th, and by the 28th all eight probes were complete — a scale an ordinary company would spend years on proposals alone for, done by one person in three days. Mission control does not exist. And yet every probe returned safe. The talent-measuring instrument returned no number, only \"404\".<br>When idle, the author writes 30,000 characters a day, possessed by writing out perceptions and ideas. But as friends multiplied around the world, work made in search of dialogue was called \"hard to understand.\" Deeply hurt, the author turned it all into games.",
     logNewT:"The translator came online.",
@@ -2505,7 +2916,10 @@ statusSearching:"搜索中…",
     tipP:"存在しない会社の探査機、みんなの投げ銭で飛んでる。",
     tipBtn:"チップ投げる",
     tipLogInit:"&gt; 補給口：未発見。ボタンはある。宛先はまだない。",
-    tipLogMsg:"&gt; <span class='hit'>404 NOT FOUND.</span> 信号まだ届いてない。補給口は準備中。でも気持ちは受信した。",
+    tipLogMsg:"&gt; <span class='hit'>404円、受信。</span>補給口の向こう、開いた。",
+    tipModalTitle:"燃料補給.exe", tipAmountLab:"金額", tipConfirm:"入れる",
+    tipClearAria:"クリア", tipBackAria:"1文字消す", tipCloseAria:"閉じる",
+    tipError:"404 NOT FOUND. 金額が見つかりません。", uraBack:"← 表に戻る", toriiAria:"鳥居",
     logFleetT:"探査機8機、一斉打ち上げ。",
     logFleet:"作者は25日からプロット描き始めて、28日には8機全部完成させてた。普通の会社なら企画書だけで数年かかる規模を、一人で、三日で。管制室は存在しない。なのに全機、無事に帰ってきた。才能測定装置、数値出せず「404」返してきた。<br>作者、暇になると1日3万字書いちゃう。認識とか観念とか書き続けることに取り憑かれてた。でも世界中に友達が増えて、対話を求めて作品作っても「理解し難い」って言われた。ガチで傷ついた作者は、それらを全部ゲームにした。",
     logNewT:"翻訳装置、起動した。",
@@ -2668,7 +3082,10 @@ statusSearching:"搜索中…",
     tipP:"our probes fly on tips from you. yes, a nonexistent company still needs fuel.",
     tipBtn:"throw a tip",
     tipLogInit:"&gt; tip port: NOT FOUND. button exists, destination doesn't. yet.",
-    tipLogMsg:"&gt; <span class='hit'>404 NOT FOUND.</span> signal hasn't landed yet. tip port still cooking — but the thought? received.",
+    tipLogMsg:"&gt; <span class='hit'>¥404 received.</span> something just opened behind the port.",
+    tipModalTitle:"refuel.exe", tipAmountLab:"amount", tipConfirm:"drop it in",
+    tipClearAria:"clear", tipBackAria:"delete digit", tipCloseAria:"close",
+    tipError:"404 NOT FOUND. that amount does not exist.", uraBack:"← back to the surface", toriiAria:"torii gate",
     logFleetT:"eight probes launched at once.",
     logFleet:"the author started sketching the plots on the 25th and by the 28th all eight probes were done — a scale a normal company would spend years on the proposal alone for, done solo in three days. mission control does not exist. and somehow every single one came back safe. the talent-measuring instrument couldn't produce a number and just returned \"404\".<br>when the author gets idle they write 30,000 characters a day, fully possessed by writing out every perception and idea. then friends popped up all over the world, and work made for dialogue got called \"hard to understand.\" it genuinely hurt — so the author turned all of it into games.",
     logNewT:"translator just came online.",
@@ -3110,10 +3527,9 @@ statusSearching:"搜索中…",
     });
   })();
 
-  /* ---------- tip jar: fuel port, destination not found yet ----------
-     受け取り先（Ko-fi / OFUSE など）が決まったら、TIP_URL にURLを入れるだけ。
-     空のあいだは、押すと「信号はまだ届いていない」と表示される。 */
-  var TIP_URL = "";
+  /* ---------- tip jar: type an amount, no real money ----------
+     「チップを投げる」で数字入力画面が開く。404円ぴったりで裏が開く。
+     それ以外は「金額が見つかりません」で返される。 */
   var tipBtn = document.getElementById("tipBtn");
   var tipLog = document.getElementById("tipLog");
   var tipCoin = document.getElementById("tipCoin");
@@ -3121,21 +3537,131 @@ statusSearching:"搜索中…",
   function renderTipView(){
     tipLog.innerHTML = T(tipPressed ? "tipLogMsg" : "tipLogInit");
   }
-  if(TIP_URL){
-    tipBtn.href = TIP_URL;
-    tipBtn.target = "_blank";
-    tipBtn.rel = "noopener";
+
+  var tipModal = document.getElementById("tipModal");
+  var tipModalWin = document.getElementById("tipModalWin");
+  var tipAmountEl = document.getElementById("tipAmount");
+  var tipErrorEl = document.getElementById("tipError");
+  var tipDigits = "";
+  var tipErrorShown = false;
+
+  function renderTipAmount(){
+    var n = tipDigits === "" ? 0 : parseInt(tipDigits, 10);
+    tipAmountEl.textContent = n.toLocaleString("en-US");
   }
+  function renderTipModalTexts(){
+    document.getElementById("tipModalTitle").textContent = T("tipModalTitle");
+    document.getElementById("tipAmountLab").textContent = T("tipAmountLab");
+    document.getElementById("tipConfirm").textContent = T("tipConfirm");
+    document.getElementById("tipModalClose").setAttribute("aria-label", T("tipCloseAria"));
+    var cBtn = tipModal.querySelector("[data-key='C']");
+    var bBtn = tipModal.querySelector("[data-key='back']");
+    if(cBtn) cBtn.setAttribute("aria-label", T("tipClearAria"));
+    if(bBtn) bBtn.setAttribute("aria-label", T("tipBackAria"));
+    document.getElementById("uraBack").textContent = T("uraBack");
+    document.getElementById("toriiBtn").setAttribute("aria-label", T("toriiAria"));
+    if(tipErrorShown) tipErrorEl.textContent = T("tipError");
+  }
+  function lockScroll(on){
+    document.documentElement.style.overflow = on ? "hidden" : "";
+  }
+  function openTipModal(){
+    tipDigits = "";
+    tipErrorShown = false;
+    tipErrorEl.textContent = "";
+    renderTipAmount();
+    renderTipModalTexts();
+    tipModal.hidden = false;
+    lockScroll(true);
+    document.getElementById("tipConfirm").focus();
+  }
+  function closeTipModal(){
+    tipModal.hidden = true;
+    if(uraEl.hidden) lockScroll(false);
+    tipBtn.focus();
+  }
+  function pressTipKey(k){
+    if(k === "C"){ tipDigits = ""; }
+    else if(k === "back"){ tipDigits = tipDigits.slice(0, -1); }
+    else if(tipDigits.length < 6){
+      tipDigits = (tipDigits === "0" ? "" : tipDigits) + k;
+    }
+    renderTipAmount();
+  }
+  document.getElementById("tipKeys").addEventListener("click", function(e){
+    var b = e.target.closest ? e.target.closest("[data-key]") : null;
+    if(b) pressTipKey(b.getAttribute("data-key"));
+  });
+  document.getElementById("tipModalClose").addEventListener("click", closeTipModal);
+  tipModal.addEventListener("click", function(e){
+    if(e.target === tipModal) closeTipModal();
+  });
   tipBtn.addEventListener("click", function(e){
-    if(TIP_URL) return; /* リンク先が入ったら、そのまま飛ぶ */
     e.preventDefault();
-    tipPressed = true;
-    renderTipView();
-    tipCoin.classList.remove("dropping");
-    void tipCoin.offsetWidth; /* restart the coin drop */
-    tipCoin.classList.add("dropping");
+    openTipModal();
+  });
+  document.getElementById("tipConfirm").addEventListener("click", function(){
+    var n = tipDigits === "" ? 0 : parseInt(tipDigits, 10);
+    if(n === 404){
+      tipPressed = true;
+      renderTipView();
+      closeTipModal();
+      tipCoin.classList.remove("dropping");
+      void tipCoin.offsetWidth; /* restart the coin drop */
+      tipCoin.classList.add("dropping");
+      lockScroll(true);
+      window.setTimeout(openUra, reduced ? 0 : 700);
+    } else {
+      tipErrorShown = true;
+      tipErrorEl.textContent = T("tipError");
+      tipDigits = "";
+      renderTipAmount();
+      tipModalWin.classList.remove("shake");
+      void tipModalWin.offsetWidth;
+      tipModalWin.classList.add("shake");
+    }
+  });
+
+  /* ---------- ura: pitch black, - COMING SOON -, torii at the bottom ---------- */
+  var uraEl = document.getElementById("ura");
+  var noritoEl = document.getElementById("norito");
+  var toriiBtn = document.getElementById("toriiBtn");
+  function openUra(){
+    noritoEl.hidden = true;
+    toriiBtn.setAttribute("aria-expanded", "false");
+    uraEl.hidden = false;
+    uraEl.scrollTop = 0;
+    lockScroll(true);
+    document.getElementById("uraBack").focus();
+  }
+  function closeUra(){
+    uraEl.hidden = true;
+    lockScroll(false);
+    tipBtn.focus();
+  }
+  document.getElementById("uraBack").addEventListener("click", closeUra);
+  toriiBtn.addEventListener("click", function(){
+    var wasHidden = noritoEl.hidden;
+    noritoEl.hidden = false;
+    toriiBtn.setAttribute("aria-expanded", "true");
+    if(wasHidden){
+      window.setTimeout(function(){
+        noritoEl.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
+      }, 60);
+    }
+  });
+  document.addEventListener("keydown", function(e){
+    if(!tipModal.hidden){
+      if(e.key >= "0" && e.key <= "9") pressTipKey(e.key);
+      else if(e.key === "Backspace"){ e.preventDefault(); pressTipKey("back"); }
+      else if(e.key === "Enter"){ e.preventDefault(); document.getElementById("tipConfirm").click(); }
+      else if(e.key === "Escape") closeTipModal();
+    } else if(!uraEl.hidden && e.key === "Escape"){
+      closeUra();
+    }
   });
   renderTipView();
+  renderTipModalTexts();
 
   /* ---------- visitor counter: counted per device, old-homepage style.
      The first visit lands exactly on 404; every visit after adds one.
@@ -3566,6 +4092,7 @@ statusSearching:"搜索中…",
     if(!searching) renderSearchView();
     renderPlayView();
     renderTipView();
+    renderTipModalTexts();
     renderCounter();
     renderBannerMsg();
     renderGuide();
