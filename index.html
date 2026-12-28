@@ -270,7 +270,11 @@
   }
   .tagline{font-size:clamp(20px,3vw,28px);font-weight:700;line-height:1.55;margin:26px 0 0;max-width:22em;color:var(--hero-ink);text-shadow:var(--hero-soft-shadow)}
   .tagline-en{font-family:"Courier New",monospace;font-weight:700;font-size:13.5px;color:var(--hero-sub);margin:12px 0 0;text-shadow:var(--hero-soft-shadow)}
-  .hero-cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+  /* the two hero buttons were removed; their space stays blank on purpose,
+     at the height they occupied (one row, or two stacked rows on phones) */
+  .hero-cta{margin-top:34px;height:52.25px}
+  @media (max-width:450px){ html[lang="ja"] .hero-cta{height:118.5px} }
+  @media (max-width:410px){ html[lang="en"] .hero-cta{height:118.5px} }
   .btn{
     display:inline-flex;align-items:center;gap:9px;min-height:50px;padding:12px 24px;
     font-family:inherit;font-weight:700;font-size:15px;color:var(--ink);
@@ -1445,10 +1449,7 @@
         <h1>speculative<br /><span class="n404" id="hero404">404</span></h1>
         <p class="tagline">存在しないはずのものを、<br />探しにいくゲーム会社。</p>
         <p class="tagline-en">We make games about things that aren't supposed to exist.</p>
-        <div class="hero-cta">
-          <a class="btn" href="#games">遊べるゲームを見る ↓</a>
-          <a class="btn ghost" href="#play">404を探して遊ぶ →</a>
-        </div>
+        <div class="hero-cta" aria-hidden="true"></div>
       </div>
 
       <div class="window" role="group" aria-label="404エラーの検索窓">
@@ -2060,7 +2061,6 @@
 statusSearching:"搜索中…",
     heroErr:"ERROR 404 —— 但把它做成游戏",
     tagline:"一家去寻找<br />本不该存在之物的游戏公司。",
-    ctaGames:"去玩游戏 ↓", ctaPlay:"玩“找404” →",
     winTitle:"speculative404.exe — 无响应",
     winMin:"最小化", winMax:"最大化", winCloseBtn:"关闭",
     winP1:"您要找的页面不存在。",
@@ -2236,7 +2236,6 @@ statusSearching:"搜索中…",
     navGuide:"GUIDE",
     tagline:"A game studio that goes looking for things that aren't supposed to exist.",
     taglineSub:"存在しないはずのものを、探しにいくゲーム会社。",
-    ctaGames:"See the games ↓", ctaPlay:"Play Find the 404 →",
     winTitle:"speculative404.exe — not responding",
     winMin:"Minimize", winMax:"Maximize", winCloseBtn:"Close",
     winP1:"The page you're looking for could not be found.",
@@ -2415,7 +2414,6 @@ statusSearching:"搜索中…",
     statusSearching:"さがしてる…",
     heroErr:"ERROR 404 だけどゲームにする",
     tagline:"存在しないはずのものを<br />探しにいくゲーム会社。てかそれが仕事。",
-    ctaGames:"遊べるゲーム見る ↓", ctaPlay:"404探して遊ぶ →",
     winTitle:"speculative404.exe — 応答なし（がんばれ）",
     winMin:"ちっちゃく", winMax:"でっかく", winCloseBtn:"とじる",
     winP1:"探してるページ、なかった。",
@@ -2574,7 +2572,6 @@ statusSearching:"搜索中…",
     heroErr:"ERROR 404 — BUT MAKE IT A GAME",
     tagline:"we make games about stuff that isn't supposed to exist. that's literally the whole job.",
     taglineSub:"存在しないはずのものを、探しにいくゲーム会社。",
-    ctaGames:"peep the games ↓", ctaPlay:"go find the 404 →",
     winTitle:"speculative404.exe — not responding (iconic)",
     winMin:"minimize", winMax:"maximize", winCloseBtn:"close",
     winP1:"the page you're looking for? yeah, it's not here.",
@@ -2764,7 +2761,6 @@ statusSearching:"搜索中…",
     [".hero .err", "heroErr"],
     [".tagline", "tagline"],
     [".tagline-en", "taglineSub"],
-    [".hero-cta .btn", ["ctaGames","ctaPlay"]],
     [".win-bar > span:first-child", "winTitle"],
     ["[data-win]", ["winMin","winMax","winCloseBtn"], "aria-label"],
     [".win-body p", ["winP1"]],
