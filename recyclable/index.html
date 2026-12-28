@@ -88,7 +88,7 @@ h1.title .q{color:var(--green)}
 .btn.red{background:transparent;color:var(--red);border:1px solid var(--red)}
 .btn:active{transform:translateY(1px)}
 .note{font-size:11.5px;color:var(--dim);line-height:1.8;margin:12px 2px}
-.produced{text-align:center;color:var(--dim);font-size:11px;letter-spacing:.24em;margin:26px 0 0}
+.produced{text-align:center;color:var(--dim);font-size:11px;letter-spacing:.24em;margin:26px 0 0}.produced a{color:inherit;text-decoration:underline;text-underline-offset:3px}
 .barcode{height:34px;margin:14px auto 4px;width:190px;
   background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 5px,var(--ink) 5px 6px,transparent 6px 10px,var(--ink) 10px 13px,transparent 13px 15px);opacity:.75}
 /* dashboard */
@@ -1907,7 +1907,7 @@ function endingHTML(){
     +'<button class="btn ghost" onclick="openTutorial(\'game\')">'+esc(tutData().review)+'</button>'
     +'<button class="btn" onclick="restart()">'+esc(u.restart)+'</button>'
     +'<button class="btn ghost" onclick="goTitle()">'+esc(u.toTitle)+'</button>'
-    +'<p class="produced">PRODUCED BY SPECULATIVE404.</p>';
+    +'<p class="produced"><a href="https://speculative404.github.io/" target="_blank" rel="noopener">PRODUCED BY SPECULATIVE404.</a></p>';
 }
 function titleHTML(){
   var u=L();
@@ -1931,7 +1931,7 @@ function titleHTML(){
     +'<button class="btn ghost" onclick="showView(\'howto\')">'+esc(u.howto)+'</button>'
     +'<button class="btn ghost" onclick="showView(\'endings\')">'+esc(u.endings)+'（'+(S?S.endingsGot.length:0)+' / 9）</button>'
     +'<p class="note">'+esc(u.saveNote)+'</p><p class="note">'+esc(u.fictional)+'</p>'
-    +'<div class="barcode"></div><p class="produced">PRODUCED BY SPECULATIVE404.</p>';
+    +'<div class="barcode"></div><p class="produced"><a href="https://speculative404.github.io/" target="_blank" rel="noopener">PRODUCED BY SPECULATIVE404.</a></p>';
 }
 function subHTML(){
   var u=L();
