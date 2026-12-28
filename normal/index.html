@@ -104,6 +104,10 @@ h1.logo .glitch-b{color:var(--acid);transform:translate(-2px,0);clip-path:inset(
 .producer{margin:34px 0 0;padding-top:16px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:flex-end;gap:16px}
 .producer .p1{font-family:var(--mono);font-size:11px;letter-spacing:.18em;color:var(--dim);line-height:1.9}
 .producer .p1 b{color:var(--ink);font-size:14px}
+.producer a.p1{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px;padding:6px 4px;margin:-6px -4px;border-radius:2px;-webkit-tap-highlight-color:transparent}
+.producer a.p1:active{opacity:.7}
+@media(hover:hover){.producer a.p1:hover{color:var(--ink)}}
+.producer a.p1:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 .producer .barcode{width:130px;flex:none}
 
 /* fake ad */
@@ -4927,7 +4931,7 @@ function showTitle(keepAd){
       '<p>'+esc(t("help6"))+'</p>' +
     '</div></details>' +
     '<p class="fineprint">'+t("fineprintTitle")+'</p>' +
-    '<div class="producer"><div class="p1">PRODUCED BY<br><b>speculative404</b></div><div class="barcode"></div></div>' +
+    '<div class="producer"><a class="p1" href="https://speculative404.github.io/" target="_blank" rel="noopener noreferrer">PRODUCED BY<br><b>speculative404</b></a><div class="barcode"></div></div>' +
   '</div>';
   scrollTop();
 }
@@ -5556,7 +5560,7 @@ function renderEnding(){
     '</nav>' +
     '<div class="final-line"><div class="en">PLEASE BE YOURSELF.<br><em>WITHIN THE PERMITTED RANGE.</em></div>' +
     '<div class="ja">'+esc(t("finalLocal"))+'</div></div>' +
-    '<div class="producer"><div class="p1">PRODUCED BY<br><b>speculative404</b></div><div class="barcode"></div></div>' +
+    '<div class="producer"><a class="p1" href="https://speculative404.github.io/" target="_blank" rel="noopener noreferrer">PRODUCED BY<br><b>speculative404</b></a><div class="barcode"></div></div>' +
   '</div>';
   scrollTop();
 }
