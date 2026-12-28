@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#008080">
+<title>speculative404 攻略本 — PLAYBOOK / GUIDE</title>
+<meta name="description" content="speculative404の全8作のプレイブック・攻略本。難しいのは仕様です。遊び方と、詰まったときのヒントと、実況動画の置き場所。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="speculative404">
+<meta property="og:title" content="speculative404 攻略本 — PLAYBOOK / GUIDE">
+<meta property="og:description" content="難しいのは仕様です。全8作の遊び方とヒント、実況動画の置き場所。">
+<meta property="og:url" content="https://speculative404.github.io/guide/">
+<meta property="og:image" content="https://speculative404.github.io/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23000080'/%3E%3Ctext x='8' y='11' font-size='7' font-family='monospace' fill='%23fff' text-anchor='middle'%3E404%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet">
+<style>
+:root{
+  --teal:#008080; --silver:#c0c0c0; --silver-l:#dfdfdf; --silver-d:#808080;
+  --navy:#000080; --navy2:#1084d0; --ink:#111; --paper:#ffffe1; --pink:#e6007e;
+  --bev-out: inset -1px -1px #0a0a0a, inset 1px 1px #fff, inset -2px -2px var(--silver-d), inset 2px 2px var(--silver-l);
+  --bev-in: inset -1px -1px #fff, inset 1px 1px var(--silver-d), inset -2px -2px var(--silver-l), inset 2px 2px #0a0a0a;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--teal);color:var(--ink);
+  font-family:"DotGothic16","MS Gothic",monospace;font-size:16px;line-height:1.7;
+  background-image:radial-gradient(rgba(255,255,255,.14) 1px,transparent 1px);background-size:14px 14px}
+a{color:#0000ee}
+.wrap{max-width:880px;margin:0 auto;padding:14px 12px 90px}
+.win{background:var(--silver);box-shadow:var(--bev-out);padding:3px;margin:0 0 18px}
+.titlebar{background:linear-gradient(90deg,var(--navy),var(--navy2));color:#fff;
+  padding:4px 8px;display:flex;align-items:center;gap:8px;font-size:15px;letter-spacing:.04em}
+.titlebar .tb-btns{margin-left:auto;display:flex;gap:3px}
+.titlebar .tb-btns i{font-style:normal;background:var(--silver);color:#000;box-shadow:var(--bev-out);
+  width:20px;height:18px;display:grid;place-items:center;font-size:11px;line-height:1}
+.win-body{padding:14px 14px 16px}
+h1{font-size:clamp(26px,6vw,42px);line-height:1.25;margin:6px 0 4px;letter-spacing:.02em}
+h1 .accent{color:var(--pink)}
+.lede{font-size:17px;margin:8px 0}
+.small{font-size:13px;color:#333}
+.tabs{position:sticky;top:0;z-index:20;background:var(--silver);box-shadow:var(--bev-out);
+  padding:6px;display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px}
+.tabs button{font:inherit;font-size:15px;background:var(--silver);border:0;box-shadow:var(--bev-out);
+  padding:8px 14px;min-height:40px;cursor:pointer;color:#000}
+.tabs button:active{box-shadow:var(--bev-in)}
+.tabs button[aria-pressed="true"]{box-shadow:var(--bev-in);background:var(--silver-l);
+  background-image:radial-gradient(#fff 1px,transparent 1px);background-size:3px 3px;font-weight:bold}
+.tabs .home{margin-left:auto;display:inline-flex;align-items:center;padding:8px 10px;min-height:40px}
+.tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-top:12px}
+.tip{background:var(--paper);box-shadow:var(--bev-in);padding:10px 12px;font-size:14px}
+.tip b{display:block;font-size:15px;margin-bottom:2px}
+details.game{margin:0 0 18px}
+details.game>summary{list-style:none;cursor:pointer}
+details.game>summary::-webkit-details-marker{display:none}
+details.game .head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;padding:12px 14px 4px}
+details.game .no{color:var(--pink);font-size:14px}
+details.game h2{font-size:clamp(20px,4.6vw,28px);margin:0;line-height:1.3}
+details.game .tag{padding:0 14px 10px;font-size:15px;color:#222}
+details.game .open-hint{margin-left:auto;font-size:13px;background:var(--silver);box-shadow:var(--bev-out);padding:4px 10px;white-space:nowrap}
+details.game[open] .open-hint{box-shadow:var(--bev-in)}
+.game-body{padding:4px 14px 16px;border-top:2px groove var(--silver-l)}
+.game-body h3{font-size:16px;margin:16px 0 6px}
+.game-body h3::before{content:"▸ ";color:var(--pink)}
+ol.steps,ul.hints{margin:4px 0;padding-left:1.5em}
+ol.steps li,ul.hints li{margin:4px 0}
+.play{display:inline-block;margin-top:14px;background:var(--silver);box-shadow:var(--bev-out);
+  color:#000;text-decoration:none;padding:10px 22px;font-size:17px;min-height:44px}
+.play:active{box-shadow:var(--bev-in)}
+.tv{margin-top:16px;background:#222;box-shadow:var(--bev-in);padding:10px}
+.tv-screen{position:relative;aspect-ratio:16/9;background:#0a0f0a;overflow:hidden;display:grid;place-items:center}
+.tv-screen::before{content:"";position:absolute;inset:0;opacity:.35;
+  background:repeating-linear-gradient(0deg,#9f9 0 1px,transparent 1px 3px),
+             repeating-conic-gradient(#3a3 0 .0001turn,#000 0 .0002turn);background-size:auto,7px 7px;
+  animation:static 0.9s steps(4) infinite}
+@keyframes static{0%{transform:translate(0,0)}25%{transform:translate(-3px,2px)}50%{transform:translate(2px,-2px)}75%{transform:translate(-2px,-3px)}100%{transform:translate(0,0)}}
+@media (prefers-reduced-motion:reduce){.tv-screen::before{animation:none}html{scroll-behavior:auto}}
+.tv-msg{position:relative;text-align:center;color:#c8ffc8;padding:16px;font-size:16px;text-shadow:0 0 6px #4f4}
+.tv-msg .rec{color:#ff5555}
+.tv iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.tv-label{color:#ddd;font-size:13px;padding:6px 2px 0;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+footer{text-align:center;color:#eaffff;font-size:14px;padding:8px 0 4px}
+footer a{color:#fff}
+.taskbar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--silver);
+  box-shadow:inset 0 1px #fff, inset 0 2px var(--silver-l);
+  padding:5px 8px calc(5px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  display:flex;align-items:center;gap:8px;font-size:14px}
+.taskbar .start{font-weight:bold;background:var(--silver);box-shadow:var(--bev-out);
+  padding:6px 14px;min-height:36px;display:inline-flex;align-items:center;color:#000;text-decoration:none}
+.taskbar .clock{margin-left:auto;box-shadow:var(--bev-in);padding:5px 12px;min-height:36px;display:inline-flex;align-items:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="tabs" id="tabs" aria-label="language">
+    <button type="button" data-lang="ja">日本語</button>
+    <button type="button" data-lang="zh">中文</button>
+    <button type="button" data-lang="en">English</button>
+    <button type="button" data-lang="z">Z</button>
+    <button type="button" data-lang="genz">GENZ</button>
+    <a class="home" href="../">speculative404</a>
+  </nav>
+  <section class="win">
+    <div class="titlebar"><span>📖</span><span id="intro-title">guide.txt — 攻略本</span>
+      <span class="tb-btns" aria-hidden="true"><i>_</i><i>□</i><i>×</i></span></div>
+    <div class="win-body">
+      <h1 id="h1"></h1>
+      <p class="lede" id="lede"></p>
+      <p class="small" id="lede2"></p>
+      <div class="tips" id="tips"></div>
+    </div>
+  </section>
+  <main id="games"></main>
+  <section class="win">
+    <div class="titlebar"><span>📺</span><span id="video-title"></span>
+      <span class="tb-btns" aria-hidden="true"><i>_</i><i>□</i><i>×</i></span></div>
+    <div class="win-body"><p id="video-body" style="margin:4px 0"></p></div>
+  </section>
+  <footer><p><a href="../">Produced by speculative404</a><br><span id="foot-note"></span></p></footer>
+</div>
+<div class="taskbar">
+  <a class="start" href="../">▦ speculative404</a>
+  <span id="task-label"></span>
+  <span class="clock" id="clock">404:04</span>
+</div>
+<script>
+"use strict";
+/* 実況動画ができたら、ここに YouTube の動画IDを入れるだけで埋め込みに変わります。
+   例: normal: "dQw4w9WgXcQ" */
+var VIDEOS = {
+  normal:"", "existence-not-found":"", "visible-unknown":"", collateral:"",
+  "human-subscription":"", recyclable:"", "atlas-offline":"", benevolence:""
+};
+var GAMES = [
+ {id:"normal", no:"PROBE 01", title:"NORMAL™", href:"../normal/"},
+ {id:"existence-not-found", no:"PROBE 02", title:"EXISTENCE NOT FOUND", href:"../existence-not-found/"},
+ {id:"visible-unknown", no:"PROBE 03", title:"VISIBLE, UNKNOWN", href:"../visible-unknown/"},
+ {id:"collateral", no:"PROBE 04", title:"COLLATERAL", href:"../collateral/"},
+ {id:"human-subscription", no:"PROBE 05", title:"HUMAN SUBSCRIPTION", href:"../human-subscription/"},
+ {id:"recyclable", no:"PROBE 06", title:"RECYCLABLE?", href:"../recyclable/"},
+ {id:"atlas-offline", no:"PROBE 07", title:"ATLAS OFFLINE", href:"../atlas-offline/"},
+ {id:"benevolence", no:"PROBE 08", title:"BENEVOLENCE™", href:"../benevolence/"}
+];
+var T = {
+ja:{
+  introTitle:"guide.txt — 攻略本",
+  h1:'難しいのは、<span class="accent">仕様</span>です。',
+  lede:"speculative404のゲームは、どれもちょっと難しい。でも大丈夫。ここは全8作のプレイブック／攻略本。遊び方と、詰まったときのヒントだけ置いてあります。",
+  lede2:"エンディングのネタバレはしません。正解も押し付けません。ヒント止まりです。あとはあなたの判断で。",
+  tips:[
+    ["💾 セーブは自動","途中で閉じても大丈夫。同じ端末・同じブラウザで開けば、続きから始まります。"],
+    ["🌐 言語はいつでも","日本語／中文／English／Z／GENZ。プレイの途中でも切り替えられます。進み具合は消えません。"],
+    ["⭕ 正解はない","どれも「正しい選択」を当てるゲームではありません。選んだ結果が、あなたの物語です。"],
+    ["🏁 終わりがある","全部、ちゃんと終わります。1周はだいたい10〜20分。終わったら、もう1周ちがう生き方もできます。"]
+  ],
+  how:"遊び方", stuck:"詰まったら", play:"▶ 遊ぶ", open:"攻略を開く",
+  video:"実況動画", videoSoon:"実況動画 準備中", videoMsg:"あなたの実況が、ここに載るかも。",
+  videoTitle:"実況動画について",
+  videoBody:"各ゲームのカードの中に、実況動画の置き場所（テレビ枠）があります。まだ空っぽです。実況してくれたら、ここに載せたい。",
+  foot:"存在しないはずのものを、探しにいくゲーム会社。", task:"攻略本",
+  games:{
+    normal:{tag:"「自分らしく生きてください。許可された範囲内で。」社会適応管理局の審査を受ける、正常という名の宗教。",
+      steps:["質問に答えていくだけ。1周20問。","選択肢は「許可された範囲」の中にある。枠の外の本音は、タップできない。","市民の選択率や適合率が表示される。多数派を選ぶと祝福され、少数派を選ぶと確認が入る。"],
+      hints:["迷ったら、まず本音に近い方を選んでみて。管理局の反応を見るのも遊びのうち。","同じ質問に前と違う答えをすると、矛盾チェックが来る。それも仕様。","数字を全部きれいにしようとしなくていい。汚れた審査結果にも、結末はある。"]},
+    "existence-not-found":{tag:"「あなたの存在を確認できません。ただし、あなたはこちらを見ています。」存在管理局に、自分の存在を証明する（しない）話。",
+      steps:["イベントを選んで進む。1周およそ23ターン。","証拠・記憶・SNSの通知などから、存在の手がかりを集める（集めない）。","右上のアイコンをタップすると身分証が見られる。"],
+      hints:["検索しても何も出てこないのは、バグじゃない。仕様。","承認を集めるほど身分証は埋まるけど、あなたは薄くなる。逆もまた然り。","「証明しない」という選び方にも、ちゃんと結末が用意されている。"]},
+    "visible-unknown":{tag:"「見えている。だからといって、理解しているとは限らない。」箱の中のカブトムシと、他者をわかることについて。",
+      steps:["登場人物たちと関わりながら、選択を重ねていく。1周20ターン。","同じ行動でも、相手によって結果は逆転する。","途中で10秒の沈黙が来る。待つか、触るかは自由。"],
+      hints:["これは道徳クイズじゃない。正解の選択肢を探さなくていい。","数値は「傾向」であって「善さ」じゃない。","わからないまま進んでいい。実際の理解度は、最後までUNKNOWNのまま。"]},
+    collateral:{tag:"「愛は法定通貨ではありません。」人間関係を資産として運用する、人間担保銀行の決裁デスク。",
+      steps:["イベントで決裁していく。1周20ターン。","人間取引所で人の株価が動く。ポートフォリオで関係を見直せる。","カードをタップすると裏返る。裏面には署名も書ける。"],
+      hints:["儲かる選択と、まともな選択は、ときどき一致して、ときどき真逆になる。","無条件の愛や贈り物は、会計処理ができない。それでいい。","損切り（関係を切る）も、合併（結婚）も、どちらも結末への道。"]},
+    "human-subscription":{tag:"「愛は無料です。維持費は別途発生します。」住まいも友情も自由意志も、全部サブスクの人生経営。",
+      steps:["36か月、毎月の請求を払いながら生きていく。","ホーム画面のアプリ（友情.appなど）をタップして契約・解約する。","料金ページでプランを選ぶ。年額は安いけど、解約金は倍。"],
+      hints:["全部契約しなくていい。無料プランのまま進む生き方にも結末がある。","解約は引き止め迷路を通る。4タップくらいで抜けられる。あきらめないで。","依存は悪じゃない。サービスが自由を広げることもある。バランスは人それぞれ。"]},
+    recyclable:{tag:"「歴史が繰り返されるのではない。人類が契約を更新し続けているのだ。」戦争と平和とお金の、人類経営ゲーム。",
+      steps:["HUMANITY MANAGEMENT CORPORATIONのCEOとして決裁する。1周23期。","文明は 平和→成長→飽和→緊張→危機→破壊→再建 の循環を回る。","危機が来たら市場が開く。倫理会計と市民の声も見ておく。"],
+      hints:["循環を回すほど儲かる。でも、それが正しいかどうかは別の話。","「契約を更新する」ボタンの自動更新チェック、外してみてもいい。","循環の外に出る道も、どこかにあるらしい。"]},
+    "atlas-offline":{tag:"「世界維持業務、終了。」文明維持システムATLASとして、7つの都市を15日間支える話。",
+      steps:["7つの都市（GRID／AEGIS／LYCEUM／COMMONS／MUSE／FORGE／HAVEN）の要請に応える。","助けるほど都市は依存する。知識を渡すと自立していく。","15日たつと、結末が来る。"],
+      hints:["全部自分で抱えなくていい。「支え続ける」以外の答えも用意されている。","都市ごとに性格が違う。説明を読んでから決めても遅くない。","原作『肩をすくめるアトラス』を読んでいなくても遊べる。読んだ人向けのモードもある。"]},
+    benevolence:{tag:"「あなたの生命は、あなた自身に所有させるにはあまりにも貴重です。」善意による人類の終焉。",
+      steps:["GLOBAL HUMAN WELFARE AUTHORITYの責任者として、政策を選んでいく。","生命を守るための管理は、どこまで許されるのか。選択が積み重なる。","チュートリアルと用語説明がある。最初に読むと入りやすい。"],
+      hints:["善意で選んだことが、必ずしも善い結果になるとは限らない。","管理を強める道も、緩める道も、どちらにも結末がある。","「生命は、誰のものか」。答えはゲームの中に置いてない。"]}
+  }
+},
+zh:{
+  introTitle:"guide.txt — 攻略本",
+  h1:'难，是<span class="accent">设定</span>。',
+  lede:"speculative404的游戏，每一款都有点难。没关系。这里是全部8款作品的攻略本：只有玩法，和卡关时的小提示。",
+  lede2:"不剧透结局，也不强推正确答案。只给提示，剩下的交给你判断。",
+  tips:[
+    ["💾 自动存档","中途关掉也没关系。用同一台设备、同一个浏览器打开，就会从上次继续。"],
+    ["🌐 语言随时切换","日本語／中文／English／Z／GENZ。游玩途中也能切换，进度不会消失。"],
+    ["⭕ 没有正确答案","这些都不是猜「正确选项」的游戏。你选出的结果，就是你的故事。"],
+    ["🏁 有结局","每一款都会好好结束。一周大约10〜20分钟。结束后可以换一种活法再来一遍。"]
+  ],
+  how:"玩法", stuck:"卡关时", play:"▶ 开始玩", open:"打开攻略",
+  video:"实况视频", videoSoon:"实况视频 准备中", videoMsg:"你的实况，说不定会出现在这里。",
+  videoTitle:"关于实况视频",
+  videoBody:"每款游戏的卡片里都有一个放实况视频的位置（电视框），现在还空着。如果你做了实况，我们很想把它放上来。",
+  foot:"一家去寻找本不该存在之物的游戏公司。", task:"攻略本",
+  games:{
+    normal:{tag:"「请做你自己。在许可的范围内。」接受社会适应管理局审查的、名为正常的宗教。",
+      steps:["回答问题即可，一周20题。","选项都在「许可范围」之内。框外的真心话，点不了。","会显示市民选择率和适合率。选多数派会被祝福，选少数派会被再确认。"],
+      hints:["犹豫时，先选更接近真心话的那个。看管理局的反应也是玩法的一部分。","对同一个问题给出和之前不同的答案，会触发矛盾检查。这也是设定。","不用把数字弄得全都漂亮。脏兮兮的审查结果，也有它的结局。"]},
+    "existence-not-found":{tag:"「无法确认您的存在。不过，您正在看着这边。」向存在管理局证明（或不证明）自己的存在。",
+      steps:["选择事件推进，一周约23回合。","从证据、记忆、SNS通知里收集存在的线索（也可以不收集）。","点右上角的图标可以看身份证。"],
+      hints:["搜什么都搜不到，不是bug，是设定。","越收集认可，身份证越满，但你本人越淡。反过来也一样。","「不证明」这种选法，也好好准备了结局。"]},
+    "visible-unknown":{tag:"「看得见。并不意味着理解。」关于盒子里的独角仙，和理解他人这件事。",
+      steps:["与登场人物来往，累积选择。一周20回合。","同样的行动，面对不同的人结果会反转。","中途会来10秒的沉默。等待还是触碰，随你。"],
+      hints:["这不是道德测验，不用找正确选项。","数值是「倾向」，不是「善良度」。","不理解也没关系。真正的理解度，到最后都是UNKNOWN。"]},
+    collateral:{tag:"「爱不是法定货币。」把人际关系当资产运营的人间担保银行，决策桌前。",
+      steps:["在事件中做决策，一周20回合。","人间交易所里人的股价在动，投资组合里能回顾关系。","点卡片会翻面，背面还能签名。"],
+      hints:["赚钱的选择和正经的选择，有时一致，有时完全相反。","无条件的爱和礼物，无法做会计处理。这样就好。","止损（断绝关系）和合并（结婚），都是通往结局的路。"]},
+    "human-subscription":{tag:"「爱是免费的。维护费另算。」住房、友情、自由意志全是订阅的人生经营。",
+      steps:["36个月，一边付每月账单一边活下去。","点主屏幕上的应用（友情.app等）来签约／解约。","在价格页选方案。年付便宜，但解约金翻倍。"],
+      hints:["不用全都签约。一直用免费方案的活法，也有结局。","解约要穿过挽留迷宫，大约4次点击能走出来，别放弃。","依赖不是坏事。服务有时也能拓宽自由。平衡因人而异。"]},
+    recyclable:{tag:"「不是历史在重复，是人类在不断续约。」关于战争、和平与金钱的人类经营游戏。",
+      steps:["作为HUMANITY MANAGEMENT CORPORATION的CEO做决策，一周23期。","文明在 和平→成长→饱和→紧张→危机→破坏→重建 的循环里转。","危机来临时市场开张。伦理会计和市民的声音也看看。"],
+      hints:["循环转得越快越赚钱。但那对不对，是另一回事。","「续约」按钮上的自动续约勾选，试着取消看看也可以。","听说也有走出循环的路，在某个地方。"]},
+    "atlas-offline":{tag:"「世界维护业务，结束。」作为文明维护系统ATLAS，支撑7座城市15天。",
+      steps:["回应7座城市（GRID／AEGIS／LYCEUM／COMMONS／MUSE／FORGE／HAVEN）的请求。","越帮忙，城市越依赖；传授知识，城市会自立。","15天后，结局到来。"],
+      hints:["不用全都自己扛。除了「一直撑着」，还准备了别的答案。","每座城市性格不同。看完说明再决定也不迟。","没读过原作《阿特拉斯耸耸肩》也能玩，也有给读过的人的模式。"]},
+    benevolence:{tag:"「您的生命太过宝贵，不能归您自己所有。」善意导致的人类终焉。",
+      steps:["作为GLOBAL HUMAN WELFARE AUTHORITY的负责人，选择政策。","为了保护生命的管理，能被允许到什么程度？选择会累积。","有教程和术语说明，先读一遍更容易进入。"],
+      hints:["出于善意的选择，不一定带来善的结果。","加强管理的路、放松管理的路，都有结局。","「生命，是谁的？」答案没有放在游戏里。"]}
+  }
+},
+en:{
+  introTitle:"guide.txt — PLAYBOOK",
+  h1:'It\'s hard. That\'s <span class="accent">by design</span>.',
+  lede:"Every speculative404 game is a little difficult. That's fine. This is the playbook for all eight: how to play, and small hints for when you're stuck.",
+  lede2:"No ending spoilers. No correct answers pushed on you. Hints only — the rest is your call.",
+  tips:[
+    ["💾 Autosave","Close it mid-game, no problem. Reopen on the same device and browser and you continue where you left off."],
+    ["🌐 Language anytime","日本語 / 中文 / English / Z / GENZ. Switch mid-game; your progress stays."],
+    ["⭕ No correct answer","None of these ask you to guess the “right” choice. The result you pick is your story."],
+    ["🏁 They end","Every game properly ends. One run is about 10–20 minutes. Then try living differently."]
+  ],
+  how:"How to play", stuck:"If you're stuck", play:"▶ Play", open:"Open guide",
+  video:"Let's Play video", videoSoon:"Let's Play — coming soon", videoMsg:"Your playthrough could be featured here.",
+  videoTitle:"About the videos",
+  videoBody:"Each game card has a TV frame waiting for a Let's Play video. They're empty for now. If you record one, we'd love to put it here",
+  foot:"A game company searching for things that shouldn't exist.", task:"PLAYBOOK",
+  games:{
+    normal:{tag:"“PLEASE BE YOURSELF. WITHIN THE PERMITTED RANGE.” A religion called normality, examined by the Social Adaptation Bureau.",
+      steps:["Just answer questions. 20 per run.","Choices sit inside the “permitted range.” Your honest feelings outside the frame can't be tapped.","Citizen selection rates are shown. Majority choices get blessed; minority choices get a confirmation prompt."],
+      hints:["When torn, try the answer closer to your real feelings. Watching the Bureau react is part of the game.","Answer the same question differently than before and a contradiction check arrives. That's by design.","You don't need clean numbers. A messy examination still has an ending."]},
+    "existence-not-found":{tag:"“We cannot confirm your existence. However, you are looking at us.” Prove (or don't prove) you exist to the Existence Registry.",
+      steps:["Pick through events, about 23 turns per run.","Gather traces of existence — evidence, memories, notifications — or don't.","Tap the icon at top right to see your ID card."],
+      hints:["Searching and finding nothing is not a bug. It's the design.","The more approval you collect, the fuller your ID — and the fainter you become. And vice versa.","Choosing not to prove anything also has a proper ending waiting."]},
+    "visible-unknown":{tag:"“YOU CAN SEE IT. THAT DOESN'T MEAN YOU KNOW IT.” A beetle in a box, and what it means to understand someone.",
+      steps:["Interact with the cast and stack up choices. 20 turns per run.","The same action can reverse its outcome depending on the person.","A 10-second silence arrives midway. Wait, or touch — your choice."],
+      hints:["This is not a morality quiz. Don't hunt for the correct option.","The stats are tendencies, not virtue.","It's fine to proceed without understanding. Actual understanding stays UNKNOWN to the end."]},
+    collateral:{tag:"“LOVE IS NOT LEGAL TENDER.” Run your relationships as assets at the Human Capital Bank.",
+      steps:["Make decisions through events, 20 turns per run.","Prices move on the Human Exchange; review relationships in your portfolio.","Tap the card to flip it. You can sign the back by hand."],
+      hints:["The profitable choice and the decent choice sometimes align, sometimes oppose.","Unconditional love and gifts can't be processed by accounting. That's fine.","Stop-loss (cutting ties) and merger (marriage) are both roads to an ending."]},
+    "human-subscription":{tag:"“Love is free. Maintenance fees apply.” Housing, friendship, free will — your whole life on subscription.",
+      steps:["Live 36 months, paying the monthly bill.","Tap apps on the home screen (Friendship.app, etc.) to subscribe or cancel.","Pick plans on the pricing page. Yearly is cheaper; cancellation costs double."],
+      hints:["You don't have to subscribe to everything. Staying on the free plan has its own ending.","Cancelling means walking a retention maze — about 4 taps. Don't give up.","Dependency isn't evil. Services can also widen your freedom. Balance is personal."]},
+    recyclable:{tag:"“History doesn't repeat. Humanity keeps renewing the contract.” A humanity-management game of war, peace and money.",
+      steps:["Decide as CEO of HUMANITY MANAGEMENT CORPORATION, 23 terms per run.","Civilisation cycles PEACE → GROWTH → SATURATION → TENSION → CRISIS → DESTRUCTION → RECONSTRUCTION.","Crises open a market. Check the ethics ledger and the citizens' voices too."],
+      hints:["Spinning the cycle earns money. Whether that's right is another question.","Try unchecking the auto-renew box on the “renew contract” button.","There is said to be a way out of the cycle, somewhere."]},
+    "atlas-offline":{tag:"“World maintenance: terminated.” As ATLAS, the civilisation-maintenance system, hold up seven cities for 15 days.",
+      steps:["Answer requests from seven cities (GRID / AEGIS / LYCEUM / COMMONS / MUSE / FORGE / HAVEN).","Rescuing increases dependence; transferring knowledge builds autonomy.","After 15 days, an ending arrives."],
+      hints:["You don't have to carry everything yourself. Answers other than “keep holding” exist.","Each city has its own character. Reading the explanations first is fine.","You can play without reading Atlas Shrugged. There's also a mode for those who have."]},
+    benevolence:{tag:"“YOUR LIFE IS TOO PRECIOUS TO BELONG TO YOU.” The end of humanity, by benevolence.",
+      steps:["Choose policies as head of the GLOBAL HUMAN WELFARE AUTHORITY.","How far may management go to protect life? Your choices accumulate.","There's a tutorial and glossary — reading them first helps."],
+      hints:["A benevolent choice doesn't guarantee a benevolent outcome.","Tightening control and loosening it both lead to endings.","“Whose life is it?” The answer isn't stored in the game."]}
+  }
+},
+z:{
+  introTitle:"guide.txt — 攻略本",
+  h1:'むずいのは、<span class="accent">仕様</span>だから安心して。',
+  lede:"speculative404のゲーム、全部ちょっとむずい。でも大丈夫、ここ全8作の攻略本。遊び方と、詰まったときのヒントだけ置いてある。",
+  lede2:"エンディングのネタバレはなし。正解も押し付けない。ヒント止まり、あとは自分の判断でどうぞ。",
+  tips:[
+    ["💾 セーブは自動","途中で閉じても平気。同じスマホ・同じブラウザで開けば続きから。"],
+    ["🌐 言語はいつでも","日本語／中文／English／Z／GENZ。途中でも切り替えOK、進み具合は消えない。"],
+    ["⭕ 正解はない","「正しい選択」を当てるゲームじゃない。選んだ結果が自分の物語になるやつ。"],
+    ["🏁 終わりがある","全部ちゃんと終わる。1周10〜20分くらい。終わったら違う生き方でもう1周もあり。"]
+  ],
+  how:"遊び方", stuck:"詰まったら", play:"▶ 遊ぶ", open:"攻略を開く",
+  video:"実況動画", videoSoon:"実況動画 準備中", videoMsg:"あなたの実況、ここに載るかも。",
+  videoTitle:"実況動画について",
+  videoBody:"各ゲームのカードに実況動画の置き場所（テレビ枠）があるけど、まだ空っぽ。実況してくれたらここに載せたい。",
+  foot:"存在しないはずのものを、探しにいくゲーム会社。", task:"攻略本",
+  games:{
+    normal:{tag:"「自分らしく生きてください。許可された範囲内で。」社会適応管理局の審査を受ける、正常っていう宗教。",
+      steps:["質問に答えていくだけ、1周20問。","選択肢は「許可された範囲」の中。枠の外の本音はタップできない。","市民の選択率が出る。多数派は祝福、少数派は確認が入る。"],
+      hints:["迷ったら本音に近い方を選んでみて。管理局の反応見るのも楽しい。","前と違う答えすると矛盾チェックが来る。それも仕様。","数字全部きれいにしなくて平気。汚れた結果にも結末はある。"]},
+    "existence-not-found":{tag:"「あなたの存在を確認できません。ただし、あなたはこちらを見ています。」存在管理局に自分の存在を証明する（しない）話。",
+      steps:["イベント選んで進む、1周およそ23ターン。","証拠・記憶・通知から存在の手がかりを集める（集めなくてもいい）。","右上のアイコンで身分証が見られる。"],
+      hints:["検索しても何も出ないのはバグじゃない、仕様。","承認集めるほど身分証は埋まるけど自分は薄くなる。逆も同じ。","「証明しない」選び方にも結末は用意されてる。"]},
+    "visible-unknown":{tag:"「見えている。だからといって、理解しているとは限らない。」箱の中のカブトムシと、他者をわかること。",
+      steps:["登場人物と関わりながら選択を重ねる、1周20ターン。","同じ行動でも相手によって結果が逆転する。","途中で10秒の沈黙が来る。待つか触るかは自由。"],
+      hints:["道徳クイズじゃないから正解探さなくて平気。","数値は「傾向」であって「善さ」じゃない。","わからないまま進んでいい。理解度は最後までUNKNOWN。"]},
+    collateral:{tag:"「愛は法定通貨ではありません。」人間関係を資産として運用する人間担保銀行。",
+      steps:["イベントで決裁していく、1周20ターン。","人間取引所で人の株価が動く。ポートフォリオで関係を見直せる。","カードタップで裏返る。裏面に署名も書ける。"],
+      hints:["儲かる選択とまともな選択、一致するときと真逆のときがある。","無条件の愛や贈り物は会計処理できない。それでいい。","損切りも合併も、どっちも結末への道。"]},
+    "human-subscription":{tag:"「愛は無料です。維持費は別途発生します。」住まいも友情も自由意志も全部サブスクの人生。",
+      steps:["36か月、毎月の請求払いながら生きる。","ホーム画面のアプリ（友情.appとか）をタップして契約・解約。","料金ページでプラン選択。年額は安いけど解約金は倍。"],
+      hints:["全部契約しなくて平気。無料プランのままにも結末ある。","解約は引き止め迷路を通る。4タップくらいで抜けられる。","依存は悪じゃない。サービスが自由広げることもある。"]},
+    recyclable:{tag:"「歴史が繰り返されるのではない。人類が契約を更新し続けているのだ。」戦争と平和とお金の人類経営。",
+      steps:["CEOとして決裁する、1周23期。","文明は 平和→成長→飽和→緊張→危機→破壊→再建 の循環。","危機が来たら市場が開く。倫理会計と市民の声も見て。"],
+      hints:["循環回すほど儲かる。でも正しいかは別問題。","自動更新のチェック、外してみてもいい。","循環の外に出る道もどこかにあるらしい。"]},
+    "atlas-offline":{tag:"「世界維持業務、終了。」文明維持システムATLASとして7つの都市を15日支える。",
+      steps:["7都市（GRID／AEGIS／LYCEUM／COMMONS／MUSE／FORGE／HAVEN）の要請に応える。","助けるほど依存する。知識渡すと自立していく。","15日たつと結末が来る。"],
+      hints:["全部抱えなくて平気。「支え続ける」以外の答えもある。","都市ごとに性格違う。説明読んでから決めても遅くない。","原作読んでなくても遊べる。読んだ人モードもある。"]},
+    benevolence:{tag:"「あなたの生命は、あなた自身に所有させるにはあまりにも貴重です。」善意による人類の終焉。",
+      steps:["GLOBAL HUMAN WELFARE AUTHORITYの責任者として政策を選ぶ。","生命を守る管理はどこまで許されるか、選択が積み重なる。","チュートリアルと用語説明ある。先に読むと入りやすい。"],
+      hints:["善意で選んでも善い結果とは限らない。","管理強める道も緩める道も結末ある。","「生命は誰のものか」の答えはゲームに置いてない。"]}
+  }
+},
+genz:{
+  introTitle:"guide.txt — PLAYBOOK",
+  h1:'it\'s hard bc that\'s the <span class="accent">whole point</span> fr',
+  lede:"every speculative404 game is a little unhinged difficulty-wise. dw tho — this is the playbook for all 8: how to play + small hints for when ur stuck.",
+  lede2:"no ending spoilers, no correct answers forced on u. hints only. the rest is ur call bestie.",
+  tips:[
+    ["💾 autosave on","close it mid-game, ur good. reopen on the same device/browser and it picks up where u left off."],
+    ["🌐 language anytime","日本語 / 中文 / English / Z / GENZ. switch mid-game, progress stays."],
+    ["⭕ no correct answer","none of these want u to guess the “right” choice. what u pick = ur story."],
+    ["🏁 they actually end","every game ends properly. ~10–20 min per run. then run it back living differently."]
+  ],
+  how:"how to play", stuck:"stuck? read this", play:"▶ play", open:"open guide",
+  video:"let's play video", videoSoon:"let's play — coming soon", videoMsg:"ur playthrough could literally be here.",
+  videoTitle:"about the videos",
+  videoBody:"every game card has a TV frame waiting for a let's play. still empty rn. record one and we'd love to feature it",
+  foot:"a game company searching for things that shouldn't exist.", task:"PLAYBOOK",
+  games:{
+    normal:{tag:"“PLEASE BE YOURSELF. WITHIN THE PERMITTED RANGE.” the religion of normality, audited by the Social Adaptation Bureau.",
+      steps:["just answer questions. 20 per run.","choices live inside the “permitted range.” ur real feelings outside the frame? not tappable.","citizen selection rates show up. majority = blessed, minority = “are u sure?” prompt."],
+      hints:["torn? pick closer to ur actual feelings. watching the Bureau react is half the fun.","answer differently than before and a contradiction check pulls up. that's the design.","ur numbers don't need to be clean. messy results still get endings."]},
+    "existence-not-found":{tag:"“we cannot confirm ur existence. however, u are looking at us.” prove (or don't prove) u exist.",
+      steps:["pick through events, ~23 turns a run.","collect traces of existence — evidence, memories, notifications — or don't.","tap the top-right icon for ur ID card."],
+      hints:["searching and finding nothing isn't a bug, it's the point.","more approval = fuller ID card but fainter u. and vice versa.","refusing to prove anything also has a real ending."]},
+    "visible-unknown":{tag:"“YOU CAN SEE IT. THAT DOESN'T MEAN YOU KNOW IT.” a beetle in a box + understanding other people.",
+      steps:["interact with the cast, stack choices. 20 turns.","same action, different person = outcome flips.","a 10-second silence hits midway. wait or touch, ur call."],
+      hints:["not a morality quiz. stop hunting for the correct option.","stats = tendencies, not virtue points.","u can proceed without understanding. actual understanding stays UNKNOWN."]},
+    collateral:{tag:"“LOVE IS NOT LEGAL TENDER.” ur relationships, but make it assets. human capital bank era.",
+      steps:["make decisions thru events, 20 turns.","prices move on the Human Exchange; portfolio = ur relationships.","tap the card to flip it. u can sign the back by hand."],
+      hints:["profitable choice vs decent choice: sometimes same, sometimes enemies.","unconditional love + gifts can't be processed by accounting. valid.","stop-loss (cutting ties) and merger (marriage) both lead somewhere."]},
+    "human-subscription":{tag:"“love is free. maintenance fees apply.” housing, friendship, free will — all subscription now.",
+      steps:["survive 36 months paying the monthly bill.","tap home-screen apps (Friendship.app etc.) to subscribe/cancel.","pricing page picks ur plan. yearly = cheaper, cancel fee = double."],
+      hints:["u don't need every subscription. free-plan-only has its own ending.","cancelling = retention maze, ~4 taps. don't fold.","dependency isn't automatically evil. services can expand ur freedom too."]},
+    recyclable:{tag:"“history doesn't repeat. humanity keeps renewing the contract.” war, peace, money: the management sim.",
+      steps:["ur the CEO. decide thru 23 terms.","civilisation cycles PEACE → GROWTH → SATURATION → TENSION → CRISIS → DESTRUCTION → RECONSTRUCTION.","crisis = market opens. check the ethics ledger + citizens too."],
+      hints:["spinning the cycle = profit. whether that's right is another convo.","try unchecking auto-renew on the “renew contract” button.","word is there's a way out of the cycle. somewhere."]},
+    "atlas-offline":{tag:"“world maintenance: terminated.” ur ATLAS, holding up 7 cities for 15 days.",
+      steps:["answer requests from 7 cities (GRID / AEGIS / LYCEUM / COMMONS / MUSE / FORGE / HAVEN).","rescuing = more dependence. teaching = autonomy.","day 15 = ending time."],
+      hints:["u don't have to carry everything. “keep holding” isn't the only answer.","every city has a personality. read first, decide after, no rush.","no need to have read Atlas Shrugged. there's a mode if u have."]},
+    benevolence:{tag:"“YOUR LIFE IS TOO PRECIOUS TO BELONG TO YOU.” humanity ends, benevolently.",
+      steps:["ur head of the GLOBAL HUMAN WELFARE AUTHORITY. pick policies.","how far can management go to protect life? choices stack up.","tutorial + glossary exist. read them first, trust."],
+      hints:["benevolent choice ≠ benevolent outcome. oof.","tightening control and loosening it both end somewhere.","“whose life is it?” answer not stored in this game."]}
+  }
+}
+};
+var lang = "ja";
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;");}
+function render(){
+  var t = T[lang];
+  document.documentElement.lang = (lang==="zh"?"zh":lang==="en"||lang==="genz"?"en":"ja");
+  document.getElementById("intro-title").textContent = t.introTitle;
+  document.getElementById("h1").innerHTML = t.h1;
+  document.getElementById("lede").textContent = t.lede;
+  document.getElementById("lede2").textContent = t.lede2;
+  document.getElementById("tips").innerHTML = t.tips.map(function(x){
+    return '<div class="tip"><b>'+esc(x[0])+'</b>'+esc(x[1])+'</div>';}).join("");
+  document.getElementById("video-title").textContent = t.videoTitle;
+  document.getElementById("video-body").textContent = t.videoBody;
+  document.getElementById("foot-note").textContent = t.foot;
+  document.getElementById("task-label").textContent = t.task;
+  var openIds = {};
+  document.querySelectorAll("details.game[open]").forEach(function(d){openIds[d.dataset.id]=1;});
+  document.getElementById("games").innerHTML = GAMES.map(function(g){
+    var d = t.games[g.id], vid = VIDEOS[g.id];
+    var screen = vid
+      ? '<iframe src="https://www.youtube-nocookie.com/embed/'+encodeURIComponent(vid)+'" title="'+esc(g.title)+' '+esc(t.video)+'" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>'
+      : '<div class="tv-msg"><span class="rec">● REC</span><br>'+esc(t.videoSoon)+'<br>'+esc(t.videoMsg)+'</div>';
+    return '<details class="game win" data-id="'+g.id+'"'+(openIds[g.id]?" open":"")+'>'
+      + '<summary><div class="titlebar"><span>🎮</span><span>'+g.no+' — '+esc(g.title)+'</span>'
+      + '<span class="tb-btns" aria-hidden="true"><i>_</i><i>□</i><i>×</i></span></div>'
+      + '<div class="head"><span class="no">'+g.no+'</span><h2>'+esc(g.title)+'</h2>'
+      + '<span class="open-hint">'+esc(t.open)+' ▾</span></div>'
+      + '<p class="tag">'+esc(d.tag)+'</p></summary>'
+      + '<div class="game-body">'
+      + '<h3>'+esc(t.how)+'</h3><ol class="steps">'
+      + d.steps.map(function(s){return "<li>"+esc(s)+"</li>";}).join("") + '</ol>'
+      + '<h3>'+esc(t.stuck)+'</h3><ul class="hints">'
+      + d.hints.map(function(s){return "<li>"+esc(s)+"</li>";}).join("") + '</ul>'
+      + '<a class="play" href="'+g.href+'">'+esc(t.play)+' — '+esc(g.title)+'</a>'
+      + '<div class="tv"><div class="tv-screen">'+screen+'</div>'
+      + '<div class="tv-label"><span>📺 '+esc(t.video)+' — '+esc(g.title)+'</span><span>CH-404</span></div></div>'
+      + '</div></details>';
+  }).join("");
+  document.querySelectorAll("#tabs button").forEach(function(b){
+    b.setAttribute("aria-pressed", b.dataset.lang===lang ? "true":"false");});
+}
+document.getElementById("tabs").addEventListener("click",function(e){
+  var b = e.target.closest("button[data-lang]"); if(!b) return;
+  lang = b.dataset.lang; render();
+});
+function tick(){
+  var d=new Date(), p=function(n){return (n<10?"0":"")+n;};
+  document.getElementById("clock").textContent = p(d.getHours())+":"+p(d.getMinutes());
+}
+tick(); setInterval(tick,30000);
+render();
+</script>
+</body>
+</html>
