@@ -270,6 +270,8 @@
   }
   .tagline{font-size:clamp(20px,3vw,28px);font-weight:700;line-height:1.55;margin:26px 0 0;max-width:22em;color:var(--hero-ink);text-shadow:var(--hero-soft-shadow)}
   .tagline-en{font-family:"Courier New",monospace;font-weight:700;font-size:13.5px;color:var(--hero-sub);margin:12px 0 0;text-shadow:var(--hero-soft-shadow)}
+  /* Z / GENZ displays carry no hero catchcopy; collapse its space entirely */
+  .tagline:empty,.tagline-en:empty{display:none}
   /* the two hero buttons were removed; their space stays blank on purpose,
      at the height they occupied (one row, or two stacked rows on phones) */
   .hero-cta{margin-top:34px;height:52.25px}
@@ -2418,7 +2420,7 @@ statusSearching:"搜索中…",
     navGames:"ゲーム", navGuide:"攻略本", navPlay:"あそぶ", navStudio:"会社", navLog:"ログ",
     statusSearching:"さがしてる…",
     heroErr:"ERROR 404 だけどゲームにする",
-    tagline:"存在しないはずのものを<br />探しにいくゲーム会社。てかそれが仕事。",
+    tagline:"", taglineSub:"",
     winTitle:"speculative404.exe — 応答なし（がんばれ）",
     winMin:"ちっちゃく", winMax:"でっかく", winCloseBtn:"とじる",
     winP1:"探してるページ、なかった。",
@@ -2575,8 +2577,8 @@ statusSearching:"搜索中…",
   genz:{
     navGuide:"GUIDE",
     heroErr:"ERROR 404 — BUT MAKE IT A GAME",
-    tagline:"we make games about stuff that isn't supposed to exist. that's literally the whole job.",
-    taglineSub:"存在しないはずのものを、探しにいくゲーム会社。",
+    tagline:"",
+    taglineSub:"",
     winTitle:"speculative404.exe — not responding (iconic)",
     winMin:"minimize", winMax:"maximize", winCloseBtn:"close",
     winP1:"the page you're looking for? yeah, it's not here.",
