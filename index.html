@@ -220,7 +220,7 @@
   }
   @media (max-width:720px){
     /* both header rows stay pinned while scrolling:
-       row 1 = logo + GAMES/STUDIO/LOG/TIP,
+       row 1 = logo + GAMES/GUIDE/STUDIO/LOG/TIP,
        row 2 = 日本語/中文/English/Z/GENZ.
        header height = 6 + 34 + 8 + 38 + 6 = 92,
        so anchors clear it with scroll-margin-top:100px. */
@@ -229,13 +229,13 @@
     header .wrap{padding-left:10px;padding-right:10px}
     .nav{gap:8px 6px}
     /* banner stays actual size (88x31); the nav buttons share the rest
-       of the row, so logo + GAMES/STUDIO/LOG/TIP fit on one line */
+       of the row, so logo + GAMES/GUIDE/STUDIO/LOG/TIP fit on one line */
     .logo{flex:none}
-    .nav nav{flex:1 1 auto;flex-wrap:nowrap;gap:4px}
+    .nav nav{flex:1 1 auto;flex-wrap:nowrap;gap:3px}
     .nav nav a{
       flex:1 1 0;min-width:0;height:34px;padding:0 2px;
       display:inline-flex;align-items:center;justify-content:center;
-      font-size:clamp(9.5px,2.9vw,12px);line-height:1;white-space:nowrap;
+      font-size:clamp(9px,2.6vw,12px);letter-spacing:-.01em;line-height:1;white-space:nowrap;
     }
     .langbar{order:3;flex-basis:100%;margin-left:0}
     .langbar button{flex:1;padding:0 4px;height:38px;font-size:12px;line-height:1}
@@ -375,7 +375,17 @@
     font-family:"DotGothic16 Marquee","DotGothic16","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;
     font-size:18px;font-weight:400;letter-spacing:.04em;line-height:1.75;
   }
+  .guidebook-row{margin:-18px 0 38px}
+  .guidebook-btn{
+    display:inline-flex;align-items:center;gap:9px;min-height:50px;max-width:100%;
+    padding:11px 22px;font-weight:700;font-size:15px;line-height:1.45;text-align:center;
+    color:var(--ink);text-decoration:none;background:var(--chrome);
+    border:1px solid var(--chrome-darker);box-shadow:var(--bevel-out);
+  }
+  .guidebook-btn:active{box-shadow:var(--bevel-pressed);background-image:var(--dither);background-size:2px 2px}
   @media (max-width:640px){
+    .guidebook-row{margin:-14px 0 30px}
+    .guidebook-btn{width:100%;justify-content:center;padding:11px 12px;font-size:14.5px}
     section{padding:36px 10px}
     section .wrap{padding:3px 16px 32px}
     .sec-head{margin:0 -13px 24px}
@@ -1409,6 +1419,7 @@
     <a class="logo" href="#top" aria-label="speculative404"><img class="banner-img" src="data:image/png;base64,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" width="88" height="31" alt="speculative404のバナー" /></a>
     <nav aria-label="サイト内リンク">
       <a href="#games">GAMES</a>
+      <a href="guide/">GUIDE</a>
       <a href="#studio">STUDIO</a>
       <a href="#log">LOG</a>
       <a href="#tip">TIP</a>
@@ -1474,6 +1485,7 @@
         <h2>遊べるゲーム</h2>
       </div>
       <p class="sec-lead games-lead">問いの大きさが広がっていく順に、<br>ゲームという形をした探査機を並べました。<br>すべてブラウザで遊べます。</p>
+      <div class="guidebook-row"><a class="guidebook-btn" href="guide/">📖 攻略本を見る（難しいのは、仕様です。）</a></div>
 
       <article class="game">
         <div class="game-art">
@@ -2044,7 +2056,7 @@
 
   var STR = {
   zh:{
-    navGames:"游戏", navPlay:"找404", navStudio:"工作室", navLog:"日志",
+    navGames:"游戏", navGuide:"攻略", navPlay:"找404", navStudio:"工作室", navLog:"日志",
 statusSearching:"搜索中…",
     heroErr:"ERROR 404 —— 但把它做成游戏",
     tagline:"一家去寻找<br />本不该存在之物的游戏公司。",
@@ -2055,6 +2067,7 @@ statusSearching:"搜索中…",
     searchPlaceholder:"输入想找的东西…", searchAria:"想找的东西", searchBtn:"搜索",
     gamesH2:"可以玩的游戏", playH2:"找404", studioH2:"关于工作室", logH2:"开发日志",
     gamesLead:"按问题逐渐变大的顺序，<br>排了以游戏为形态的探测器。<br>全部都能在浏览器里玩。",
+    guidebookBtn:"📖 查看攻略指南（难，是设定。）",
     playLead:"这里也放了一个能玩的东西。在一堆相似的数字里，只藏着一个404。",
     logLead:"从不存在的坐标传来的通讯记录。在地球上，它看起来只是普通的开发日志。",
     gno1:"第一艘探测器 — 游戏 01",
@@ -2220,6 +2233,7 @@ statusSearching:"搜索中…",
     ]
   },
   en:{
+    navGuide:"GUIDE",
     tagline:"A game studio that goes looking for things that aren't supposed to exist.",
     taglineSub:"存在しないはずのものを、探しにいくゲーム会社。",
     ctaGames:"See the games ↓", ctaPlay:"Play Find the 404 →",
@@ -2231,6 +2245,7 @@ statusSearching:"搜索中…",
     gamesH2:"Games you can play", playH2:"Find the 404",
     studioH2:"About the studio", logH2:"Dev log",
     gamesLead:"Probes in the form of games,<br>lined up in order of growing questions.<br>All of them are playable in your browser.",
+    guidebookBtn:"📖 Open the guidebook (hard is by design.)",
     playLead:"We also left something playable here. Among a crowd of similar numbers, exactly one 404 is hiding.",
     logLead:"Transmissions received from coordinates that don't exist. On Earth, they apparently look like an ordinary dev log.",
     gsub1:"NORMALITY IS A RELIGION.",
@@ -2396,7 +2411,7 @@ statusSearching:"搜索中…",
     ]
   },
   z:{
-    navGames:"ゲーム", navPlay:"あそぶ", navStudio:"会社", navLog:"ログ",
+    navGames:"ゲーム", navGuide:"攻略本", navPlay:"あそぶ", navStudio:"会社", navLog:"ログ",
     statusSearching:"さがしてる…",
     heroErr:"ERROR 404 だけどゲームにする",
     tagline:"存在しないはずのものを<br />探しにいくゲーム会社。てかそれが仕事。",
@@ -2407,6 +2422,7 @@ statusSearching:"搜索中…",
     searchPlaceholder:"探したいもの入れて…", searchBtn:"さがす",
     gamesH2:"遊べるゲーム", playH2:"404探せ", studioH2:"会社について",
     gamesLead:"問いの大きさ順に、<br>ゲームの形した探査機並べた。<br>全部ブラウザで遊べる。",
+    guidebookBtn:"📖 攻略本みる（難しいのは仕様）",
     playLead:"ここにも遊べるもの置いとく。似た数字の中に404がひとつだけ隠れてる。",
     logLead:"存在しない座標から届いた通信の記録。地球だと、ただの開発ログに見えるらしい。",
     gno1:"第一探査機 — GAME 01",
@@ -2554,6 +2570,7 @@ statusSearching:"搜索中…",
     ]
   },
   genz:{
+    navGuide:"GUIDE",
     heroErr:"ERROR 404 — BUT MAKE IT A GAME",
     tagline:"we make games about stuff that isn't supposed to exist. that's literally the whole job.",
     taglineSub:"存在しないはずのものを、探しにいくゲーム会社。",
@@ -2566,6 +2583,7 @@ statusSearching:"搜索中…",
     gamesH2:"GAMES YOU CAN PLAY", playH2:"FIND THE 404",
     studioH2:"ABOUT THE STUDIO", logH2:"DEV LOG",
     gamesLead:"probes but make them games,<br>ordered by how big the question gets.<br>all playable in your browser, rn.",
+    guidebookBtn:"📖 open the guidebook (it's hard on purpose.)",
     playLead:"we left a playable thing here. one 404 hiding in a sea of lookalike numbers. find it.",
     logLead:"transmissions from coordinates that don't exist. on earth they just look like a dev log, apparently.",
     gno1:"PROBE 01 — FIRST DROP",
@@ -2741,7 +2759,7 @@ statusSearching:"搜索中…",
 
   /* static text targets: [selector, key-or-keys, attribute?] */
   var TARGETS = [
-    [".nav nav a", ["navGames","navStudio","navLog","navTip"]],
+    [".nav nav a", ["navGames","navGuide","navStudio","navLog","navTip"]],
     [".nav .status .status-name", "statusSearching"],
     [".hero .err", "heroErr"],
     [".tagline", "tagline"],
@@ -2755,6 +2773,7 @@ statusSearching:"搜索中…",
     ["#searchBtn", "searchBtn"],
     ["section h2", ["gamesH2","playH2","studioH2","logH2"]],
     [".sec-lead", ["gamesLead","playLead","logLead"]],
+    [".guidebook-btn", "guidebookBtn"],
     [".game-body .gno", ["gno1","gno2","gno3","gno4","gno5","gno6","gno7","gno8"]],
     [".game-body h3", ["gtitle1","gtitle2","gtitle3","gtitle4","gtitle5","gtitle6","gtitle7","gtitle8"]],
     [".game-body .gen", ["gsub1","gsub2","gsub3","gsub4","gsub5","gsub6","gsub7","gsub8"]],
