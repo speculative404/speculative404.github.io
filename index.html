@@ -1317,6 +1317,89 @@
     .art-benevolence .pixel-scene{right:14px;bottom:12px;width:52%}
     .art-benevolence .form-meter{width:28%}
   }
+
+  /* ---------- 探しもの案内: first-visit guide window ----------
+     A small old-Windows dialog floating above the paint dock.
+     No overlay: the page behind it stays scrollable and clickable.
+     Minimizing / closing leaves a taskbar-style button above the dock. */
+  .guide-pop{
+    position:fixed;right:14px;z-index:95;
+    bottom:calc(var(--dock-h,64px) + 12px);
+    width:min(384px,calc(100vw - 24px));
+    background:var(--chrome);box-shadow:var(--bevel-out),6px 6px 0 rgba(0,0,0,.28);
+    padding:3px;color:var(--ink);
+  }
+  .guide-pop[hidden],.guide-bar-btn[hidden]{display:none}
+  @media (prefers-reduced-motion:no-preference){
+    .guide-pop:not([hidden]){animation:guide-in .22s steps(4)}
+    @keyframes guide-in{from{transform:translateY(14px);opacity:0}}
+  }
+  .guide-bar{
+    display:flex;align-items:center;gap:6px;padding:4px 5px 4px 10px;
+    background:var(--title-grad);color:var(--title-ink);
+    font-family:Tahoma,Verdana,sans-serif;font-size:13px;font-weight:700;letter-spacing:.02em;
+  }
+  .guide-bar .sp{flex:1}
+  .guide-bar .guide-title{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .guide-body{
+    padding:16px 16px 16px;max-height:calc(100dvh - var(--dock-h,64px) - 120px);
+    overflow-y:auto;overscroll-behavior:contain;
+  }
+  .guide-q{font-size:19px;font-weight:700;line-height:1.5;margin:0}
+  .guide-lead{font-size:13px;color:var(--muted);line-height:1.7;margin:6px 0 14px}
+  .guide-opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .guide-opt{
+    display:flex;align-items:center;gap:8px;text-align:left;
+    min-height:46px;padding:8px 10px;cursor:pointer;
+    font-family:inherit;font-size:14px;font-weight:700;line-height:1.4;color:var(--ink);
+    background:var(--chrome);border:none;box-shadow:var(--bevel-out);
+  }
+  .guide-opt:active{box-shadow:var(--bevel-pressed);background-image:var(--dither);background-size:2px 2px}
+  .guide-opt .gnum{
+    font-family:"Courier New",monospace;font-size:11px;font-weight:700;color:var(--title-ink);
+    background:var(--navy);padding:2px 5px;flex:none;
+  }
+  .guide-opt.is-unknown{grid-column:1/-1;justify-content:center;color:var(--muted)}
+  .guide-found{
+    font-family:"Courier New","MS Gothic",monospace;font-size:13px;font-weight:700;line-height:1.8;
+    color:var(--log-ink);background:var(--field);box-shadow:var(--bevel-in);padding:9px 12px;margin:0 0 14px;
+  }
+  .guide-found .hit{color:var(--red)}
+  .guide-game-no{font-family:"Courier New",monospace;font-size:12px;font-weight:700;color:var(--red);letter-spacing:.14em;margin:0}
+  .guide-game-title{font-size:26px;font-weight:700;line-height:1.3;margin:4px 0 2px;overflow-wrap:break-word}
+  .guide-game-sub{font-family:"Courier New",monospace;font-size:12.5px;font-weight:700;color:var(--navy);letter-spacing:.05em;margin:0}
+  .guide-game-intro{font-size:14.5px;line-height:1.75;margin:12px 0 0}
+  .guide-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+  .guide-play{
+    display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:11px 24px;
+    font-weight:700;font-size:15px;color:var(--title-ink);text-decoration:none;
+    background:var(--navy);border:1px solid var(--chrome-darker);box-shadow:var(--bevel-out);
+  }
+  .guide-play:active{box-shadow:var(--bevel-pressed)}
+  .guide-again,.guide-404{
+    display:inline-flex;align-items:center;min-height:48px;padding:11px 16px;cursor:pointer;
+    font-family:inherit;font-weight:700;font-size:14px;color:var(--ink);text-decoration:none;
+    background:var(--chrome);border:1px solid var(--chrome-darker);box-shadow:var(--bevel-out);
+  }
+  .guide-again:active,.guide-404:active{box-shadow:var(--bevel-pressed);background-image:var(--dither);background-size:2px 2px}
+  /* minimized: taskbar button sitting on top of the paint dock */
+  .guide-bar-btn{
+    position:fixed;left:14px;z-index:95;
+    bottom:calc(var(--dock-h,64px) + 12px);
+    max-width:calc(100vw - 28px);
+    display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:9px 16px;
+    font-family:inherit;font-size:14px;font-weight:700;color:var(--ink);cursor:pointer;
+    background:var(--chrome);border:none;box-shadow:var(--bevel-out),4px 4px 0 rgba(0,0,0,.25);
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .guide-bar-btn:active{box-shadow:var(--bevel-pressed)}
+  @media (max-width:640px){
+    .guide-pop{right:12px;left:12px;width:auto}
+    .guide-body{padding:14px 14px 14px}
+    .guide-q{font-size:17.5px}
+    .guide-opt{font-size:13.5px;min-height:44px}
+    .guide-bar-btn{left:12px;font-size:13.5px}
+  }
 </style>
 </head>
 <body>
@@ -1830,6 +1913,18 @@
   </div>
 </footer>
 
+<!-- 探しもの案内: first-visit guide window (minimizes to a taskbar button) -->
+<div class="guide-pop" id="guidePop" role="dialog" aria-labelledby="guideTitle" tabindex="-1" hidden>
+  <div class="guide-bar">
+    <span class="guide-title" id="guideTitle">🔍 探しもの案内.exe</span>
+    <span class="sp"></span>
+    <button class="win-btn" type="button" id="guideMin" aria-label="最小化">_</button>
+    <button class="win-btn" type="button" id="guideClose" aria-label="閉じる">×</button>
+  </div>
+  <div class="guide-body" id="guideBody"></div>
+</div>
+<button class="guide-bar-btn" id="guideBarBtn" type="button" hidden>🔍 <span id="guideBarText">あなたは何を探していますか？</span></button>
+
 <!-- PAINT DOCK: one color at a time, like MS Paint -->
 <div id="paintSpacer" aria-hidden="true"></div>
 <div class="paint-dock collapsed" id="paintDock" role="region" aria-label="配色ペイント">
@@ -1918,7 +2013,26 @@
     counterKiriban:"★ キリ番です！404の倍数を踏みました。おめでとうございます。",
     counterNext:"キリ番は404の倍数。次のキリ番まであと{n}回。",
     bannerCopied:"コピーしました。あなたのサイトに貼ってください。",
-    bannerCopyFail:"コピーできませんでした。上のコードを選択してコピーしてください。"
+    bannerCopyFail:"コピーできませんでした。上のコードを選択してコピーしてください。",
+    guideTitle:"🔍 探しもの案内.exe",
+    guideQ:"あなたは何を探していますか？",
+    guideLead:"探しものに近いものを選んでください。最初の一機をご案内します。",
+    guideBar:"あなたは何を探していますか？",
+    guideMin:"最小化", guideClose:"閉じる",
+    guideFound:"&gt; <span class='hit'>見つかりました。</span>（存在しないはずでしたが）",
+    guideRandom:"&gt; <span class='hit'>見つかりました。</span>「わからない」も立派な探しものです。ランダムに一機選びました。",
+    guidePlay:"遊ぶ", guideAgain:"別のものを探す", guide404:"「404を探せ」で遊ぶ →",
+    guideOpts:["自分らしさ","自分の存在","他人の気持ち","愛の値段","人生の所有権","歴史が繰り返す理由","世界の責任","幸福の正体","わからない"],
+    guideIntros:[
+      "許可範囲の中で「自分らしく」生きる、社会適応シミュレーション。",
+      "誰にも定義されない存在を検索する、存在404。",
+      "箱の中のカブトムシ。見えているのに、わからない他者との観察。",
+      "人間関係を資産化する銀行で、愛の値段を査定する。",
+      "人生そのものが月額制。解約できるのは、どれ？",
+      "戦争も平和もリサイクルしながら文明を経営する、人類経営ゲーム。",
+      "世界を維持するシステムATLAS。その責任を、誰が引き受けるのか。",
+      "善意が人類を終わらせる。幸福を守る存在との対話。"
+    ]
   };
   var GAME_NAMES = {
     ja:[["NORMAL™", "正常という名の宗教", "normal/"],["EXISTENCE NOT FOUND", "存在404", "existence-not-found/"],["VISIBLE, UNKNOWN", "箱の中のカブトムシ", "visible-unknown/"],["COLLATERAL", "人間担保", "collateral/"],["HUMAN SUBSCRIPTION", "人生はサブスク", "human-subscription/"],["RECYCLABLE?", "人類経営ゲーム", "recyclable/"],["ATLAS OFFLINE", "世界は誰の責任か", "atlas-offline/"],["BENEVOLENCE™", "善意による人類の終焉", "benevolence/"]],
@@ -2084,7 +2198,26 @@ statusSearching:"搜索中…",
     bannerCopy:"复制HTML代码", bannerSave:"保存链接图",
     bannerAlt:"speculative404 的链接图", bannerCodeAria:"可粘贴的HTML代码",
     bannerCopied:"已复制。贴到你的网站上吧。",
-    bannerCopyFail:"复制失败。请选中上面的代码手动复制。"
+    bannerCopyFail:"复制失败。请选中上面的代码手动复制。",
+    guideTitle:"🔍 寻物指南.exe",
+    guideQ:"你在找什么？",
+    guideLead:"选一个最接近你想找的东西，我们带你去第一艘探测器。",
+    guideBar:"你在找什么？",
+    guideMin:"最小化", guideClose:"关闭",
+    guideFound:"&gt; <span class='hit'>找到了。</span>（虽然本不该存在）",
+    guideRandom:"&gt; <span class='hit'>找到了。</span>“不知道”也是正经的寻物。随机为你选了一艘。",
+    guidePlay:"去玩", guideAgain:"找别的东西", guide404:"玩“找404” →",
+    guideOpts:["做自己","自己的存在","他人的心情","爱的价格","人生的所有权","历史重演的理由","世界的责任","幸福的真面目","不知道"],
+    guideIntros:[
+      "在许可范围内“做自己”的社会适应模拟。",
+      "搜索一个不被任何人定义之存在的，存在404。",
+      "箱子里的独角仙。看得见，却不懂的他人观察。",
+      "在把人际关系资产化的银行里，为爱估价。",
+      "人生本身是订阅制。能退订的，是哪一个？",
+      "把战争与和平都回收再利用的人类经营游戏。",
+      "维持世界的系统ATLAS。这份责任，由谁承担？",
+      "善意终结人类。与守护幸福的存在对话。"
+    ]
   },
   en:{
     tagline:"A game studio that goes looking for things that aren't supposed to exist.",
@@ -2241,7 +2374,26 @@ statusSearching:"搜索中…",
     bannerCopy:"Copy the HTML", bannerSave:"Save the banner image",
     bannerAlt:"speculative404 banner", bannerCodeAria:"HTML code to paste",
     bannerCopied:"Copied. Paste it into your site.",
-    bannerCopyFail:"Couldn't copy. Select the code above and copy it manually."
+    bannerCopyFail:"Couldn't copy. Select the code above and copy it manually.",
+    guideTitle:"🔍 LOST & FOUND.exe",
+    guideQ:"What are you looking for?",
+    guideLead:"Pick the closest thing. We'll take you to your first probe.",
+    guideBar:"What are you looking for?",
+    guideMin:"Minimize", guideClose:"Close",
+    guideFound:"&gt; <span class='hit'>Found it.</span> (It wasn't supposed to exist, though.)",
+    guideRandom:"&gt; <span class='hit'>Found it.</span> “I don't know” is a fine thing to look for. One probe, chosen at random.",
+    guidePlay:"Play", guideAgain:"Look for something else", guide404:"Play Find the 404 →",
+    guideOpts:["Being yourself","Your own existence","Other people's feelings","The price of love","Who owns your life","Why history repeats","Responsibility for the world","What happiness really is","I don't know"],
+    guideIntros:[
+      "A social-adaptation sim about being yourself — within the permitted range.",
+      "Existence 404: searching for a self nobody has defined.",
+      "The beetle in the box. Watching others you can see but cannot know.",
+      "A bank that turns relationships into assets. Get love appraised.",
+      "Life itself, on a monthly plan. Which parts can you cancel?",
+      "Manage humanity, recycling war, peace, and everything between.",
+      "ATLAS maintains the world. Whose responsibility is it, really?",
+      "Benevolence ends humanity. A dialogue with whatever guards your happiness."
+    ]
   },
   z:{
     navGames:"ゲーム", navPlay:"あそぶ", navStudio:"会社", navLog:"ログ",
@@ -2380,7 +2532,26 @@ statusSearching:"搜索中…",
     bannerCopy:"HTMLコピーする", bannerSave:"バナー画像保存する",
     bannerAlt:"speculative404のバナー", bannerCodeAria:"貼り付け用HTML",
     bannerCopied:"コピーした。自分のサイトに貼ってね。",
-    bannerCopyFail:"コピーできなかった。上のコード選んでコピーして。"
+    bannerCopyFail:"コピーできなかった。上のコード選んでコピーして。",
+    guideTitle:"🔍 探しもの案内.exe",
+    guideQ:"何探してる？",
+    guideLead:"近いやつ選んで。最初の一機、案内する。",
+    guideBar:"何探してる？",
+    guideMin:"最小化", guideClose:"閉じる",
+    guideFound:"&gt; <span class='hit'>見つかった。</span>（存在しないはずだったけど）",
+    guideRandom:"&gt; <span class='hit'>見つかった。</span>「わかんない」も立派な探しもの。ランダムで一機選んだ。",
+    guidePlay:"遊ぶ", guideAgain:"別のやつ探す", guide404:"「404を探せ」で遊ぶ →",
+    guideOpts:["自分らしさ","自分の存在","他人の気持ち","愛の値段","人生の所有権","歴史リピる理由","世界の責任","幸福の正体","わかんない"],
+    guideIntros:[
+      "許可範囲の中で「自分らしく」生きる社会適応シミュレーション。",
+      "誰にも定義されてない存在を検索する、存在404。",
+      "箱の中のカブトムシ。見えてるのにわからない他者の観察。",
+      "人間関係を資産化する銀行で、愛の値段を査定するやつ。",
+      "人生そのものが月額制。解約できるの、どれ？",
+      "戦争も平和もリサイクルする人類経営ゲーム。",
+      "世界を維持するATLAS。その責任、誰が持つの？",
+      "善意で人類終わる。幸福を守る存在との対話。"
+    ]
   },
   genz:{
     heroErr:"ERROR 404 — BUT MAKE IT A GAME",
@@ -2535,7 +2706,26 @@ statusSearching:"搜索中…",
     bannerCopy:"copy the HTML", bannerSave:"save the banner",
     bannerAlt:"speculative404 banner", bannerCodeAria:"HTML code to paste",
     bannerCopied:"copied. go paste it on your site.",
-    bannerCopyFail:"copy failed. select the code above and copy it yourself."
+    bannerCopyFail:"copy failed. select the code above and copy it yourself.",
+    guideTitle:"🔍 lost & found.exe",
+    guideQ:"what r u looking for?",
+    guideLead:"pick the closest one. we'll send u to ur first probe.",
+    guideBar:"what r u looking for?",
+    guideMin:"minimize", guideClose:"close",
+    guideFound:"&gt; <span class='hit'>found it.</span> (it wasn't supposed to exist btw)",
+    guideRandom:"&gt; <span class='hit'>found it.</span> “idk” is a valid search. one probe, picked at random.",
+    guidePlay:"play it", guideAgain:"search something else", guide404:"play find-the-404 →",
+    guideOpts:["being yourself","existing fr","what others feel","the price of love","who owns your life","why history repeats","saving the world","what happiness even is","idk"],
+    guideIntros:[
+      "being yourself, but only within the permitted range. social adaptation sim.",
+      "existence 404: searching for a self nobody defined.",
+      "beetle in a box. u can see others, u just can't know them.",
+      "a bank that turns relationships into assets. get love appraised.",
+      "life itself is a subscription. what can u even cancel?",
+      "manage humanity. recycle war, peace, all of it.",
+      "ATLAS maintains the world. whose problem is that, actually?",
+      "kindness ends humanity. talk to whatever guards ur happiness."
+    ]
   }
   };
 
@@ -3190,7 +3380,11 @@ statusSearching:"搜索中…",
   /* show / hide the dock; the spacer keeps the footer clear of it */
   var dock = document.getElementById("paintDock");
   var spacer = document.getElementById("paintSpacer");
-  function fitSpacer(){ spacer.style.height = dock.offsetHeight + "px"; }
+  function fitSpacer(){
+    spacer.style.height = dock.offsetHeight + "px";
+    /* the guide window / taskbar button float just above the dock */
+    document.documentElement.style.setProperty("--dock-h", dock.offsetHeight + "px");
+  }
   if(window.ResizeObserver) new ResizeObserver(fitSpacer).observe(dock);
   window.addEventListener("resize", fitSpacer);
   function setDock(open){
@@ -3206,6 +3400,93 @@ statusSearching:"搜索中…",
   refreshPaintUI();
   fitSpacer();
 
+  /* ---------- 探しもの案内: first-visit guide window ----------
+     Opens by itself only on the first visit (remembered in localStorage).
+     Minimize (_) or close (×) leaves a taskbar-style button above the
+     paint dock; tapping it reopens the window. No overlay, so the page
+     behind it keeps scrolling. */
+  var guidePop = document.getElementById("guidePop");
+  var guideBody = document.getElementById("guideBody");
+  var guideBarBtn = document.getElementById("guideBarBtn");
+  var guideView = { type:"q" }; /* q | result (idx, random) */
+  var GUIDE_KEY = "speculative404-guide-seen-v1";
+
+  function renderGuide(){
+    document.getElementById("guideTitle").textContent = T("guideTitle");
+    document.getElementById("guideMin").setAttribute("aria-label", T("guideMin"));
+    document.getElementById("guideClose").setAttribute("aria-label", T("guideClose"));
+    document.getElementById("guideBarText").textContent = T("guideBar");
+    if(guideView.type === "result"){
+      var name = GAME_NAMES[LANG][guideView.idx];
+      guideBody.innerHTML =
+        "<p class='guide-found'>" + T(guideView.random ? "guideRandom" : "guideFound") + "</p>" +
+        "<p class='guide-game-no'>PROBE 0" + (guideView.idx + 1) + " / 08</p>" +
+        "<p class='guide-game-title'>" + name[0] + "</p>" +
+        "<p class='guide-game-sub'>" + name[1] + "</p>" +
+        "<p class='guide-game-intro'>" + T("guideIntros")[guideView.idx] + "</p>" +
+        "<div class='guide-actions'>" +
+          "<a class='guide-play' href='" + name[2] + "'>" + T("guidePlay") + " →</a>" +
+          "<button class='guide-again' type='button' id='guideAgain'>" + T("guideAgain") + "</button>" +
+          (guideView.random
+            ? "<a class='guide-404' href='#play' id='guide404Link'>" + T("guide404") + "</a>"
+            : "") +
+        "</div>";
+      document.getElementById("guideAgain").addEventListener("click", function(){
+        guideView = { type:"q" };
+        renderGuide();
+      });
+      var link404 = document.getElementById("guide404Link");
+      if(link404) link404.addEventListener("click", function(){ setGuideOpen(false); });
+    } else {
+      var opts = T("guideOpts").map(function(label, i){
+        if(i === 8){
+          return "<button class='guide-opt is-unknown' type='button' data-guide-opt='8'>？ " + label + "</button>";
+        }
+        return "<button class='guide-opt' type='button' data-guide-opt='" + i + "'>" +
+          "<span class='gnum'>0" + (i + 1) + "</span><span>" + label + "</span></button>";
+      }).join("");
+      guideBody.innerHTML =
+        "<p class='guide-q'>" + T("guideQ") + "</p>" +
+        "<p class='guide-lead'>" + T("guideLead") + "</p>" +
+        "<div class='guide-opts'>" + opts + "</div>";
+      guideBody.querySelectorAll("[data-guide-opt]").forEach(function(btn){
+        btn.addEventListener("click", function(){
+          var i = parseInt(btn.getAttribute("data-guide-opt"), 10);
+          if(i === 8){
+            guideView = { type:"result", idx:Math.floor(Math.random() * 8), random:true };
+          } else {
+            guideView = { type:"result", idx:i, random:false };
+          }
+          renderGuide();
+          guideBody.scrollTop = 0;
+        });
+      });
+    }
+  }
+  function setGuideOpen(open){
+    guidePop.hidden = !open;
+    guideBarBtn.hidden = open;
+  }
+  document.getElementById("guideMin").addEventListener("click", function(){ setGuideOpen(false); });
+  document.getElementById("guideClose").addEventListener("click", function(){ setGuideOpen(false); });
+  guideBarBtn.addEventListener("click", function(){
+    setGuideOpen(true);
+    guidePop.focus({ preventScroll:true });
+  });
+  guidePop.addEventListener("keydown", function(e){
+    if(e.key === "Escape"){ setGuideOpen(false); guideBarBtn.focus({ preventScroll:true }); }
+  });
+  renderGuide();
+  var guideSeen = false;
+  try{ guideSeen = !!window.localStorage.getItem(GUIDE_KEY); }catch(e){}
+  if(guideSeen){
+    setGuideOpen(false);
+  } else {
+    try{ window.localStorage.setItem(GUIDE_KEY, "1"); }catch(e){}
+    setGuideOpen(false);
+    setTimeout(function(){ setGuideOpen(true); }, reduced ? 0 : 700);
+  }
+
   /* ---------- translation tab bar: switch the whole site ---------- */
   function applyLang(lang){
     if(!HTML_LANG[lang]) return;
@@ -3217,6 +3498,7 @@ statusSearching:"搜索中…",
     renderTipView();
     renderCounter();
     renderBannerMsg();
+    renderGuide();
     refreshPaintUI();
     document.getElementById("paintToggle").textContent =
       dock.classList.contains("collapsed") ? T("dockOpen") : T("dockHide");
