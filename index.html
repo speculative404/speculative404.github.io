@@ -1407,6 +1407,11 @@
     white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
   }
   .guide-bar-btn:active{box-shadow:var(--bevel-pressed)}
+  /* while the paint dock is open, its palette owns the bottom of the
+     screen: hide the minimized guide button so it never sits on top
+     of the palette; it returns when the dock closes. The guide
+     window itself is unaffected. */
+  body.paint-open .guide-bar-btn{display:none}
   @media (max-width:640px){
     .guide-pop{right:12px;left:12px;width:auto}
     .guide-body{padding:14px 14px 14px}
@@ -3404,6 +3409,8 @@ statusSearching:"搜索中…",
   window.addEventListener("resize", fitSpacer);
   function setDock(open){
     dock.classList.toggle("collapsed", !open);
+    /* CSS hides the minimized guide button while paint is open */
+    document.body.classList.toggle("paint-open", open);
     var label = open ? T("dockHide") : T("dockOpen");
     document.getElementById("paintToggle").textContent = label;
     document.getElementById("paintToggle").setAttribute("aria-expanded", open ? "true" : "false");
