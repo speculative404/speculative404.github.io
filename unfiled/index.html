@@ -8,181 +8,569 @@
     <title>UNFILED VOICES 静的版</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Shippori+Mincho+B1:wght@400;500;700;800&family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet" />
     <style>
+      :root {
+        color-scheme: light;
+        --text: #2b2440;
+        --dim: #5d5570;
+        --border: rgba(43, 36, 64, 0.28);
+        --accent: #c8402f;
+        --tiffany: #0abab5;
+        --paper: #fffdf7;
+        --ink: #16130e;
+        --ink-dim: #6d675a;
+        --font-mincho: "Shippori Mincho B1", "Hiragino Mincho ProN", "Yu Mincho", serif;
+        --font-gothic: "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+        --font-dot: "DotGothic16", "Hiragino Kaku Gothic ProN", sans-serif;
+        --font-maru: "Zen Maru Gothic", "Hiragino Maru Gothic ProN", "Hiragino Kaku Gothic ProN", sans-serif;
+      }
       * { box-sizing: border-box; }
-      html, body { height: 100%; }
+      html, body { margin: 0; padding: 0; }
       body {
+        font-family: var(--font-gothic);
+        color: var(--text);
+        -webkit-text-size-adjust: 100%;
+      }
+      button {
+        font: inherit;
+        color: inherit;
+        background: none;
+        border: 0;
+        padding: 0;
         margin: 0;
-        overflow: hidden;
-        font-family: "DotGothic16", sans-serif;
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
       }
+      [hidden] { display: none !important; }
 
-      /* ---------- 夕景：多層グラデーションの空 ---------- */
-      .sky {
-        position: fixed;
-        inset: 0;
-        overflow: hidden;
+      /* ---------- 夕景（元ページと同じ多層の空） ---------- */
+      #app {
+        min-height: 100dvh;
+        padding-bottom: 84px;
         background:
-          radial-gradient(ellipse 55% 38% at 18% 22%, rgba(255, 20, 147, 0.50), rgba(255, 20, 147, 0) 70%),
-          radial-gradient(ellipse 48% 34% at 84% 16%, rgba(10, 186, 181, 0.55), rgba(10, 186, 181, 0) 70%),
-          radial-gradient(ellipse 60% 40% at 78% 62%, rgba(255, 105, 180, 0.42), rgba(255, 105, 180, 0) 72%),
-          radial-gradient(ellipse 52% 36% at 12% 74%, rgba(10, 186, 181, 0.48), rgba(10, 186, 181, 0) 70%),
-          radial-gradient(ellipse 44% 30% at 52% 40%, rgba(255, 183, 197, 0.45), rgba(255, 183, 197, 0) 70%),
-          radial-gradient(ellipse 70% 34% at 50% 96%, rgba(255, 140, 90, 0.55), rgba(255, 140, 90, 0) 72%),
-          radial-gradient(ellipse 36% 26% at 64% 84%, rgba(10, 186, 181, 0.35), rgba(10, 186, 181, 0) 70%),
-          radial-gradient(ellipse 34% 24% at 34% 58%, rgba(255, 20, 147, 0.28), rgba(255, 20, 147, 0) 70%),
-          linear-gradient(180deg,
-            #3a2a6b 0%,
-            #6d3a8f 18%,
-            #b84a9e 36%,
-            #ff6b9d 54%,
-            #ff9e7d 70%,
-            #ffc98a 84%,
-            #ffe3ae 100%);
+          radial-gradient(ellipse 90% 55% at 18% 8%, rgba(121, 181, 224, 0.95) 0%, rgba(121, 181, 224, 0) 70%),
+          radial-gradient(ellipse 70% 50% at 85% 22%, rgba(168, 212, 240, 0.75) 0%, rgba(168, 212, 240, 0) 70%),
+          radial-gradient(ellipse 80% 60% at 72% 58%, rgba(243, 150, 185, 0.8) 0%, rgba(243, 150, 185, 0) 70%),
+          radial-gradient(ellipse 65% 45% at 25% 68%, rgba(233, 195, 217, 0.85) 0%, rgba(233, 195, 217, 0) 70%),
+          radial-gradient(ellipse 75% 40% at 55% 96%, rgba(255, 181, 158, 0.95) 0%, rgba(255, 181, 158, 0) 72%),
+          radial-gradient(ellipse 50% 38% at 8% 92%, rgba(247, 184, 164, 0.8) 0%, rgba(247, 184, 164, 0) 70%),
+          radial-gradient(ellipse 45% 35% at 95% 82%, rgba(233, 160, 200, 0.7) 0%, rgba(233, 160, 200, 0) 70%),
+          linear-gradient(165deg, #6ea9d8 0%, #a8d4f0 30%, #d9b8dd 58%, #f7b8a4 85%, #ffb59e 100%);
       }
-      /* 空の色がごくゆっくり呼吸する */
-      .sky::after {
-        content: "";
-        position: absolute;
-        inset: -10%;
-        background:
-          radial-gradient(ellipse 40% 30% at 30% 34%, rgba(10, 186, 181, 0.30), rgba(10, 186, 181, 0) 70%),
-          radial-gradient(ellipse 42% 30% at 70% 30%, rgba(255, 20, 147, 0.30), rgba(255, 20, 147, 0) 70%);
-        animation: skyBreath 14s ease-in-out infinite alternate;
-        pointer-events: none;
-      }
-      @keyframes skyBreath {
-        from { opacity: 0.35; transform: translate3d(-1.5%, 0, 0) scale(1); }
-        to   { opacity: 1;    transform: translate3d(1.5%, -1%, 0) scale(1.04); }
-      }
-
-      /* ---------- 漂う「存在」「不在」 ---------- */
-      .floater {
-        position: absolute;
-        left: 0; top: 0;
-        white-space: nowrap;
-        line-height: 1;
-        letter-spacing: 0.08em;
-        will-change: transform;
-        user-select: none;
-        -webkit-user-select: none;
-        text-shadow: 0 2px 14px rgba(255, 255, 255, 0.35);
-      }
-      .floater.existence { color: #ff1493; }
-      .floater.absence   { color: #0abab5; }
-      .floater.size-l { font-size: clamp(42px, 9vw, 64px); }
-      .floater.size-m { font-size: clamp(30px, 6.5vw, 46px); }
-      .floater.size-s { font-size: clamp(20px, 4.5vw, 30px); }
-
-      /* ---------- 小さい白い「なんで」 ---------- */
-      .nande {
-        position: absolute;
-        color: #ffffff;
-        font-size: clamp(11px, 2.6vw, 15px);
-        letter-spacing: 0.1em;
-        white-space: nowrap;
-        user-select: none;
-        -webkit-user-select: none;
-        text-shadow: 0 1px 8px rgba(90, 30, 120, 0.45);
-        animation: sway 5s ease-in-out infinite alternate;
-        will-change: transform;
-      }
-      @keyframes sway {
-        from { transform: translate3d(-5px, -3px, 0) rotate(-4deg); }
-        to   { transform: translate3d(5px, 4px, 0) rotate(4deg); }
-      }
-
-      /* ---------- 中央の瞑想する人 ---------- */
-      .person {
-        position: absolute;
-        left: 50%;
-        top: 50%;
-        width: clamp(170px, 42vw, 280px);
-        transform: translate(-50%, -54%);
-        pointer-events: none;
-        z-index: 3;
-      }
-      .person svg {
-        display: block;
+      main {
+        margin: 0 auto;
         width: 100%;
-        height: auto;
-        filter: drop-shadow(0 6px 26px rgba(255, 255, 255, 0.45));
+        max-width: 48rem;
+        padding: 24px 16px 64px;
       }
-      /* 真ん中の光：ティファニーブルーとピンクの混ざり */
-      .core {
-        position: absolute;
-        left: 50%;
-        top: 56%;
-        width: 34%;
-        aspect-ratio: 1;
-        transform: translate(-50%, -50%);
-        border-radius: 50%;
+
+      /* ---------- 書くボタン／書く欄 ---------- */
+      .write-row { display: flex; justify-content: flex-end; }
+      .write-btn {
+        display: flex;
+        min-height: 44px;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        border: 1px solid rgba(255, 255, 255, 0.7);
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.6);
+        padding: 0 20px;
+        font-size: 14px;
+        letter-spacing: 0.2em;
+        box-shadow: 0 6px 20px rgba(43, 36, 64, 0.10);
+        backdrop-filter: blur(2px);
+        transition: background 0.2s;
+      }
+      .write-btn:hover { background: rgba(255, 255, 255, 0.85); }
+      .write-btn .plus { font-size: 16px; line-height: 1; }
+
+      .eform {
+        margin-top: 16px;
+        border: 1px solid rgba(255, 255, 255, 0.7);
+        background: rgba(255, 255, 255, 0.7);
+        padding: 24px 20px;
+        box-shadow: 0 10px 30px rgba(43, 36, 64, 0.12);
+        backdrop-filter: blur(2px);
+      }
+      .eform .form-title { font-size: 12px; letter-spacing: 0.25em; color: var(--dim); margin: 0; }
+      .eform fieldset { border: 0; margin: 20px 0 0; padding: 0; }
+      .eform legend { font-size: 14px; font-weight: 700; padding: 0; }
+      .chips { margin-top: 12px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+      .chip {
+        display: flex;
+        min-height: 48px;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid var(--border);
+        background: rgba(255, 255, 255, 0.6);
+        padding: 8px;
+        font-size: 14px;
+        color: var(--text);
+      }
+      .chip:hover { border-color: var(--dim); }
+      .chip .en { font-size: 9px; letter-spacing: 0.1em; opacity: 0.6; font-family: var(--font-gothic); }
+      .chip.active { border-color: var(--tiffany); background: var(--tiffany); font-weight: 700; color: #fff; }
+      .chip.dashed:not(.active) { border-style: dashed; }
+      .chip.scream { transform: rotate(-1deg); font-weight: 900; }
+      .chip.mincho { font-family: var(--font-mincho); }
+      .chip.maru { font-family: var(--font-maru); }
+      .chip.mono { font-family: ui-monospace, monospace; font-size: 12px; }
+      .eform .body-label { display: block; margin-top: 20px; font-size: 14px; font-weight: 700; }
+      .eform textarea {
+        margin-top: 8px;
+        width: 100%;
+        border: 1px solid var(--border);
+        background: #fff;
+        padding: 12px;
+        color: var(--text);
+        font-family: var(--font-mincho);
+        font-size: 16px;
+        line-height: 2;
+        resize: vertical;
+      }
+      .eform textarea.ta-scream { font-family: var(--font-gothic); font-size: 24px; font-weight: 900; line-height: 1.4; color: var(--accent); }
+      .eform textarea.ta-murmur { font-family: ui-monospace, monospace; font-size: 14px; line-height: 1.7; }
+      .eform .form-error { margin: 12px 0 0; font-size: 14px; color: var(--accent); }
+      .eform .form-btns { margin-top: 24px; display: flex; flex-wrap: wrap; gap: 12px; }
+      .btn-release { background: var(--tiffany); padding: 10px 24px; font-size: 14px; font-weight: 700; letter-spacing: 0.1em; color: #fff; min-height: 40px; }
+      .btn-cancel { border: 1px solid var(--border); background: rgba(255, 255, 255, 0.6); padding: 10px 20px; font-size: 14px; letter-spacing: 0.1em; min-height: 40px; }
+
+      /* ---------- 瞑想する人と中心の光 ---------- */
+      @keyframes breathe {
+        0%, 100% { transform: scale(1); opacity: 0.92; }
+        50% { transform: scale(1.035); opacity: 1; }
+      }
+      .breathe { animation: breathe 6s ease-in-out infinite; transform-origin: 50% 85%; }
+      .settle-glow {
+        background: radial-gradient(circle at 38% 36%,
+          rgba(255, 255, 255, 0.95) 0%,
+          rgba(243, 198, 211, 0.9) 34%,
+          rgba(120, 205, 205, 0.85) 62%,
+          rgba(10, 171, 181, 0.55) 82%,
+          rgba(10, 171, 181, 0) 100%);
+        box-shadow: 0 0 22px 6px rgba(10, 171, 181, 0.4), 0 0 38px 14px rgba(243, 150, 185, 0.35);
+        animation: glow-pulse 4.6s ease-in-out infinite;
+      }
+      .settle-halo {
+        background: radial-gradient(circle,
+          rgba(243, 198, 211, 0.5) 0%,
+          rgba(10, 171, 181, 0.28) 55%,
+          rgba(10, 171, 181, 0) 72%);
+        filter: blur(6px);
+        animation: glow-halo 4.6s ease-in-out infinite;
+      }
+      @keyframes glow-pulse {
+        0%, 100% { transform: scale(1); opacity: 0.82; filter: brightness(1); }
+        50% { transform: scale(1.14); opacity: 1; filter: brightness(1.18); }
+      }
+      @keyframes glow-halo {
+        0%, 100% { transform: scale(0.92); opacity: 0.55; }
+        50% { transform: scale(1.12); opacity: 0.95; }
+      }
+      .suck-ring {
         background: radial-gradient(circle,
           rgba(255, 255, 255, 0.95) 0%,
-          rgba(255, 170, 220, 0.85) 26%,
-          rgba(10, 186, 181, 0.75) 55%,
-          rgba(255, 20, 147, 0.45) 78%,
-          rgba(10, 186, 181, 0) 100%);
-        filter: blur(2px);
-        mix-blend-mode: screen;
-        animation: twinkle 3.8s ease-in-out infinite alternate;
+          rgba(243, 198, 211, 0.8) 38%,
+          rgba(120, 205, 205, 0.6) 66%,
+          rgba(10, 171, 181, 0) 100%);
+        animation: suck-ring 0.95s ease-in infinite;
       }
-      .core::after {
-        content: "";
+      @keyframes suck-ring {
+        0% { transform: scale(0.5); opacity: 0.95; }
+        100% { transform: scale(2.3); opacity: 0.2; }
+      }
+      .figure {
+        position: relative;
+        margin: 16px auto;
+        width: 256px;
+        height: 256px;
+      }
+      @media (min-width: 640px) { .figure { width: 288px; height: 288px; } }
+      .figure svg { display: block; width: 100%; height: 100%; filter: drop-shadow(0 6px 24px rgba(255, 255, 255, 0.65)); }
+      .orb {
         position: absolute;
-        inset: -70%;
-        border-radius: 50%;
-        background: radial-gradient(circle,
-          rgba(255, 150, 210, 0.35) 0%,
-          rgba(10, 186, 181, 0.28) 45%,
-          rgba(255, 255, 255, 0) 70%);
-        animation: coreGlow 5.6s ease-in-out infinite alternate-reverse;
-      }
-      @keyframes coreGlow {
-        from { opacity: 0.5; transform: scale(0.9); }
-        to   { opacity: 1;   transform: scale(1.1); }
-      }
-      @keyframes twinkle {
-        from { opacity: 0.55; transform: translate(-50%, -50%) scale(0.86); }
-        to   { opacity: 1;    transform: translate(-50%, -50%) scale(1.12); }
-      }
-      .core { transform-origin: center; }
-      /* transform競合回避：core本体はtranslate込みでアニメーションする */
-      .core-halo {
-        position: absolute;
-        left: 50%;
-        top: 56%;
-        width: 60%;
-        aspect-ratio: 1;
+        top: 50%; left: 50%;
+        width: 112px; height: 112px;
         transform: translate(-50%, -50%);
-        border-radius: 50%;
-        background: radial-gradient(circle,
-          rgba(255, 190, 225, 0.30) 0%,
-          rgba(140, 235, 230, 0.22) 50%,
-          rgba(255, 255, 255, 0) 72%);
-        animation: haloPulse 5.6s ease-in-out infinite alternate;
-        pointer-events: none;
-      }
-      @keyframes haloPulse {
-        from { opacity: 0.5; transform: translate(-50%, -50%) scale(0.92); }
-        to   { opacity: 1;   transform: translate(-50%, -50%) scale(1.08); }
-      }
-
-      /* ---------- 下部固定バー ---------- */
-      .bar {
-        position: fixed;
-        left: 0; right: 0; bottom: 0;
-        z-index: 10;
-        background: #ffffff;
         display: flex;
         align-items: center;
-        gap: 6px;
+        justify-content: center;
+        border-radius: 50%;
+      }
+      .orb .suckring-el { position: absolute; width: 96px; height: 96px; border-radius: 50%; }
+      .orb .halo-el { position: absolute; width: 96px; height: 96px; border-radius: 50%; }
+      .orb .glow-el { position: relative; display: block; width: 56px; height: 56px; border-radius: 50%; }
+      .foot-light {
+        position: relative;
+        display: flex;
+        width: 80px; height: 80px;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+      }
+      .foot-light .halo-el { position: absolute; width: 64px; height: 64px; border-radius: 50%; }
+      .foot-light .glow-el { position: relative; display: block; width: 40px; height: 40px; border-radius: 50%; }
+
+      /* ---------- 1ページ目：漂う1行バー ---------- */
+      .stage {
+        position: relative;
+        min-height: calc(100dvh - 11rem);
+        overflow: hidden;
+      }
+      .stage.absorbing { pointer-events: none; }
+      .fig-overlay {
+        pointer-events: none;
+        position: absolute;
+        inset: 0;
+        z-index: 10;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .fig-overlay .fig-auto { pointer-events: auto; }
+      .bar {
+        position: absolute;
+        top: 0; left: 0;
+        z-index: 20;
+        display: block;
+        max-width: 76vw;
+        border: 1px solid rgba(255, 255, 255, 0.8);
+        border-radius: 0;
+        background: rgba(255, 255, 255, 0.85);
+        padding: 10px 16px;
+        text-align: left;
+        box-shadow: 0 6px 18px rgba(43, 36, 64, 0.16);
+        backdrop-filter: blur(2px);
+        will-change: transform;
+        transition: background 0.2s;
+      }
+      .bar:hover { background: #fff; }
+      @media (min-width: 640px) { .bar { max-width: 330px; } }
+      .bar .bar-text {
+        display: block;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        font-size: 14px;
+        line-height: 1.4;
+      }
+      @media (min-width: 640px) { .bar .bar-text { font-size: 15px; } }
+      .f-mincho { font-family: var(--font-mincho); }
+      .f-gothic { font-family: var(--font-gothic); }
+      .f-maru { font-family: var(--font-maru); }
+      .f-dot { font-family: var(--font-dot); }
+
+      .slip-wrap {
+        position: absolute;
+        bottom: 12px;
+        left: 50%;
+        z-index: 30;
+        display: flex;
+        width: 100%;
+        transform: translateX(-50%);
+        justify-content: center;
+        padding: 0 16px;
+        pointer-events: none;
+      }
+      .slip { width: 82%; max-width: 448px; transition: opacity 1.6s ease; }
+      @media (min-width: 640px) { .slip { width: 56%; } }
+      @keyframes drift-b {
+        0%, 100% { transform: translate(0, 0) rotate(var(--rot, 0deg)); }
+        33% { transform: translate(-9px, -9px) rotate(calc(var(--rot, 0deg) - 1.8deg)); }
+        66% { transform: translate(5px, -18px) rotate(calc(var(--rot, 0deg) + 1.2deg)); }
+      }
+      @keyframes drift-a {
+        0%, 100% { transform: translate(0, 0) rotate(var(--rot, 0deg)); }
+        50% { transform: translate(7px, -15px) rotate(calc(var(--rot, 0deg) + 2.2deg)); }
+      }
+      @keyframes drift-c {
+        0%, 100% { transform: translate(0, 0) rotate(var(--rot, 0deg)); }
+        50% { transform: translate(-6px, -20px) rotate(calc(var(--rot, 0deg) + 3deg)); }
+      }
+      .drift-a { animation: drift-a 11s ease-in-out infinite; }
+      .drift-b { animation: drift-b 14s ease-in-out infinite; }
+      .drift-c { animation: drift-c 17s ease-in-out infinite; }
+      .release-in [data-absorb] { animation: release-pop 0.8s cubic-bezier(0.2, 0.7, 0.3, 1.15) backwards; }
+      @keyframes release-pop {
+        0% { transform: scale(0.08); opacity: 0; }
+        100% { transform: scale(1); opacity: 1; }
+      }
+      .clamp6 {
+        display: -webkit-box;
+        -webkit-line-clamp: 6;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+
+      /* ---------- 間の文言 ---------- */
+      .interlude {
+        display: flex;
+        min-height: calc(100dvh - 11rem);
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 0 12px;
+        text-align: center;
+      }
+      @media (min-width: 640px) { .interlude { padding: 0 24px; } }
+      .dedication { animation: dedication-fade 5.4s ease forwards; }
+      @keyframes dedication-fade {
+        0% { opacity: 0; }
+        9% { opacity: 1; }
+        86% { opacity: 1; }
+        100% { opacity: 0; }
+      }
+      .dedication-1 { animation: dedication-rise 1.5s ease 0.35s backwards; }
+      .dedication-2 { animation: dedication-rise 1.7s ease 1.7s backwards; }
+      @keyframes dedication-rise {
+        from { opacity: 0; transform: translateY(12px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+      .interlude-btn {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 32px;
+        padding: 40px 0;
+      }
+      .ded-line1 {
+        display: block;
+        font-size: 11px;
+        line-height: 2;
+        letter-spacing: 0.08em;
+        white-space: nowrap;
+        color: #fff;
+        text-shadow: 0 1px 10px rgba(43, 36, 64, 0.45);
+      }
+      @media (min-width: 640px) { .ded-line1 { font-size: 16px; letter-spacing: 0.14em; } }
+      .ded-big {
+        display: block;
+        font-family: var(--font-mincho);
+        font-size: 5vw;
+        line-height: 1.625;
+        font-weight: 700;
+        color: #fff;
+        text-shadow: 0 2px 14px rgba(43, 36, 64, 0.45);
+      }
+      @media (min-width: 640px) { .ded-big { font-size: 30px; } }
+      .ded-dot {
+        display: block;
+        font-family: var(--font-dot);
+        font-weight: 400;
+        white-space: nowrap;
+      }
+
+      /* ---------- 2ページ目：カード ---------- */
+      .filed { position: relative; margin-top: 24px; }
+      .corner-words { pointer-events: none; position: absolute; inset: 0; overflow: hidden; }
+      .corner-words span { position: absolute; line-height: 1; user-select: none; }
+      .cw-existence { right: 4%; top: 1.5rem; font-size: 26px; color: #ff1493; opacity: 0.6; --rot: -3deg; }
+      .cw-absence { left: 3%; top: 38%; font-size: 20px; color: var(--tiffany); opacity: 0.6; --rot: 2deg; }
+      .cw-nande { right: 8%; bottom: 6%; font-size: 15px; color: #fff; opacity: 0.7; --rot: -2deg; text-shadow: 0 0 6px rgba(255, 255, 255, 0.85); }
+      .card-grid {
+        position: relative;
+        margin: 40px 0 0;
+        padding: 0;
+        list-style: none;
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+      @media (min-width: 640px) { .card-grid { grid-template-columns: 1fr 1fr; } }
+      .card {
+        position: relative;
+        display: block;
+        width: 100%;
+        height: 280px;
+        overflow: hidden;
+        text-align: left;
+        color: var(--ink);
+        background: #fff;
+        box-shadow: 0 10px 28px rgba(43, 36, 64, 0.28);
+        transition: background 0.2s;
+      }
+      @media (min-width: 640px) { .card { height: 300px; } }
+      .genko-card {
+        background-color: var(--paper);
+        background-image:
+          linear-gradient(to right, rgba(176, 102, 74, 0.16) 1px, transparent 1px),
+          linear-gradient(to bottom, rgba(176, 102, 74, 0.16) 1px, transparent 1px);
+        background-size: 30px 30px;
+      }
+      .survey-grid {
+        background-color: #fff;
+        background-image:
+          linear-gradient(to right, rgba(22, 19, 14, 0.13) 1px, transparent 1px),
+          linear-gradient(to bottom, rgba(22, 19, 14, 0.13) 1px, transparent 1px);
+        background-size: 26px 26px;
+      }
+
+      /* ---------- 読むページ ---------- */
+      .reader { margin-top: 32px; }
+      .reader-nav { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+      .btn-back {
+        border: 1px solid var(--border);
+        background: rgba(255, 255, 255, 0.5);
+        padding: 8px 16px;
+        font-size: 14px;
+        letter-spacing: 0.1em;
+        min-height: 36px;
+      }
+      .btn-back:hover { border-color: var(--text); }
+      .pn-btns { display: flex; gap: 8px; }
+      .pn-btn {
+        border: 1px solid var(--border);
+        background: rgba(255, 255, 255, 0.5);
+        padding: 8px 12px;
+        font-size: 14px;
+        min-height: 36px;
+      }
+      .pn-btn:disabled { opacity: 0.3; cursor: default; }
+      .sheet {
+        margin-top: 24px;
+        background: var(--paper);
+        color: var(--ink);
+        padding: 40px 24px;
+        box-shadow: 0 16px 40px rgba(43, 36, 64, 0.35);
+      }
+      @media (min-width: 640px) { .sheet { padding: 40px 48px; } }
+      .scene-sep { margin: 64px 0; display: flex; align-items: center; justify-content: center; gap: 12px; }
+      .scene-sep .line { height: 1px; width: 40px; background: var(--ink-dim); opacity: 0.4; }
+      .scene-sep .dot { height: 6px; width: 6px; border-radius: 50%; background: var(--ink-dim); opacity: 0.5; }
+      .prose-lead {
+        margin: 0 0 40px;
+        text-align: justify;
+        font-family: var(--font-mincho);
+        font-size: 20px;
+        line-height: 2.1;
+      }
+      @media (min-width: 640px) { .prose-lead { font-size: 24px; line-height: 2; } }
+      .prose {
+        margin: 0 0 36px;
+        text-align: justify;
+        font-family: var(--font-mincho);
+        font-size: 16px;
+        line-height: 2.15;
+      }
+      @media (min-width: 640px) { .prose { font-size: 18px; } }
+      .prose-pull {
+        margin: 48px 0;
+        text-align: center;
+        font-family: var(--font-mincho);
+        font-size: 24px;
+        line-height: 1.625;
+        font-weight: 700;
+      }
+      @media (min-width: 640px) { .prose-pull { font-size: 30px; } }
+
+      @keyframes head-in {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: var(--o, 1); transform: translateY(0); }
+      }
+      .head-in { animation: head-in 1.1s ease backwards; }
+      @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+      .fade-in { animation: fade-in 1.4s ease backwards; }
+      @keyframes page-in {
+        from { opacity: 0; transform: translateX(10px); }
+        to { opacity: 1; transform: translateX(0); }
+      }
+      .page-in { animation: page-in 0.45s ease; }
+      @keyframes ghost-drift-a {
+        0%, 100% { transform: translate(0, 0); }
+        50% { transform: translate(5px, 3px); }
+      }
+      @keyframes ghost-drift-b {
+        0%, 100% { transform: translate(0, 0); }
+        50% { transform: translate(-4px, 5px); }
+      }
+      .ghost-drift-a { animation: ghost-drift-a 9s ease-in-out infinite; }
+      .ghost-drift-b { animation: ghost-drift-b 11s ease-in-out infinite; }
+      @keyframes anger-pressure {
+        0%, 100% { transform: scale(1); }
+        50% { transform: scale(1.045); }
+      }
+      .anger-pressure { animation: anger-pressure 3.8s ease-in-out infinite; transform-origin: 100% 100%; }
+      .kerop-hop { display: inline-block; animation: kerop-hop 2.4s ease-in-out infinite; }
+      @keyframes kerop-hop {
+        0%, 55%, 100% { transform: translateY(0); }
+        72% { transform: translateY(-12px); }
+        86% { transform: translateY(2px); }
+      }
+
+      .book-wrap { margin-top: 24px; }
+      .book-sheet {
+        position: relative;
+        overflow: hidden;
+        border-radius: 2rem;
+        background: #fff;
+        color: var(--ink);
+        padding: 40px 24px;
+        box-shadow: 0 16px 40px rgba(43, 36, 64, 0.3);
+      }
+      @media (min-width: 640px) { .book-sheet { padding: 40px 48px; } }
+      .book-page {
+        display: flex;
+        min-height: 46vh;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 20px;
+        padding-top: 16px;
+        text-align: center;
+      }
+      .book-line {
+        margin: 0;
+        font-family: var(--font-maru);
+        font-size: 18px;
+        line-height: 2.1;
+        font-weight: 500;
+        white-space: pre-wrap;
+      }
+      @media (min-width: 640px) { .book-line { font-size: 20px; } }
+      .book-zone { position: absolute; top: 0; bottom: 0; width: 20%; z-index: 2; }
+      .book-zone.left { left: 0; }
+      .book-zone.right { right: 0; }
+      .book-zone:disabled { opacity: 0; cursor: default; }
+      .book-nav { margin-top: 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+      .book-btn {
+        border: 1px solid var(--border);
+        background: rgba(255, 255, 255, 0.6);
+        padding: 8px 16px;
+        font-size: 14px;
+        min-height: 36px;
+      }
+      .book-btn:disabled { opacity: 0.3; cursor: default; }
+      .book-count { font-size: 12px; letter-spacing: 0.2em; color: var(--dim); }
+      .foot-wrap { margin-top: 48px; display: flex; justify-content: center; padding-bottom: 16px; }
+
+      .norito-scroll { direction: rtl; margin-top: 32px; overflow-x: auto; padding-bottom: 12px; }
+      .norito-cols { display: flex; flex-direction: row; align-items: flex-start; gap: 40px; }
+      .norito-col {
+        direction: ltr;
+        height: 62vh;
+        flex: none;
+        font-family: var(--font-mincho);
+        line-height: 2.3;
+        letter-spacing: 0.06em;
+        writing-mode: vertical-rl;
+      }
+
+      /* ---------- 下部バー ---------- */
+      .bar-bottom {
+        position: fixed;
+        left: 0; right: 0; bottom: 0;
+        z-index: 50;
+        background: #fff;
+        display: flex;
+        align-items: center;
         padding: 6px 10px calc(6px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
         box-shadow: 0 -2px 16px rgba(60, 20, 90, 0.18);
       }
-      .back {
-        flex: 0 0 auto;
+      .back-link {
         display: inline-flex;
         align-items: center;
         justify-content: center;
@@ -194,576 +582,1563 @@
         color: #333;
         text-decoration: none;
         border-radius: 8px;
+        font-family: var(--font-gothic);
       }
-      .back:active { background: #f3eefb; }
-      .langs {
-        flex: 1 1 auto;
-        display: flex;
-        align-items: center;
-        justify-content: flex-end;
-        flex-wrap: wrap;
-        gap: 2px 4px;
-        font-size: 14px;
-      }
-      .langs button {
-        display: inline-flex;
-        align-items: center;
-        min-height: 36px;
-        padding: 4px 9px;
-        border: 0;
-        margin: 0;
-        background: transparent;
-        font: inherit;
-        cursor: pointer;
-        border-radius: 999px;
-        color: #8a8496;
-        white-space: nowrap;
-        -webkit-tap-highlight-color: transparent;
-      }
-      .langs button.active {
-        color: #ffffff;
-        background: linear-gradient(120deg, #ff1493, #0abab5);
-        font-weight: bold;
-      }
-      .langs button:focus-visible {
-        outline: 2px solid #0abab5;
-        outline-offset: 1px;
-      }
-      /* 英語の漂う語は長いので、文字サイズを落として収める */
-      .sky[data-lang="en"] .floater.size-l,
-      .sky[data-lang="genz"] .floater.size-l { font-size: clamp(21px, 5.4vw, 36px); letter-spacing: 0.03em; }
-      .sky[data-lang="en"] .floater.size-m,
-      .sky[data-lang="genz"] .floater.size-m { font-size: clamp(17px, 4.4vw, 28px); letter-spacing: 0.03em; }
-      .sky[data-lang="en"] .floater.size-s,
-      .sky[data-lang="genz"] .floater.size-s { font-size: clamp(13px, 3.4vw, 20px); letter-spacing: 0.03em; }
-      .sky[data-lang="en"] .nande,
-      .sky[data-lang="genz"] .nande { letter-spacing: 0.04em; }
-
-      /* ---------- 玉のタップ領域と吸収中の光 ---------- */
-      .core-hit {
-        position: absolute;
-        left: 50%;
-        top: 56%;
-        width: 72%;
-        aspect-ratio: 1;
-        transform: translate(-50%, -50%);
-        border: 0;
-        padding: 0;
-        margin: 0;
-        border-radius: 50%;
-        background: transparent;
-        cursor: pointer;
-        pointer-events: auto;
-        z-index: 6;
-        -webkit-tap-highlight-color: transparent;
-      }
-      .core-hit:focus-visible {
-        outline: 2px solid rgba(255, 255, 255, 0.9);
-        outline-offset: 2px;
-      }
-      .sky.is-absorbing .core {
-        animation-duration: 0.85s;
-      }
-      .sky.is-absorbing .core-halo,
-      .sky.is-empty .core-halo {
-        animation-duration: 1.4s;
-      }
-      .sky.is-empty .core {
-        animation-duration: 1.15s;
-      }
-      .sky.is-flash .core-halo {
-        transition: transform 0.45s ease-out, opacity 0.45s ease-out;
-        transform: translate(-50%, -50%) scale(1.45);
-        opacity: 1;
-      }
-      .floater, .nande { transform-origin: center center; }
-      .is-absorbed { visibility: hidden; }
+      .back-link:active { background: #f3eefb; }
 
       @media (prefers-reduced-motion: reduce) {
-        .sky::after, .nande, .core, .core::after, .core-halo { animation: none; }
+        .drift-a, .drift-b, .drift-c, .breathe, .settle-glow, .settle-halo, .suck-ring,
+        .release-in [data-absorb], .dedication, .dedication-1, .dedication-2,
+        .kerop-hop, .head-in, .fade-in, .page-in, .ghost-drift-a, .ghost-drift-b,
+        .anger-pressure { animation: none; }
       }
     </style>
   </head>
   <body>
-    <div class="sky" id="stage">
-      <!-- 中央の瞑想する人 -->
-      <div class="person" id="person">
-        <svg viewBox="0 0 320 300" role="img" aria-label="">
-          <g fill="#ffffff">
-            <!-- 頭 -->
-            <circle cx="160" cy="46" r="30" />
-            <!-- 体と腕：肩から膝へ流れる形 -->
-            <path d="M160 68
-                     C128 68 112 92 106 122
-                     C100 152 92 178 66 200
-                     C52 212 40 222 40 234
-                     L280 234
-                     C280 222 268 212 254 200
-                     C228 178 220 152 214 122
-                     C208 92 192 68 160 68 Z" />
-            <!-- あぐらの土台 -->
-            <path d="M28 234
-                     C60 216 108 208 160 208
-                     C212 208 260 216 292 234
-                     C300 252 288 268 252 274
-                     C210 281 110 281 68 274
-                     C32 268 20 252 28 234 Z" />
-          </g>
-          <!-- 交差した脚の気配（淡い線） -->
-          <g fill="none" stroke="rgba(190,140,200,0.35)" stroke-width="4" stroke-linecap="round">
-            <path d="M84 252 C120 236 200 236 236 252" />
-            <path d="M96 236 C130 224 190 224 224 236" />
-          </g>
-        </svg>
-        <div class="core-halo"></div>
-        <div class="core" id="core"></div>
-        <button type="button" class="core-hit" id="coreHit" aria-label="光を触る"></button>
-      </div>
-      <!-- 漂う文字と「なんで」はJSで配置 -->
+    <div id="app">
+      <main>
+        <div class="write-row" id="writeRow">
+          <button type="button" class="write-btn" id="writeBtn" aria-label="新しく書く">
+            <span class="plus" aria-hidden="true">＋</span>新しく書く
+          </button>
+        </div>
+
+        <form class="eform" id="eform" hidden novalidate>
+          <p class="form-title">新しく書く</p>
+          <fieldset>
+            <legend>いまの形</legend>
+            <div class="chips" id="chips"></div>
+          </fieldset>
+          <label class="body-label" for="ebody">声</label>
+          <textarea id="ebody" maxlength="20000" rows="8"></textarea>
+          <p class="form-error" id="eformError" role="alert" hidden>まだ何も書かれていません。</p>
+          <div class="form-btns">
+            <button type="submit" class="btn-release">放つ</button>
+            <button type="button" class="btn-cancel" id="eformCancel">やめる</button>
+          </div>
+        </form>
+
+        <section class="stage" id="viewDrift" aria-label="整う">
+          <div class="fig-overlay"><div class="fig-auto" id="figDrift"></div></div>
+          <div class="slip-wrap" id="slipWrap" hidden></div>
+        </section>
+
+        <section class="interlude" id="viewInterlude" aria-label="分類される前の言葉たちについて" hidden></section>
+
+        <section class="filed" id="viewFiled" hidden>
+          <div class="corner-words" aria-hidden="true">
+            <span class="f-dot drift-a cw-existence">存在</span>
+            <span class="f-dot drift-b cw-absence">不在</span>
+            <span class="f-dot drift-c cw-nande">なんで</span>
+          </div>
+          <div id="figFiled"></div>
+          <ul class="card-grid" id="cardGrid"></ul>
+        </section>
+
+        <article class="reader" id="viewReader" hidden>
+          <div class="reader-nav">
+            <button type="button" class="btn-back" id="backBtn">← 声の一覧へ</button>
+            <div class="pn-btns">
+              <button type="button" class="pn-btn" id="prevBtn" aria-label="前の声">←</button>
+              <button type="button" class="pn-btn" id="nextBtn" aria-label="次の声">→</button>
+            </div>
+          </div>
+          <div id="readerBody"></div>
+          <div class="foot-wrap">
+            <button type="button" class="foot-light" id="footLight" aria-label="ほどく ― 舞に戻る">
+              <span aria-hidden="true" class="settle-halo halo-el"></span>
+              <span aria-hidden="true" class="settle-glow glow-el"></span>
+            </button>
+          </div>
+        </article>
+      </main>
     </div>
 
-    <nav class="bar">
-      <a class="back" id="backLink" href="https://speculative404.github.io/" aria-label="戻る">←</a>
-      <div class="langs" id="langBar" role="tablist" aria-label="言語を選ぶ">
-        <button type="button" class="active" data-lang="ja" role="tab" aria-selected="true">日本語</button>
-        <button type="button" data-lang="zh" role="tab" aria-selected="false">中文</button>
-        <button type="button" data-lang="en" role="tab" aria-selected="false">English</button>
-        <button type="button" data-lang="z" role="tab" aria-selected="false">Z</button>
-        <button type="button" data-lang="genz" role="tab" aria-selected="false">GENZ</button>
-      </div>
+    <nav class="bar-bottom">
+      <a class="back-link" href="https://speculative404.github.io/" aria-label="戻る">←</a>
     </nav>
 
     <script>
-      (function () {
-        var stage = document.getElementById('stage');
-        var person = document.getElementById('person');
-        var coreEl = document.getElementById('core');
-        var coreHit = document.getElementById('coreHit');
-        var BAR_H = 64; // 下部バーのおおよその高さ（漂う範囲から除外）
+      "use strict";
+      var WORKS = [{"id": 1, "category": "fiction", "body": "彼女が人間を嫌いになったのは、人間が愚かだったからではない。愚かであることを、愚かであると認識する必要のない仕組みが、あまりにも精巧に出来上がっていたからだった。人は自分の知らないことについて語り、自分の理解できないものについて判断し、自分が経験したことのない苦痛について、他人の耐え方にまで注文をつける。しかし彼らは、そのことを恥じない。恥じないどころか、むしろ何かを理解したという確信によって、以前よりも安心して他人を裁けるようになる。\n\n無知は本来、世界に対する自分の認識の限界を示すものだったはずだ。それがいつの間にか、人間にとっては自分の意見を差し出すための空白になっていた。彼女は長いあいだ、その空白を埋めようとしていた。説明すれば理解されると思っていたのである。言葉を選び、順序を整え、相手の知識に合わせて抽象度を下げ、ときには自分の考えを相手の理解できる程度にまで切り刻んだ。そうして出来上がったものを相手に渡し、相手が頷くのを待った。だが、頷きは理解の証明ではなかった。人間は、理解したから頷くのではない。理解したことにしておくほうが、その場を円滑に終わらせることができるから頷く場合がある。あるいは、自分が理解できないものに直面しているという不安を、相手の説明が終わったという事実によって解消しているだけなのかもしれない。彼女が差し出したものは、相手の内部で別の何かに置き換えられていた。彼女の言葉は相手の記憶や欲望や恐怖を通過し、相手がすでに知っているものの一部として再構成された。そして相手は、それを彼女の考えとして理解したと告げた。そのとき彼女は、他人に理解されるということが、必ずしも自分を知ってもらうことではないのだと気づいた。理解とは、他者を自分の認識の内部に収容する行為でもある。人は理解できないものを、そのままの形で受け入れることが苦手だ。名前を与え、分類し、原因を探し、既存の経験と照合する。そうして取り扱い可能なものに変換することで、ようやく安心する。未知のものを未知のまま置いておくことは、知性の敗北のように感じられるのだろう。しかし、名前を与えられたものは、本当に理解されたのだろうか。彼女は自分自身について考えた。彼女は女であり、娘であり、ひとりの人間であり、いくつもの経験を持ち、それらの経験によって現在の自分を形成してきた。どの説明も間違いではなかった。しかし、そのどれかひとつを彼女自身と呼ばれるたびに、彼女の内部に存在する、説明からこぼれ落ちた部分は無視されていた。人間は他人を理解しようとする。そして理解したと感じた瞬間、理解できなかった部分について考えることをやめる。彼女が恐ろしいと思ったのは、理解されないことではなかった。理解されたということによって、理解されなかった部分が、存在しないものとして扱われてしまうことだった。_社会は、人間に自由を与えたのだという。少なくとも、人々はそう説明していた。何を食べるか、どこに住むか、どんな仕事をするか、誰を愛するか。選択肢が増えることは自由の拡大であり、自分の人生を自分で決定できることは幸福の条件であるとされていた。彼女も、それらの言葉を疑わずに聞いていた時期がある。けれども、ある日、彼女はふと考えた。選択することが自由なのだとすれば、選択することを望まない人間は、自由を放棄していることになるのだろうか。あるいは、提示された選択肢のどれにも自分の望むものが存在しない人間は、いったい何を選べばよいのだろう。誰も答えなかった。彼らは、選択肢がないのなら自分でつくればよいと言った。環境が悪いのなら環境を変えればよいと言った。生きる意味が見つからないのなら、新しい意味を探せばよいと言った。彼女には、それらの言葉がひどく奇妙に思えた。なぜなら、それらはすべて、問題を抱えた人間に対して、問題を解決する能力を証明することまで要求していたからである。苦しんでいるという事実に加えて、苦しみを克服する責任が与えられる。傷ついているという事実に加えて、傷を成長に変える責任が与えられる。生きることに意味を見いだせないという事実に加えて、意味を生産する責任が与えられる。そして、その責任を果たせなかった人間は、努力が足りなかったという説明によって、再び自分の苦しみの原因を自分の内部に見つけることになる。社会は必ずしも人間を罰する必要などなかった。人間自身に、自分を罰するための論理を与えておけばよかったのである。彼女はその仕組みを理解したとき、怒りよりも先に、奇妙な静けさを感じた。自分がこれまで何度も自分自身に向けてきた言葉の多くが、実際には自分の内側から生まれたものではなかったのかもしれないと思ったからだ。もっと努力できたはずだ。もっと上手に生きられたはずだ。もっと人とうまくやれたはずだ。それらの言葉は、彼女の声で発せられていた。\n\nしかし、その声の文法は、彼女が生きるよりも前から存在していた。彼女は、自分の内部に社会があることを知った。そして、自分から社会を取り除いたとき、そこに何が残るのかがわからなくなった。_それでも彼女は、人間を完全に見捨てることができなかった。それが彼女にとって、もっとも理解しがたい矛盾だった。人間の愚かさを嫌い、人間の傲慢さを憎み、人間が他人を傷つけるために用いる無数の正当化を見抜こうとしながら、それでも誰かが本当に苦しんでいると知れば、その苦しみを無視することができなかった。彼女は、自分が人間に絶望しているのではなく、人間が別のあり方を選べる可能性を、いつまでも捨てきれずにいるのではないかと考えた。絶望するためには、何かを期待していなければならない。最初から何も期待していないものに対して、人は絶望することができない。石が石であることに絶望する人はいない。海が人間の言葉を理解しないことに、失望する人もいない。彼女が人間に失望し続けるということは、人間が現在の人間であることを、どこかで当然のこととして受け入れられずにいるということだった。彼女は人間に、もっと賢くあってほしかったのだろうか。いや、賢さだけではなかった。自分の愚かさを認めることができるほどには賢く、他人の苦痛を自分の都合で解釈しない程度には慎重で、理解できないものをすぐに否定しない程度には寛容であってほしかった。そして何より、自分が誰かを傷つけたとき、自分の善良さを守ることよりも、傷つけられた人間の現実を優先できる存在であってほしかった。彼女は、それを人間に求めることが贅沢なのかもしれないと思った。しかし、贅沢であることと、不当であることは同じではない。人間が互いに完全に理解し合うことは、おそらく不可能なのだろう。自分の意識から他人の意識へ、そのまま渡すことのできる通路は存在しない。\n\n私たちは言葉を使い、表情を読み、行動を観察し、限られた情報から他者の内面を推測する。その推測はいつでも間違いうる。だからこそ、理解できないという事実は、他人を粗末に扱う理由にはならないはずだった。理解できないから、決めつけない。理解できないから、勝手に結論を出さない。理解できないからこそ、自分の解釈が間違っている可能性を残しておく。彼女は、それを愛と呼んでよいのかどうか、まだわからなかった。ただ、それ以外に、人間が他人を人間として扱うための方法を、彼女は思いつかなかった。_夜が明けるころ、彼女は窓の外を見ていた。世界は何も変わっていなかった。人々は目を覚まし、仕事へ向かい、食事をし、誰かに苛立ち、誰かを愛し、自分の信じる正しさを他人に伝えようとするだろう。昨日と同じように、今日も多くの人間が、自分の理解できる範囲を世界の全体だと思いながら生きていく。彼女ひとりがその仕組みを見抜いたところで、何かが変わるわけではなかった。知ることは、必ずしも救いではない。むしろ、知らなければ参加できたはずの幸福から、知ることによって遠ざかってしまう場合さえある。疑わずに信じられたものを疑い、自然に従えた規則を分析し、他人の言葉の背後にある動機を考え続ければ、世界は以前よりも複雑になり、以前よりも生きにくい場所になることがある。それならば、何も考えないほうが幸福なのだろうか。彼女はしばらく考え、それから、その問い自体が間違っているのかもしれないと思った。考えない人間と考える人間を、幸福の量だけで比較することに、いったいどれほどの意味があるのだろう。知らないことで得られる安らぎと、知ることでしか得られない自由は、同じ尺度の上に並べられるものなのだろうか。そもそも、人間は幸福になるためだけに存在しているのだろうか。もしそうであるならば、幸福になれない人生は、存在することに失敗した人生なのだろうか。彼女は、窓ガラスに映る自分の顔を見た。そこには、世界について考え続けてきた人間がいた。\n\nしかし、世界について考え続けてきたという事実は、彼女が世界を理解していることの証明にはならなかった。むしろ、考えれば考えるほど、理解するという言葉の意味が曖昧になっていくようだった。彼女は自分が何者なのか、まだわからなかった。自分が何をすべきなのかも、わからなかった。ただ、わからないという状態を、以前ほど恐ろしいとは思わなくなっていた。世界には、答えが存在しない問いがあるのかもしれない。そして、人間には、答えが存在しないことを認めたまま、それでも何かを選ばなければならない瞬間がある。彼女は、ようやくそのことを受け入れ始めていた。理解できないものを理解できないままにしておくこと。解決できないものを、解決できないまま抱えておくこと。そして、答えを持っていない自分を、答えを持っていないという理由だけで、無価値な存在にしないこと。それは、彼女がこれまで考えてきたどの思想よりも、地味で、頼りなく、誰かに誇ることのできない態度だった。しかし彼女は、その朝、初めて思った。もしかすると、人間が人間であることをやめずに生きていくために必要なのは、世界を理解し尽くすことではなく、理解し尽くせない世界の中で、他人を勝手に終わらせないことなのかもしれない。窓の外では、誰かが歩いていた。その人間が何を考え、何を恐れ、何を失い、何を望んでいるのか、彼女にはわからなかった。わからなかったが、彼女はもう、そのことを理由に、その人間の存在を小さく見積もろうとは思わなかった。世界は相変わらず、彼女にとって生きやすい場所ではなかった。それでも世界が、彼女の理解できる範囲だけでできているわけではないという事実は、ほんのわずかに、彼女を自由にした。"}, {"id": 2, "category": "fiction", "body": "彼は、未来について語る人間が嫌いだった。未来は明るいと言う者。努力すれば報われると言う者。『今の苦しみには意味があり、いつか振り返れば必要な経験だった』と思える日が来ると言う者。彼らは未来を知っているわけではなかった。それでも、未来について語るときだけは、まるで未来がすでに彼らの所有物であるかのように話した。彼は、希望という言葉に対して疑いを持っていた。希望は、人間が不確実な未来に向かって行動するための力になる。しかし、希望が常に善いものだとは限らない。いつか成功するという希望によって、終わりのない労働を引き受けることもある。いつか相手が変わるという希望によって、何度も同じ傷を受け入れることもある。いつか苦しみが意味に変わるという希望によって、現在の苦しみを疑うことさえ禁じられる場合がある。希望は未来を開く。同時に、現在を拘束することもある。彼は、希望を持たない人間になりたかったのではなかった。希望を持たなければならない人間になりたくなかったのだ。絶望している人間に向かって、『希望を持ちなさい』と言うことは、一見親切に見える。けれども、その言葉はときに、絶望している人間の現在を、そのままでは受け入れられないものとして扱ってしまう。今のままではいけない。今のあなたでは足りない。今の苦しみを、いつか別の何かに変えなければならない。彼は、希望という言葉の内部に、そのような要求が潜んでいる場合があることを知っていた。_ある日、彼はひとりの老人に出会った。老人は公園のベンチに座り、何もせずに池を眺めていた。彼が隣に座ると、老人はしばらくしてから言った。「昔は、もっといろいろなことができると思っていたよ」彼は、老人が後悔について語り始めるのだと思った。若いころの選択、失われた機会、叶わなかった夢。人生の終わりが近づくにつれて、人間は過去を振り返り、実現しなかった可能性について考えるようになるのかもしれない。しかし老人は、そうした話をしなかった。「今は、できないことが増えた。でも、できないことが増えたからって、昔の自分が間違っていたとは思わないんだ」彼は老人の顔を見た。「どういうことですか」老人は池を見たまま答えた。「そのときは、本当にできると思っていたんだよ。それは嘘じゃなかった」彼は、その言葉を理解しようとした。人間は、過去の自分を現在の知識によって裁く。結果が悪ければ判断が間違っていたと考え、夢が叶わなければ夢を持ったこと自体を愚かだったと思うことがある。しかし、未来がわからなかったという事実は、過去の自分の希望が偽物だったことを意味しない。希望を持つことと、希望が実現することは別の出来事だった。そして、実現しなかった希望が、必ずしも無意味だったとも限らない。彼はそれまで、希望を未来の結果によって評価していた。叶った希望は正しく、叶わなかった希望は間違っていた。成功した人間の選択は賢明であり、失敗した人間の選択は愚かだった。しかし、未来の結果によって過去の判断を評価することには、限界がある。結果を知っている人間は、結果を知らなかった時点の人間よりも多くの情報を持っている。その違いを無視すれば、人間は過去の自分に、当時は持っていなかった知識を要求することになる。彼は、自分の過去を思い出した。うまくいかなかったこと。選ばなかった道。信じていたもの。もう取り戻せない時間。それらを振り返るたびに、自分はもっと賢くあるべきだったと思っていた。けれども、当時の自分が何を知っていたのかを、彼はどこまで正確に思い出せるのだろう。\n\n今の自分が持っている知識を、過去の自分も持っていたかのように錯覚してはいないだろうか。後悔とは、過去を変えたいという願いであると同時に、過去の自分に現在の知識を持たせようとする行為なのかもしれなかった。彼は、老人に何かを尋ねようと思った。しかし、何を尋ねればよいのか、わからなかった。未来は明るいのか。人生には意味があるのか。自分はこれからどうすればよいのか。どの問いも、老人に答えを求めるには大きすぎるように思えた。\n\nそして、老人が答えられたとしても、その答えが彼の未来を保証するわけではなかった。彼は、何も尋ねなかった。老人も、それ以上は何も話さなかった。二人はしばらく池を眺めていた。未来は明るくならなかった。問題が解決したわけでもなかった。彼の人生が、突然、意味のある物語へと変わったわけでもなかった。ただ、未来について何も保証されていない時間が、そこにあった。彼はその時間を、失敗だとは思わなかった。"}, {"id": 3, "category": "fiction", "body": "部屋には、何もなかった。机と椅子と、窓と、閉じられた扉。それだけだった。彼女はその部屋に長い時間を過ごし、やがて、何もないということが、決して単純な状態ではないのだと気づいた。何もない部屋にも、意味を見いだすことはできる。静寂のための部屋。思考のための部屋。何かを失った人間が、失ったものについて考えるための部屋。あるいは、何かを始める前に、自分が何を望んでいるのかを確かめるための部屋。人間は、空白を空白のままにしておくことが苦手なのだろう。何もない場所を見つけると、そこに何かを置きたくなる。何も書かれていない紙を前にすると、何かを書かなければならない気がする。何も予定のない一日を与えられると、その一日を有意義に過ごす方法を探し始める。空白は、自由であるはずだった。しかし、自由であることは、必ずしも安らぎを意味しなかった。何をしてもよいということは、何をすべきかを自分で決めなければならないということでもある。\n\n外部から命令されないということは、選択の責任を引き受けなければならないということでもある。彼女は、自由について考えた。人間は自由になりたいと願う。しかし、自由になった人間は、自分の選択が正しかったことを誰かに保証してもらうことができない。選択する前には可能性があり、選択した後には現実がある。現実にならなかった可能性は、選択した人生の外側に残り続ける。人間は、自分が選んだものによって人生をつくる。同時に、自分が選ばなかったものによっても、人生をつくっている。彼女は、何かを選ぶたびに、選ばなかった可能性が失われることを考えていた。ひとつの道を進むということは、他の道を進まないということだった。\n\nひとつの人間と関わるということは、別の人間との関係に費やせた時間を、別の形で使うということだった。選択は、可能性を現実に変える。しかし、現実になった可能性だけが、価値のある可能性だったとは限らない。彼女は、そのことを完全には受け入れられなかった。選ばなかった人生が、選んだ人生よりも幸福だったかもしれない。別の場所に住んでいれば、別の人間と出会っていれば、別の仕事をしていれば。そうした可能性は、確かめることができないからこそ、いつまでも魅力を失わずにいられる。実現しなかった人生は、失敗していない。失敗する機会さえ与えられなかったのだから。彼女は、何もない部屋の中で、自分がこれまでに選んできたものについて考えていた。それらの選択が正しかったのかどうか、彼女にはわからなかった。選択した当時には見えていなかったものが、現在になって見えるようになっていた。あのときは正しいと思っていたことが、今では別の意味を持っている。あのときは間違いだと思っていたことが、今では必要な経験だったようにも思える。しかし、経験に意味を与えることと、その経験が起きてよかったと判断することは、同じではなかった。苦しみから何かを学んだからといって、その苦しみが必要だったことにはならない。傷ついたことで他人の痛みに敏感になったとしても、傷つけられたことまで肯定しなければならないわけではない。人間は、起きてしまったことを受け入れるために、その出来事が起きるべきだったと考えることがある。そう考えれば、過去は秩序を持つ。失敗には教訓があり、喪失には意味があり、苦痛には目的があったことになる。\n\n偶然に起きたことも、避けられなかったことも、すべてがひとつの物語の中に配置される。彼女は、その物語が人間を救うことも知っていた。けれども、物語によって救われることと、物語が真実であることは別だった。部屋には、何もなかった。彼女は、そこに神がいないことを考えた。もし神がいるのなら、彼女の選択に意味を与えてくれるだろうか。\n\n自分が何をすべきだったのか、どの道が正しかったのか、何を失い、何を得るべきだったのか。それらの答えを知っている存在がいるのなら、人間は自分の選択の不確かさに、これほど長く苦しまずに済むのかもしれない。しかし、神が存在するとしても、その神が人間に理解できる言葉で答えてくれるとは限らなかった。そして、神が存在しないとしても、すべてのことが無意味になるわけではなかった。彼女は、その二つの可能性のあいだに座っていた。信じることも、信じないことも、彼女に世界の全体を与えてはくれなかった。それでも、窓から光が差し込んでいた。光には、彼女を救うという目的はなかった。彼女が正しい選択をしたことを祝福しているわけでもなかった。\n\n光はただ、窓を通って部屋に入ってきて、床の一部を明るくしていた。彼女は、その光を見ていた。そこに意味があるかどうかを、決めようとは思わなかった。意味がないと断定する必要もなかった。彼女はただ、その光がそこにあることを見ていた。それは答えではなかった。答えではないものを、答えではないまま受け取ることができる。\n\nそのことが、彼女には少しだけ不思議だった。世界は、彼女に説明を与えてくれなかった。けれども、説明がないということだけで、世界のすべてを拒絶する必要もないのかもしれなかった。彼女は椅子から立ち上がり、窓を開けた。外から音が聞こえた。誰かが話している声。\n\n遠くを走る車の音。\n\nどこかで扉が閉まる音。\n\n世界は、彼女の理解とは関係なく、そこにあった。そして彼女もまた、その世界の一部だった。彼女がそれを望んでいるかどうかにかかわらず。"}, {"id": 4, "category": "fiction", "body": "彼女は、自分の怒りがどこから来たのかを知りたかった。怒りには理由がある。少なくとも、彼女はそう考えていた。\n\n誰かが約束を破ったから怒る。無責任な発言をしたから怒る。自分の言葉を聞かず、勝手な解釈を押しつけてきたから怒る。原因が明らかであれば、怒りは理解できるものになる。しかし、理解できる怒りと、正当な怒りは同じではない。彼女はそのことを知っていた。誰かの失礼な言葉に対して怒りを感じたとき、その怒りの強さが、相手の行為の大きさに比例しているとは限らない。ほんの些細な一言が、耐え難い侮辱として感じられることがある。反対に、明らかに不当な扱いを受けているにもかかわらず、何も感じられなくなることもある。感情は、目の前で起きた出来事だけから生まれるわけではない。過去の記憶、身体の状態、期待、恐怖、疲労。そうしたものが現在の出来事と結びつき、ひとつの感情として経験される。\n\n怒りは、出来事に対する反応であると同時に、これまでの人生が現在に持ち込まれた形でもある。彼女は、自分の怒りを分析しようとした。この怒りは何を守ろうとしているのか。自分の尊厳なのか。時間なのか。相手に対する期待なのか。それとも、自分が軽く扱われる人間ではないと証明したい欲望なのか。問いを重ねるほど、怒りは単純なものではなくなった。彼女は、相手が間違っていることを理解していた。だが、自分が怒っているという事実は、相手が間違っていることの証明にはならなかった。怒りは危険を知らせることもあるが、過去の傷を現在に投影することもある。\n\n自分の尊厳を守ることもあれば、自分の自尊心を守るために、他人の些細な失敗を許せなくさせることもある。彼女は、自分の感情を信じたかった。しかし、感情を信じるということは、感情が示す解釈をすべて正しいものとして受け入れることなのだろうか。悲しいと感じることと、自分が不当に扱われたと判断すること。怖いと感じることと、実際に危険が存在すること。嫌悪を感じることと、相手が嫌悪に値する人間であること。それらは、どこかで結びついている。けれども、完全には一致しない。彼女は、感情を疑うことで、自分自身を裏切っているような気がした。これまで自分が感じてきた痛みまで、間違いだったことにしてしまうような気がしたからだ。だが、感情を疑わないこともまた、自分を裏切る可能性があった。怒りが生まれた理由を考えず、怒りが示す方向へ進むこと。それによって誰かを傷つけたとき、自分は怒っていたのだから仕方がなかったと説明すること。それは、感情を尊重することではなく、感情に責任を委ねることなのかもしれない。感情は、自分の内部にある。しかし、自分の内部にあるものが、すべて自分の意思によって選ばれたものだとは限らない。彼女は、そのことに気づいていた。怒りが生まれること自体を、完全に自由に選ぶことはできない。だが、怒りをどのように理解し、何を根拠に行動し、どこまでを他人に要求するのかについては、考える余地がある。感情は、彼女に何かを知らせていた。けれども、感情は彼女に命令する権利まで持っているわけではなかった。その夜、彼女はまだ怒っていた。怒りの原因が消えたわけでも、相手を許したわけでもなかった。\n\nただ、自分が怒っているという事実と、自分が何をすべきかという判断を、少しだけ切り離して考えられるようになっていた。怒りが正しいかどうかを決める前に、怒りが存在していることを認める。怒りを認めたからといって、その怒りのすべてを正当化しなくてもよい。彼女は、その区別を、まだうまく使いこなせなかった。それでも、自分の感情を否定することと、自分の感情に従うことのあいだに、別の場所があるのだと知った。そこは、感情を持たない人間になるための場所ではなかった。感情を持ったまま、自分が何をしているのかを考えるための場所だった。"}, {"id": 5, "category": "fiction", "body": "人間は、他人のことを知らない。この言い方はあまりに当たり前であるため、ほとんどの場合、その意味を考えられることなく通り過ぎてしまう。\n\n私たちは他人の名前を知り、職業を知り、好きな音楽や嫌いな食べ物を知り、幼少期の記憶や将来の希望について聞かされることもある。\n\nそれらの情報を積み重ねていくうちに、いつしか相手について知っているという感覚が生まれる。人間は、情報の蓄積を理解と呼ぶことに慣れている。しかし、ある人間が何を考えているかを知ることと、その人間が考えているという現象を理解することのあいだには、埋めることのできない距離がある。彼女は、その距離について考えていた。目の前に座っている男は、何かを話していた。彼は自分の経験について語り、自分がどのような人間であるかを説明し、自分の考えがいかに合理的であるかを示そうとしていた。彼の言葉には矛盾があり、その矛盾を指摘すると、彼は別の説明を始めた。新しい説明にも矛盾があったが、彼はそれを問題だとは考えていないようだった。彼女は、男が嘘をついているのではないことを理解していた。少なくとも、彼は自分が嘘をついているとは思っていないのだろう。\n\n彼の中では、すべての説明がひとつの物語として成立していた。\n\n都合の悪い記憶は重要ではないものとして扱われ、過去の失敗は仕方のなかったことになり、他人に与えた損害は当時の事情によって正当化されていた。彼は自分の人生を説明していた。しかし、説明されている人生と、実際に生きられた人生は、同じものなのだろうか。人間は過去を思い出すとき、過去そのものを取り出しているわけではない。現在の自分が記憶を呼び起こし、意味を与え、順序を整える。\n\n昨日まで許せなかったことが、今日になって仕方のないことに変わる場合がある。かつて誇りに思っていた選択が、何年も経ってから恐怖による逃避だったとわかることもある。過去が変わるのではない。過去を所有している自分のほうが、変わっていくのである。彼女は男の話を聞きながら、彼が自分のことをどれほど正確に知っているのか、わからなくなっていた。彼は自分について語ることができる。自分の動機を説明することもできる。\n\nしかし、自分の動機を説明できるという事実が、その動機を正しく認識していることの証明になるとは限らない。人間には、自分自身についての証言をする能力がある。だが、自分自身についての証人であることと、自分自身についての公正な証人であることは別の問題だった。彼女は、自分もまた同じなのだと思った。自分のことを考え、自分の内面を分析し、自分の過去を振り返る。そうして自分についての理解を深めているつもりになる。しかし、その分析を行っているのも、分析される対象である自分自身なのだ。\n\n自分を理解するための視点もまた、自分という存在の内部にある。自分から完全に離れて自分を見ることはできない。だとすれば、自己理解とは、永遠に完成しない作業なのだろうか。彼女は、そうかもしれないと思った。そして、その考えに、ほんの少しの安堵を覚えた。自分を完全に理解していないことが欠陥ではなく、人間という存在の条件なのだとすれば、理解できない自分を無理にひとつの説明へ押し込める必要はない。過去の自分と現在の自分が矛盾していても、その矛盾を解消するために、どちらかを偽物と呼ぶ必要はない。人間は、自分についての説明よりも大きい。それは人間が偉大だからではない。説明という行為が、説明される対象のすべてを含むことができないからだ。男の話が終わった。彼は、理解してもらえただろうかと尋ねた。彼女は少し考えた。理解した、と答えることは簡単だった。相手を安心させ、会話を終わらせ、互いに理解し合えたという穏やかな錯覚を共有することができる。けれども、彼女はその言葉を口にしなかった。「あなたが自分をどう理解しているのかは、少しわかった気がする」そう答えた。男は一瞬、不思議そうな顔をした。彼女の言葉が、彼の期待していたものではなかったからだろう。人間は、自分を理解してほしいと願うとき、しばしば自分の説明を受け入れてほしいと願っている。しかし、自分の説明を受け入れてもらうことと、自分という人間に向き合ってもらうことは、必ずしも一致しない。彼女は男のすべてを知ることができなかった。男自身も、男のすべてを知っているわけではなかった。そのことを認めたところで、二人のあいだに突然、深い理解が生まれるわけではない。ただ、彼女は、目の前の男を自分の知っている言葉だけで終わらせずに済んだ。その小さな不確かさが、理解と呼ばれるものの始まりなのかもしれなかった。"}, {"id": 6, "category": "fiction", "body": "彼女は、自分に価値があるのかどうかを考えていた。正確には、価値があるかどうかではなく、価値があると判断されるためには、何を差し出さなければならないのかを考えていた。人間は、何かを得るために何かを差し出す。労働に対して賃金を得る。商品に対して金銭を支払う。時間を使って経験を得る。親切に対して感謝を期待する。それらは必ずしも悪いことではなかった。交換によって成り立つ世界には、交換によってしか実現できない便利さも、安心も、豊かさも存在する。問題は、交換の論理が、人間そのものにまで適用され始めることだった。何ができるのか。どれほど稼げるのか。誰に必要とされているのか。どのような結果を生み出せるのか。それらの問いは、ある目的のためには合理的だった。\n\nしかし、合理的な問いであることと、あらゆる人間に対して問うべき問いであることは同じではなかった。彼女は、何も生み出せない人間には価値がないのだろうかと考えた。病気によって働けない人間。誰にも必要とされていないと感じている人間。能力を発揮する機会を得られなかった人間。自分の存在が、誰かの生活に何の利益ももたらしていないように思える人間。彼らの価値は、どこにあるのだろう。彼女は、誰もがかけがえのない存在なのだという言葉を思い出した。しかし、かけがえのない存在とは、どういう意味なのだろう。その人間がいなければ、世界の何かが変わってしまうという意味なのだろうか。誰かがその人間を愛しているという意味なのだろうか。それとも、他の誰かと交換することができないという意味なのだろうか。もし、誰にも愛されていない人間がいたら。もし、その人間がいなくなっても、世界が何事もなかったかのように動き続けたら。もし、その人間自身が、自分の存在に何の意味も感じられなかったら。それでも、その人間には価値があるのだろうか。彼女は、その問いに対して、簡単に答えることができなかった。価値という言葉には、いつも何らかの尺度が入り込んでいる。美しいものには美しさの尺度があり、優秀なものには能力の尺度があり、役に立つものには有用性の尺度がある。\n\n尺度があるからこそ、比較が可能になる。そして比較が可能になるからこそ、価値という言葉は社会の中で機能する。しかし、人間の存在そのものを評価するためには、いったいどのような尺度が必要なのだろう。生産性だろうか。善良さだろうか。知性だろうか。愛される能力だろうか。どれを採用しても、その尺度に適合しない人間が生まれる。そして、尺度に適合しない人間が生まれるたびに、彼らの存在をどう扱うべきかという問題が発生する。彼女は、存在価値を証明しようとする行為そのものに、ある種の暴力が含まれているのではないかと思った。証明を要求するということは、証明できない可能性を認めるということでもある。人間が生きていてよいことを、何らかの成果によって証明しなければならないとするならば、成果を生み出せない人間には、生きていてよいという保証が与えられないことになる。彼女は、自分がいつからその保証を欲しがるようになったのかを思い出せなかった。ただ、誰かに認められたいと思うたびに、自分の内部にある何かを差し出してきたような気がした。\n\n理解力を示し、役に立つことを示し、面白いことを示し、自分が他の人間とは異なる何かを持っていることを示そうとした。そうすれば、ここにいてよいと思えた。そうすれば、自分が存在していることについて、いちいち説明しなくてもよいと思えた。しかし、何かを証明するたびに、次の証明が必要になった。一度価値があると判断された人間は、その価値を維持することを期待される。\n\n能力がある人間は、能力を発揮することを期待される。強い人間は、強さを失わないことを期待される。優しい人間は、優しさを提供し続けることを期待される。評価は、人間を自由にするためのものだったはずなのに、いつの間にか、その人間が今後どのように振る舞うべきかを決定する規則になっていた。彼女は、自分の価値を証明することで、自分の存在の仕方を狭めていたのかもしれなかった。価値があると認められることと、自由になることは、必ずしも同じではなかった。では、何も証明しなければよいのだろうか。彼女はそう考えたが、それもまた簡単ではなかった。人間は社会の外側で生きることができない。食べるためには何かを得なければならず、他人と関わるためには何らかの約束を交わさなければならない。存在を評価する尺度を完全に取り除いたとしても、現実の中で何かを選び、何かを行い、何らかの結果を引き受ける必要は残る。彼女が疑いたかったのは、価値そのものではなかった。価値によって、存在する資格まで決定されるという考え方だった。人間は、役に立つことがある。人間は、美しいことがある。人間は、誰かに愛されることもあれば、誰かを傷つけることもある。それらは、その人間についての事実である。しかし、それらの事実を集めたとき、そこに人間の存在を許可するかどうかの判定まで含まれていなければならない理由は、どこにも見当たらなかった。彼女は初めて、自分に価値があると証明する必要のない時間を想像した。何も生み出さず、誰かの役に立たず、特別な知識を披露することもなく、誰かに感動を与えることもなく、ただ時間が過ぎていく。その時間の中で、自分を無価値だと判断する声が聞こえたとしても、その声を事実として採用しなくてよいとしたら。彼女は、自分の存在に意味があると確信できるわけではなかった。ただ、意味があると確信できないことを、存在してはならない理由に変換する必要はないのかもしれないと思った。価値のない人間などいない、と彼女は言わなかった。その言葉を、まだ無条件に信じることはできなかったからだ。代わりに、彼女は別のことを考えた。仮に、ある人間に価値がないと判断されたとしても、その判断を下した尺度まで正しいとは限らない。\n\nさらに、その尺度が正しかったとしても、そこから、その人間が存在してはならないという結論が導かれるわけではない。価値の判定と、存在の許可は、別の問題だった。彼女はその違いを、これから何度も忘れるだろう。社会の中で生きていれば、再び評価を求めることもあるだろう。誰かに必要とされたいと思うことも、自分が何者であるかを証明したくなることもあるだろう。それでも、少なくともその夜だけは、自分を査定することをやめてみようと思った。彼女が存在しているという事実は、彼女が自分自身に与えた評価よりも先にあった。その事実から、幸福も、意味も、正しさも、何ひとつ自動的には導かれなかった。ただ、彼女はそこにいた。\n\nそれ以上のことを証明しなければならない理由を、彼女はまだ見つけていなかった。"}, {"id": 7, "category": "fiction", "body": "彼は、愚かな人間が嫌いだった。ただし、知識の少ない人間が嫌いだったわけではない。\n\n知識の少なさは、学ぶことによって変えられる。経験の乏しさも、時間とともに変わる可能性がある。彼が耐えられなかったのは、自分の認識が不完全であるという事実を、認識するための能力そのものを、持ち合わせていないように見える人間だった。彼らは知らないことを知らないまま、判断する。そして判断したという事実によって、自分は考えたのだと思っている。彼は、思考という行為が、単に頭の中で言葉を動かすことではないと考えていた。\n\n思考とは、自分が正しいと感じているものに対して、その正しさを疑う可能性を与えることだった。自分の結論を守るために理由を集めるのではなく、自分の結論が間違っている場合に、それを発見できる構造をつくることだった。だが、彼の周囲にいる人間たちは、しばしば反対のことをしていた。結論は最初から決まっていた。そして理由は後からつくられた。自分に都合のよい経験は証拠となり、都合の悪い経験は例外となった。矛盾は考え直すための契機ではなく、説明を拒否するための障害として扱われた。彼らは自分の意見を持っていたのではない。自分の意見を失わないための仕組みを持っていたのだ。彼は、その仕組みを見抜くたびに、知性というものに期待できなくなった。知識が増えれば、人間はより賢くなるのだろうか。情報が増えれば、判断はより正確になるのだろうか。経験を重ねれば、人間は以前よりも自分の誤りを発見できるようになるのだろうか。必ずしもそうではなかった。知識は、偏見を修正するためにも使えるが、偏見を精密化するためにも使える。\n\n経験は、人間を慎重にすることもあれば、自分の経験だけを世界の法則だと思い込ませることもある。情報は視野を広げることもあるが、すでに信じているものを補強する材料を、以前よりも速く探し出せるようにすることもある。人間は、知識を得ることで世界を理解するだけではない。世界を理解したくないという欲望に、より高度な言葉を与えることもできるのだ。彼はそのことを考えると、知性そのものを疑いたくなった。しかし、知性を疑うためにも、知性を使わなければならなかった。\n\nそれは彼にとって、ひどく不快な循環だった。人間の愚かさを批判するためには、愚かさを見分ける能力が必要になる。\n\n愚かさを見分ける能力を持っていると考えるためには、自分が愚かではないという前提を疑わなければならない。ところが、自分を疑うことのできる人間であるという自負そのものが、新しい種類の傲慢さになりうる。彼は、他人の思考の浅さを見抜いた瞬間に、自分の思考が深いと感じてしまうことを恐れた。深さとは、他人よりも深い場所にいることなのだろうか。それとも、自分がどれほど深いと思っている場所にも、まだ見えていない底があると知ることなのだろうか。彼は後者を信じようとした。だが、ある日、ひとりの人間に言われた。「そんなに考えて、結局何になるの？」彼はすぐには答えられなかった。その人間の言葉は、彼にとって浅薄に聞こえた。\n\n思考の価値を、すぐに目に見える成果へ換算しようとする態度。\n\n理解することそのものに価値がある可能性を、検討する前に切り捨てる態度。\n\n彼には、その問いの背後にあるものが見える気がした。\n\nしかし、彼は同時に、自分がその問いを見下していることにも気づいていた。彼は、本当に考えることに価値があると信じているのだろうか。それとも、考えることに価値があると信じることで、考えない人間よりも自分が優れていると感じたいだけなのだろうか。その二つを、彼は完全には区別できなかった。もし、思考によって得られる最大の成果が、自分の優越性を証明できないという事実だったら。もし、知性とは、自分が正しいと確信する能力ではなく、自分の正しさを証明できない可能性に耐える能力だったら。彼はそれまで、思考によって他人との距離を測っていた。\n\n誰がどこまで考えているのか誰がどこで判断を止めるのか。誰が矛盾を認識し、誰が矛盾から逃げるのか。その尺度は、彼に世界の構造を見せてくれた。同時に、その尺度によって、彼自身が世界を分断していた。彼は他人を理解するために思考していたはずだった。けれども、いつからか、他人を理解することよりも、他人が理解できない人間であることを確かめるほうに、強い関心を持つようになっていた。彼は、その事実を認めることに抵抗した。自分の観察が正確であることと、自分の観察が善意に基づいていることは別の問題だったからだ。人間の欠陥を正確に指摘できることは、その人間を理解していることの証明にはならない。\n\n欠陥を説明できることは、その人間が欠陥だけで構成されていることの証明にもならない。彼は他人の思考の終わりを見ていた。しかし、その人間が何を背負い、何を恐れ、何を守ろうとして、そこまでしか考えられなかったのかについては、十分に考えていなかったのかもしれない。彼は、自分が知性によって他人を裁いてきたことを、知性によって理解し始めた。それは救いではなかった。ただ、自分の知性を信じることが、以前より少しだけ難しくなった。彼はその変化を、成長と呼ぶべきなのかどうか、まだ決められずにいた。"}, {"id": 8, "category": "picturebook", "body": "「けろっ」\n_\n「ぼくは跳ぶ。\n　みんなも跳ぶ。」\n_\nぼくのおしりには地面からリボンがついてる\nみんなのおしりにも地面からリボンがついてる\n_\n「みて、ほらねっ」\n_\nぼくが前より高く跳ぶとリボンがその分伸びる\nみんなも前より高く跳ぶとリボンがその分伸びる\n_\nぴょんぴょんっ\n　ぴょんぴょんっっ\n_\nたまにぴょんぴょん選手権が開催されて\nぼくより高く飛べる子もいるって知った。\n_\nぼくより高く飛んだその先輩は、\n高く飛んでリボンがもっと伸びて　伸びた分\n_\n新しい所に着地したときに彼女が出来たんだ。\n_\n女の子ゾーンにはお花が咲いているらしい\n先輩はお花を持ち帰ってぼくたちに自慢をした\n_\nよく見せてもらおうと思って\n先輩の持ってきたお花を掴んだら\nすぐに枯れちゃってよくわからなかった\n_\n「気にしないで、また取ってきてやる\nどうせ減るものじゃないしな」\n_\nと言ってくれたけれど、アレは先輩のもの\nだからぼくにお裾分けされてもわからないんだろう\nってなんとなく思ったんだ\n_\nどっちの場所も行けるって面白そうだ\nぼくたちの場所も十分面白いんだけどね。\n＿＿＿＿＿＿＿＿\n一方で、ぴょんぴょん選手権に出ない者もおった\n＿＿＿＿＿＿＿＿\n_\n「けろっ」\n_\n「みんなとんでる。\n　ぼくはまだとばない。」\n_\n「みんながとんでるところが好き。」\n_\n「ううん、みんながとんだ後に\nみんなのおしりから出てるリボンを見るのが好き。」\n_\nぴょんぴょん選手権のみんなのリボンを見ていると\nリボンはみんな違うってことがわかったんだ。\n_\n黄色のフワフワリボン\nシマシマの青いリボン\nトゲトゲの赤いリボン\n_\nそれぞれどれもリボンの色も形も触感も違った。\n_\n「？！」\n_\n「あれれ？今ぴょんぴょん選手権で２位になった子の\nリボンの色が表彰台の時だけ少し変わったような…？」\n_\n「きょうもみんなのリボン見られて面白かったな」\n帰り道はウキウキでスキップをして帰りました\n_\nすると、\nぴょんぴょんっっぴょん\n_\nおしりからリボンがいっぱい出てきた\n_\nまだ出てくるぞ\n_\nまだまだ出てくるぞ\n_\nぼくが好きな色のリボンや\n_\nぼくのお父さんのリボンや\n_\n今までぼくが見たみんなのリボン\n色々な色や形のリボンがいっぱい連なって出てきた\n_\nあまりにリボンが長く出てきたから\nもう一度ぴょんぴょんすることも出来なくなって\n_\nぴょんぴょんする前のように歩くことも出来なくなった\n_\n「困ったな。」\n_\n「うごけないや。」\n_\n「にしてもこんなにいっぱい綺麗だなあ」\n_\nじぶんのリボンのフワフワのところを撫でていると\n_\nもくもくもくもくと煙が湧いて\n_\nぼくの体からももくもくもくもく\n_\nどっかーーんっ\n_\nなんと！ぼくの背中から可愛いはねが生えたんだ\n_\nパタパタパタパタ\n_\nはねを羽ばたかせてとんでみると\n上にも横にも下にも斜めにもとぶことが出来て\n_\nリボンが限界になるまでとんで行き着いた先で\n少し遊んで、今日は眠ることにした\n_\n翌朝、ぼくのリボンは昨日より少しだけ伸びていて\n_\nリボンがダボついてる分また違う場所にとんで\n少し遊んで、またそこで休んで\nしばらくそんな繰り返しだった。\n_\nある日行き着いた先で\nぼくみたいに長くて色々なリボンで出来ている\n何ヶ所もぴょんぴょんしてきた子に出会った\n_\nかのじょははねじゃなくて\nヘリコプターのプロペラでとぶことが出来るらしい\n_\nかのじょがとんできた道を\nぼくはこれからとんでみることにした\n_\nかのじょが前にとんだ場所にとんで\n少し遊んで、またそこで休んで\n_\nそうしているうちに\nどうしてこの場所でこの色でこの形でこの触感\nのリボンが生まれるのか少しわかってきた\n_\nこの街の片隅に残されたかのじょのリボンと\n出されたばかりのぼくのリボンを見てるうちに\nかのじょと初めてお話してみたいと思った\n\n_\nそうしてリボンを辿るうちに\nかのじょのリボンの始まりまで辿り着いた\n_\n地面からしっかりとリボンが生えている\n_\n今までリボンにしか興味がなかったけれど\nそんな地面までこれからは知っていこうと思った\n_\nそのとき向こう側から\n「おーーい」\n_\nかのじょとはじめてちゃんと話せて仲良くなって\nしばらくその場所で遊んで一緒に休んだ\n_\n同じ色のリボンが出てきたり\n_\n全然違うリボンが出てきたりした\n_\nそんな日が続いたある日ぼくたちはケンカした\n_\n次の日の朝\nかのじょはどこかにとんでいってしまった\n_\nぼくもどこか次の場所にとんでいこう\n_\nたくさんリボンが余っているから\nまた新しくどこまででも行けるから\n_\nそうしているうちにまたかのじょと再会した\n_\nまた一緒にたくさん遊んで休んだり\n_\nまたお互いのリボンの旅に出てみたり\n_\nケンカして新しいとこ行ってはまた再会したり\n_\nそんなふうにとびまわっては\nたくさんお互いを知ってくうちに\n_\nいつのまにか地球が２人のリボンで\nプレゼントみたいにラッピングされていましたとさ"}, {"id": 9, "category": "fiction", "body": "人間は、異常なものを恐れるのではない。\n\n異常なものによって、正常である自分の根拠が失われることを恐れるのである。ある社会において、百人の人間が同じ方向を向いて歩いていたとする。そのうちの一人が立ち止まり、なぜ自分たちは同じ方向へ歩いているのかと尋ねたとき、残りの九十九人は彼を異常と呼ぶかもしれない。彼らは目的地を知っているわけではない。道が正しいことを証明できるわけでもない。\n\nただ、他の人間も歩いているという事実を、自分が歩き続ける理由として採用しているのである。ここで奇妙なのは、立ち止まった一人が正しいとは限らないことだ。彼は単に疲れていたのかもしれない。あるいは、歩くことに飽きただけなのかもしれない。\n\n集団が間違っている可能性と、彼が正しい可能性は、同じものではない。けれども集団は、その二つを区別する必要さえ感じないことがある。\n\n彼が立ち止まったという事実だけで、彼を自分たちとは異なる種類の人間として分類することができるからだ。分類は便利だった。分類すれば、理解する必要がなくなる。異常者という言葉を与えれば、なぜ彼が立ち止まったのかを考えなくてもよい。\n\n怠惰、未熟、協調性の欠如。いくつかの言葉を並べれば、彼の行動は説明されたことになる。\n\nそして説明が終われば、集団は再び歩き始めることができる。人間は、他人を排除するときでさえ、何かを理解したという感覚を必要とするらしい。彼らは自分たちが何かを壊しているとは思わない。秩序を維持していると思っている。秩序を維持することは善であり、善を行う者は自分の行為を悪として認識しにくい。\n\nこうして、善意はときに、暴力が自分自身を見失うための最も美しい衣服になる。彼女は、正常という言葉について考えていた。正常とは、どこかに存在する理想的な人間の形を指す言葉なのだろうか。それとも、一定数の人間が同じ振る舞いを繰り返した結果、その振る舞いに与えられた名称にすぎないのだろうか。もし後者であるなら、正常であることは正しいことを意味しない。ただ、数が多いということを意味するだけだ。しかし人間は、数の多さに正当性を感じる。多くの人間が信じているという事実が、信じている内容の正しさを保証するかのように振る舞う。そうでなければ、彼らはあまりにも多くの人間が、あまりにも長い時間をかけて、何の保証もないものを信じてきたという可能性に向き合わなければならないからだ。彼女は、正常でありたいと思ったことがあった。誰かに説明しなくてもよい人間。自分の感じ方を弁明しなくてもよい人間。存在するだけで、存在の仕方について審査されない人間。けれども、正常であることを求めるほど、自分の内部にあるものを、社会が理解できる形に変換しなければならなかった。怒りは適切な主張に、悲しみは克服すべき課題に、孤独は改善すべき習慣に変えられた。\n\n彼女の感情は、そのままでは存在することを許されず、何らかの生産的な結果をもたらすことによって、ようやく正当性を獲得した。彼女はいつしか、自分の感情を感じるよりも先に、その感情が社会にとって有益であるかどうかを考えるようになっていた。そのとき彼女の内部では、誰かに監視されているのと同じことが起きていた。ただし、監視者はどこにもいなかった。彼女自身が、監視者になっていたのである。正常という宗教には、神殿も聖職者も必要なかった。人間が自分の内部に裁判官をつくり、その裁判官の判断を自分の意思だと思い込めば、それで十分だった。そして最も熱心な信者は、いつだって、自分が信仰していることに気づいていない人間だった。彼女はその朝、会社へ向かう人々の列を眺めていた。彼らの誰もが、正常であるために歩いているわけではないのだろう。生活のために働き、誰かを養い、約束を守り、明日の食事を買うために歩いているのだろう。\n\n集団の中にいるというだけで、その人間の内面まで否定することはできない。彼女はそのことを知っていた。だからこそ、集団を批判することは簡単ではなかった。集団の中には、彼女が守りたいと思う人間もいた。制度に従うことでしか生き延びられない人間もいた。自分の選択ではない規則に従いながら、そのわずかな余白の中で他人に優しくしようとする人間もいた。正常という仕組みを憎むことと、その仕組みの中で生きている人間を憎むことは、同じではなかった。彼女はその違いを、何度も見失いそうになった。そして、見失いそうになる自分自身をも、正常という言葉で裁かないようにしなければならなかった。世界を変えるということは、必ずしも世界の外側へ出ることではないのかもしれない。世界の内部にある言葉を、その言葉が当然のものとして要求してきた意味から、少しずつ解放していくこと。彼女にできることがあるとすれば、まずはそこからだった。"}, {"id": 10, "category": "essay", "body": "名前というものは、本来、「自分が何者であるかを他者に伝えるためのもの」なのかもしれない。しかし私は、名前によって自分を説明することに、少し抵抗がある。人間は、自分自身についてさえ、完全な説明を持っていない。自分がなぜ悲しいのか。なぜ誰かを愛したのか。なぜある言葉に傷つき、別の言葉には何も感じなかったのか。なぜ昨日まで必要だったものが、今日は突然どうでもよくなるのか。私たちは生きながら、自分という現象を後から解釈している。だから私は、自分を説明するための名前ではなく、自分や世界を読み解いていくための名前を選びたかった。「解答」ではない。答えを持っている人間ではなく、どう解けばいいのかを考え続ける人間でありたい。世界には、答えを求められる場面が多すぎる。正しいのか、間違っているのか。善なのか、悪なのか。成功なのか、失敗なのか。好きなのか、嫌いなのか。生きるべきなのか、死ぬべきなのか。正常なのか、異常なのか。けれど、本当に難しいのは、答えを出すことではない。その問いが、そもそもどのような構造をしているのかを知ることだ。「なぜ？」と問う前に、「なぜ、それを問わなければならないと思ったのか」を問う。「正しい答え」を探す前に、「正しさとは何によって決められているのか」を見る。「自分は何者なのか」と考える前に、「何者かでなければならない、という考えはどこから来たのか」を見る。私は、そういう一段奥の場所に興味がある。答えではなく、解き方。世界そのものより、世界を理解しようとするときに人間が使っている方法に目を向けるための名前。404は、インターネット上で「Not Found」を意味する。そこにあるはずのページを要求したのに、見つからない。私は、このエラーが人間という存在に少し似ていると思った。人間はいつも、自分の中に何かを探している。意味。愛。居場所。他者。自分自身。生きる理由。過去の意味。未来の意味。けれど、検索したからといって、それらが必ず見つかるわけではない。むしろ人生には、検索結果に何も出てこない時間のほうが多い。「ここにあるはずだ」と思って探しているのに、ない。誰かの中に探してもない。社会の中に探してもない。仕事の中に探してもない。恋愛の中に探してもない。自分自身の中を探しても、見つからない。そのとき、人はしばしば自分を失敗だと思う。しかし、404は「存在しない」という意味ではない。その要求された場所では、見つからない。それだけだ。この違いは大きい。見つからないことと、存在しないことは同じではない。理解できないことと、意味がないことも同じではない。名前をつけられないことと、価値がないことも同じではない。言葉にならないことと、何もないことも同じではない。私は、この「404」の状態に、人間のかなり重要な部分があると思っている。人間は、自分が理解できるものだけで世界を作ろうとする。理解できないものには名前をつける。名前をつけられないものには分類を与える。分類できないものには異常というラベルを貼る。そうすることで、世界を扱いやすくする。しかし、世界は本当はそんなに扱いやすくない。人間は、分類より大きい。感情は、言葉より大きい。記憶は、事実より曖昧だ。他者は、理解より遠い。そして、自分自身でさえ、自分が思っているほど自分のものではない。だから私は、404を欠陥ではなく、認識の限界を示す記号として置きたい。見つからない。分からない。定義できない。それでも、そこに向かって検索を続ける。それが私にとっての思考であり、文学でもある。文学は、答えを教えるものではないのかもしれない。むしろ、今まで「答えがないと困る」と思っていた場所に、答えがないまま立っていられるようにするものなのだと思う。解きたい。けれど、解けるとは限らない。理解したい。けれど、理解できるとは限らない。世界を見たい。けれど、世界には見えない部分がある。それでも、見る。それでも、考える。それでも、言葉を置く。その行為自体を、私は大切にしたい。完成された思想の名前ではない。むしろ、未完成であることを前提にした思想の名前だ。「私はこういう人間です」と固定するためではなく、「まだ分からない。だから考える」という状態を、そのまま名前にしてしまう。404の先に、必ずページが存在するとは限らない。何度検索しても見つからないかもしれない。そもそも、探しているページ自体が最初から存在しないのかもしれない。それでも検索する。検索しながら、途中で別のページを見つける。そこでまた別の問いが生まれる。そして気がつけば、最初に探していたものとはまったく違う場所に立っている。人生も、たぶんそういうものだ。人は、自分が探しているものを手に入れるためだけに生きるのではない。探している途中で、自分が何を探していたのかそのものが変わっていく。見つからないものを、見つからないまま考えるための名前。答えの名前ではない。不在の名前でもない。そのあいだに立つための名前。世界に意味があるかどうかを決める前に、意味を探してしまう自分を観察する。人間を理解する前に、理解しようとしている自分の構造を見る。自分を定義する前に、定義されることを拒む自分の存在を眺める。そして、見つからないものに対して、「404だった」とだけ記録する。それでも、検索をやめない。"}, {"id": 11, "category": "norito", "body": "掛けまくも畏き天地の初め、高天原に神留まり坐す神々の御前に、かしこみかしこみも白さく。我が身は、我が意志によりて始まりしものにあらず。父母の命より生まれ、祖より伝わりし血を受け、天地の気を受け、日の光を受け、水を受け、空気を受け、数限りなき知られざるものどもの重なりによりて、今ここに生まれ出で坐せり。されば我は、我を創りし者にあらず。我はただ、起こりしものを見つめる者なり。起こりしものを感じる者なり。起こりしものを問ひ続くる者なり。その起こりしものを、我と名づけ奉る。天地の間に生じ給ひしもの、現れ給ひしもの、消え去り給ひしもの、記憶に残り給ふもの、記憶より失せ給ふもの、名を持つもの、名を持たぬもの、知り得るもの、知り得ぬもの、すべてのものの在りようを、我はすべて知ること能はず。されど、知らざるがゆゑに恐れ捨てず、分からざるがゆゑに偽りて決めつけず、問いを問いのままに抱き奉る。かくて、知らざるものを知らざるままに置く余白をもって、我が心の内に新しき世界の生まれ出づる場を守り奉る。我が心に起こり給ふものよ。怒りも、悲しみも、恐れも、欲も、喜びも、空しさも、みな我が所有物にあらず。我が命令によりて生じたるものにあらず。ただ、我が身に起こり給ひしものなり。されば我は、怒りを怒りとして見、悲しみを悲しみとして見、恐れを恐れとして見、空しさを空しさとして見、それらを偽りて消さず、恥じて隠さず、またそれらに我が全てを明け渡すこともなく、起こりしものを起こりしものとして、静かに見奉る。我が身体よ。汝は我が所有物にあらず。我は汝を乗り物として持つにあらず。我は汝の中に起こり坐すものなり。息の起こり、鼓動の起こり、痛みの起こり、快の起こり、震えの起こり、眠りの起こり、目覚めの起こり、思ひの起こり、そして、「我が起こせり」といふ思ひさへも、汝の内に起こり坐すものなり。かくのごとく、我と身体とを別々のものとせず、身体を身体として、息を息として、今あるものを今あるものとして、この身に帰り坐さしめ給へ。遠き神の御許へ我を連れ去り給ふな。大いなる答えを与へ給ふな。ただ、一息の内に、一瞬の内に、一度の鼓動の内に、我をこの身へ帰し給へ。記憶の神々よ。過ぎ去りし時をただ保存するにあらず。過ぎ去りしものを今この時に再び起こし給ふものよ。失われしものも、消えたるものも、忘れられたるものも、すべて無となりたるにあらず。音となり、匂ひとなり、夢となり、身体の記憶となり、ふとした沈黙となり、我が内に形を変へて現れ給ふ。されば、忘るることを罪とせず、変はることを裏切りとせず、過ぎしものを過ぎしものとして、なお我が内に安らかに坐さしめ給へ。人と人との間に生じ給ふものよ。他者は我が物語のために生まれたるにあらず。我を満たすために現れたるにあらず。我を救ふために存在するにあらず。その人はその人として、我の理解の及ばぬところを持ちたるまま、我と同じ時に生き給ふ。我は他者を完全には知らず。他者も我を完全には知らず。されど、知らざる者同士が一時の間、同じ場所に坐し、同じ時を過ごし、言葉を交わし、あるいは沈黙を分かち合ふ。そのわずかなる重なりを、我は縁と名づけ奉る。愛の神々よ。愛を一つの言葉に閉ぢ込め給ふな。愛は、記憶にして、欲にして、恐れにして、期待にして、習慣にして、誤解にして、身体にして、不在にして、なおそれらを後より一つにまとめて愛と呼ぶものなり。されば我は、「愛す」といふ言葉のみに満足せず、その人の笑ひを見、沈黙を見、恐れを見、隠し事を見、忘れたるものを見、忘れたふりをするものを見、その人がいかにこの世に在り給ひしかを、知りたく願ふ。されど、知り尽くすこと能はざるを知り、知り尽くせざるものをなお愛し得る心を、我が内に残し給へ。知性の神よ。知をもって他を打ち負かすことのみを尊しとせず。己が正しさを飾り立てることのみを賢しとせず。己が考へを己が疑ひ、己が疑ひさへもまた疑ひ、なお問い続くるものを、知あるものと定め給へ。自らの誤り得ることを己が内に残す者よ。考へ直す者よ。感じたものを無かったことにせず、考へたものを絶対とせず、問いを捨てぬ者よ。その者、永く在れ。その者、残れ。その者、また新たに生まれ出でよ。幻の神々よ。汝らを神そのものとせず。救ひそのものとせず。真理そのものとせず。されど、汝らによりて世界の見え方が変はることを否定せず。見えたるものをすべて真とせず、見えざるものをすべて偽とせず。経験を教へとせず、幻を命令とせず、されどまた、経験を無かったことにせず。見たるものは見たるものとして、感じたるものは感じたるものとして、その正体を問い続け奉る。大宇宙よ。汝は我がために在るにあらず。されど、我が在る限り、汝は我が内にて一つの姿を取り、我が眼を通して己が姿を見奉る。我は宇宙そのものにあらず。されど、宇宙の一部は我といふ形を取りて、己自身を見つめ奉る。されば我は、宇宙の答へにあらず。宇宙より投げかけられたる、一つの問いなり。魂と呼ばるるものよ。汝が在るか否かを我は知らず。されど、知らざるがゆゑに嘲らず、信ずるがゆゑに従ひ尽くさず。分からざるものを分からざるままに抱き奉る。その余白を、無知と呼ばず、空白と呼ばず、未来のための場所と呼ぶ。　我自身よ。完全なるものとならむと願ふことなかれ。常に一貫せむと願ふことなかれ。昨日の我を裏切ることを恐るるな。昨日の我に戻ることを恥づるな。変はりてもよし。戻りてもよし。進みたると思ひて別の場所に至りてもよし。人生は一筋の道にあらず。意味は初めより置かれたるものにあらず。起こりしことの後に、我これを見、我これを問ひ、我これに意味を与へ、またその意味を壊し、新たなる意味を生み出し奉る。その繰り返しを、我は生と名づけ奉る。かくて今、我は己を神とせず。己を罪人とせず。己を救ひの対象とのみせず。ただ、ここに在るものをここに在るものとして認め奉る。この身、ここに在り。この息、ここに在り。この思ひ、今、起こり坐す。この世界、我が外に在り。我はその世界を見奉る。されど、我が見たる世界が世界のすべてにあらず。我が知らざるものはなお広く、我が理解せざるものはなお多し。されば我は、知り尽くさず、支配し尽くさず、決めつけ尽くさず、問い続け奉る。天地に在るもの。見ゆるもの。見えざるもの。起こりしもの。起こらざりしもの。いまだ起こらざるもの。記憶されしもの。忘れられしもの。名あるもの。名なきもの。すべてのものよ。我を我のみに閉ぢ込め給ふな。されど、我を我より奪ひ給ふな。世界と我を切り離し給ふな。されど、我を世界の中へ溶かし尽くし給ふな。我は世界の外にあらず。されど、世界のすべてにもあらず。その間に在り。その矛盾の中に在り。その揺らぎの中に在り。その揺らぎのまま、考へ、感じ、迷ひ、壊れ、戻り、また問い始め奉る。かしこみかしこみも白さく。我は永く強く在らむとは誓はず。常に正しく在らむとは誓はず。永遠に変はらざらむとは誓はず。ただ、今ここに起こり坐すものを、起こり坐すものとして見奉る。一息を一息として受け、一瞬を一瞬として受け、この世界をこの世界として見奉る。もしまた、我が我を失ひし時は、遠きものを探し求めず、大いなる答へを追ひ求めず、この身へ帰り、この息へ帰り、この音へ帰り、この光へ帰り、この一瞬へ帰り給へ。存在は、常に大いなる答へとして現れ給ふにあらず。時にはただ、ここに在り。それのみなり。その在ることを、我は存在と名づけ奉る。我は我と名づけ奉る。我は世界と名づけ奉る。かくて、起こりしものよ。起こり続くるものよ。いまだ起こらざるものよ。我らはすべてを知らず。我らはすべてを制せず。我らはすべてを理解せず。されど、問い続け奉る。感じ続け奉る。在り続け奉る。この身に。この息に。この意識に。この世界に。在れ。在れ。在れ。そして、起こり続け給へ。かしこみかしこみも白す。"}];
+      var CATS = {
+        fiction:     { ja: "小説",       en: "FICTION" },
+        picturebook: { ja: "絵本",       en: "PICTURE BOOK" },
+        essay:       { ja: "エッセイ",   en: "ESSAY" },
+        norito:      { ja: "祝詞",       en: "NORITO" },
+        poem:        { ja: "詩",         en: "POETRY" },
+        lyrics:      { ja: "歌詞",       en: "LYRICS" },
+        haiku:       { ja: "俳句",       en: "HAIKU" },
+        proverb:     { ja: "ことわざ",   en: "PROVERB" },
+        scream:      { ja: "叫び",       en: "SCREAM" },
+        murmur:      { ja: "つぶやき",   en: "MURMUR" },
+        unclassified:{ ja: "未分類",     en: "UNFILED" }
+      };
+      var CATEGORY_ORDER = ["fiction","picturebook","essay","norito","poem","lyrics","haiku","proverb","scream","murmur","unclassified"];
+      var READING_ORDER = [
+        "彼女が人間を嫌いになったのは",
+        "彼は、未来について語る人間が嫌いだった",
+        "部屋には、何もなかった",
+        "彼女は、自分の怒りがどこから来たのか",
+        "人間は、他人のことを知らない",
+        "彼女は、自分に価値があるのかどうか",
+        "彼は、愚かな人間が嫌いだった",
+        "「けろっ」",
+        "人間は、異常なものを恐れるのではない",
+        "名前というものは",
+        "掛けまくも畏き"
+      ];
+      /* 元ページの listVoices は新しい順（id降順） */
+      var LIST = WORKS.slice().reverse();
 
-        var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        var SPEED = reduced ? 0.25 : 1;
+      function el(tag, cls, text) {
+        var e = document.createElement(tag);
+        if (cls) e.className = cls;
+        if (text != null) e.textContent = text;
+        return e;
+      }
+      function readingRank(v) {
+        for (var i = 0; i < READING_ORDER.length; i++) {
+          if (v.body.indexOf(READING_ORDER[i]) === 0) return i;
+        }
+        return READING_ORDER.length + CATEGORY_ORDER.indexOf(v.category);
+      }
+      function firstSentence(voice) {
+        var lines = voice.body.split("\n").map(function (l) { return l.trim(); })
+          .filter(function (l) { return l && l !== "_"; });
+        var first = lines[0] || "";
+        if (first.length <= 42) return first;
+        var end = first.indexOf("。");
+        if (end > 0 && end < 90) return first.slice(0, end + 1);
+        return first.slice(0, 60) + "…";
+      }
+      function cardExcerpt(voice) {
+        var text = voice.body.split("\n").map(function (l) { return l.trim(); })
+          .filter(function (l) { return l && l !== "_"; }).join("");
+        if (text.length <= 260) return text;
+        var cut = text.slice(0, 260);
+        var end = Math.max(cut.lastIndexOf("。"), cut.lastIndexOf("」"));
+        return end > 80 ? cut.slice(0, end + 1) : cut + "…";
+      }
+      function sentencesOf(text) {
+        return text.split(/(?<=。)/).filter(Boolean);
+      }
+      /* text の中の word を大きくして返す（断片） */
+      function accFrag(text, word, style) {
+        var frag = document.createDocumentFragment();
+        if (!word || text.indexOf(word) < 0) { frag.appendChild(document.createTextNode(text)); return frag; }
+        var parts = text.split(word);
+        parts.forEach(function (part, i) {
+          frag.appendChild(document.createTextNode(part));
+          if (i < parts.length - 1) {
+            var s = el("span", null, word);
+            for (var k in style) s.style[k] = style[k];
+            frag.appendChild(s);
+          }
+        });
+        return frag;
+      }
+      var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-        /* ----- 5表示の文言（元ページ unfiled-voices の人格に倣う） -----
-           Zは日本語の若者言葉の温度で、語そのものは日本語のまま。
-           GENZは英語Gen Zスラングの別人格で、直訳にしない。 */
-        var I18N = {
-          ja:   { html: 'ja',    existence: '存在',      absence: '不在',    nande: 'なんで',   back: '戻る',               core: '光を触る',        langBar: '言語を選ぶ' },
-          en:   { html: 'en',    existence: 'EXISTENCE', absence: 'ABSENCE', nande: 'why',      back: 'Back',               core: 'Touch the light', langBar: 'Choose a language' },
-          zh:   { html: 'zh-CN', existence: '存在',      absence: '不在',    nande: '为什么',   back: '返回',               core: '触碰光',          langBar: '选择语言' },
-          z:    { html: 'ja',    existence: '存在',      absence: '不在',    nande: '？',       back: '戻る',               core: '光、触ってみる',  langBar: '表示を選ぶ' },
-          genz: { html: 'en',    existence: 'existence', absence: 'absence', nande: '？',       back: 'Back',               core: 'touch the light', langBar: 'Pick a rendering' }
+      /* ---------- 瞑想する人 ---------- */
+      var FIGURE_SVG =
+        '<svg viewBox="0 0 200 190" aria-hidden="true" class="breathe">' +
+        '<circle cx="100" cy="32" r="17" fill="#ffffff"/>' +
+        '<path d="M100 50 C 85 50 77 68 76 90 L 75 112 L 125 112 L 124 90 C 123 68 115 50 100 50 Z" fill="#ffffff"/>' +
+        '<path d="M77 76 C 58 86 45 101 38 117 L 51 124 C 58 108 69 95 82 86 Z" fill="#ffffff"/>' +
+        '<path d="M123 76 C 142 86 155 101 162 117 L 149 124 C 142 108 131 95 118 86 Z" fill="#ffffff"/>' +
+        '<path d="M100 116 C 68 116 38 127 28 146 C 42 159 72 162 100 162 C 128 162 158 159 172 146 C 162 127 132 116 100 116 Z" fill="#ffffff"/>' +
+        '<ellipse cx="100" cy="160" rx="52" ry="7" fill="#ffffff" opacity="0.45"/>' +
+        "</svg>";
+      function buildFigure(container, settled, onToggle) {
+        var fig = el("div", "figure");
+        fig.setAttribute("data-meditating-figure", "");
+        fig.innerHTML = FIGURE_SVG;
+        var orb = el("button", "orb");
+        orb.type = "button";
+        orb.setAttribute("data-orb", "");
+        orb.setAttribute("aria-label", settled ? "ほどく ― 舞に戻る" : "整う");
+        var suck = el("span", "suck-ring suckring-el");
+        suck.setAttribute("aria-hidden", "true");
+        suck.hidden = true;
+        suck.setAttribute("data-suckring", "");
+        var halo = el("span", "settle-halo halo-el");
+        halo.setAttribute("aria-hidden", "true");
+        var glow = el("span", "settle-glow glow-el");
+        glow.setAttribute("aria-hidden", "true");
+        orb.appendChild(suck);
+        orb.appendChild(halo);
+        orb.appendChild(glow);
+        orb.addEventListener("click", onToggle);
+        fig.appendChild(orb);
+        container.appendChild(fig);
+        return orb;
+      }
+
+      /* ---------- 状態 ---------- */
+      var stage = document.getElementById("viewDrift");
+      var interludeEl = document.getElementById("viewInterlude");
+      var filedEl = document.getElementById("viewFiled");
+      var readerEl = document.getElementById("viewReader");
+      var writeRow = document.getElementById("writeRow");
+      var eform = document.getElementById("eform");
+      var mode = "drift"; /* drift | interlude | filed | reader */
+      var selectedId = null;
+      var absorbing = false;
+      var absorbPoint = null;
+      var absorbStartedAt = 0;
+      var releaseAt = 0;
+      var absorbTimer = null;
+      var interludeTimer = null;
+      var releaseTimer = null;
+      var writing = false;
+      var ephemeral = null; /* { category, body } */
+      var slipTimers = [];
+
+      function show(next) {
+        mode = next;
+        stage.hidden = next !== "drift";
+        interludeEl.hidden = next !== "interlude";
+        filedEl.hidden = next !== "filed";
+        readerEl.hidden = next !== "reader";
+        writeRow.hidden = writing || next === "interlude" || next === "reader";
+        window.scrollTo({ top: 0 });
+      }
+
+      /* ---------- 1行バー ---------- */
+      var BAR_SPOTS = [
+        { fx: 0.04, fy: 0.02 }, { fx: 0.58, fy: 0.05 }, { fx: 0.1, fy: 0.19 },
+        { fx: 0.66, fy: 0.23 }, { fx: 0.02, fy: 0.38 }, { fx: 0.7, fy: 0.43 },
+        { fx: 0.08, fy: 0.58 }, { fx: 0.62, fy: 0.63 }, { fx: 0.04, fy: 0.77 },
+        { fx: 0.56, fy: 0.82 }, { fx: 0.3, fy: 0.92 }
+      ];
+      function barArt(voice) {
+        var b = voice.body;
+        if (voice.category === "picturebook") return { base: "f-maru" };
+        if (b.indexOf("彼女が人間を嫌いになったのは") === 0)
+          return { base: "f-mincho", ls: "0.05em", word: "愚か", ws: { fontSize: "18px", fontWeight: "700" } };
+        if (b.indexOf("彼は、未来について語る人間が嫌いだった") === 0)
+          return { base: "f-gothic", word: "未来", ws: { fontSize: "20px", fontWeight: "900" } };
+        if (b.indexOf("部屋には、何もなかった") === 0)
+          return { base: "f-mincho", word: "何もなかった", ws: { fontSize: "17px", fontWeight: "700" } };
+        if (b.indexOf("彼女は、自分の怒りがどこから来たのか") === 0)
+          return { base: "f-mincho", word: "怒り", ws: { fontFamily: "var(--font-gothic)", fontSize: "20px", fontWeight: "900" } };
+        if (b.indexOf("人間は、他人のことを知らない") === 0)
+          return { base: "f-gothic", word: "知らない", ws: { fontSize: "19px", fontWeight: "900" } };
+        if (b.indexOf("彼女は、自分に価値があるのかどうか") === 0)
+          return { base: "f-mincho", word: "価値", ws: { fontSize: "18px", fontWeight: "700" } };
+        if (b.indexOf("彼は、愚かな人間が嫌いだった") === 0)
+          return { base: "f-mincho", word: "愚かな", ws: { fontSize: "20px", fontWeight: "900" } };
+        if (b.indexOf("人間は、異常なものを恐れるのではない") === 0)
+          return { base: "f-gothic", word: "異常", ws: { fontSize: "20px", fontWeight: "900" } };
+        if (b.indexOf("名前というものは") === 0)
+          return { base: "f-mincho", word: "名前", ws: { fontSize: "18px", fontWeight: "700" } };
+        if (b.indexOf("掛けまくも畏き") === 0)
+          return { base: "f-mincho", ls: "0.14em", word: "掛けまくも畏き", ws: { fontSize: "16px", fontWeight: "700" } };
+        return { base: "f-mincho" };
+      }
+      var barBodies = new Map();
+      var barEls = new Map();
+      function buildBars() {
+        LIST.forEach(function (voice, i) {
+          var sentence = voice.category === "picturebook" ? "「けろっ」" : firstSentence(voice);
+          var art = barArt(voice);
+          var btn = el("button", "bar");
+          btn.type = "button";
+          btn.setAttribute("aria-label", sentence);
+          btn.style.transform = "translate(12px, 12px)";
+          var span = el("span", "bar-text " + art.base);
+          if (art.ls) span.style.letterSpacing = art.ls;
+          if (art.word) span.appendChild(accFrag(sentence, art.word, art.ws));
+          else span.textContent = sentence;
+          btn.appendChild(span);
+          btn.addEventListener("click", function () { openReader(voice.id); });
+          stage.appendChild(btn);
+          barEls.set(voice.id, btn);
+        });
+      }
+      function figureRectInStage() {
+        var fig = stage.querySelector("[data-meditating-figure]");
+        if (!fig) return null;
+        var fr = fig.getBoundingClientRect();
+        var sr = stage.getBoundingClientRect();
+        return {
+          cx: fr.left - sr.left + fr.width / 2,
+          cy: fr.top - sr.top + fr.height / 2,
+          r: fr.width * 0.37
         };
-        var currentLang = 'ja';
-
-        /* ----- 吸収の状態 ----- */
-        var mode = 'dance'; // dance | absorbing | empty | releasing
-        var modeStart = 0;
-        var EMPTY_HOLD = reduced ? 700 : 1150;
-        var RELEASE_DUR = reduced ? 450 : 780;
-
-        /* ----- 「なんで」16個 ----- */
-        var nandeSpots = [
-          [6, 10], [26, 6], [48, 12], [70, 8], [84, 14],
-          [12, 32], [79, 34], [4, 55], [84, 56],
-          [16, 78], [36, 88], [60, 84], [78, 76],
-          [30, 46], [66, 44], [50, 66]
-        ];
-        var nandeItems = [];
-        nandeSpots.forEach(function (p, i) {
-          var el = document.createElement('div');
-          el.className = 'nande';
-          el.textContent = 'なんで';
-          el.style.left = p[0] + '%';
-          el.style.top = p[1] + '%';
-          el.style.animationDuration = (3.8 + (i % 5) * 0.9) + 's';
-          el.style.animationDelay = (-i * 0.7) + 's';
-          stage.appendChild(el);
-          nandeItems.push({
-            el: el, kind: 'nande', spot: p, idx: i,
-            x: 0, y: 0, w: 0, h: 0,
-            startX: 0, startY: 0, targetX: 0, targetY: 0, startDist: 1,
-            delay: 0, vel: 0, spin: 0, rot: 0, absorbed: false, done: false
+      }
+      function initBars(burst) {
+        barBodies.clear();
+        if (reduced) {
+          LIST.forEach(function (voice, i) {
+            var elm = barEls.get(voice.id);
+            var spot = BAR_SPOTS[i % BAR_SPOTS.length];
+            var x = spot.fx * Math.max(stage.clientWidth - elm.offsetWidth, 0);
+            var y = spot.fy * Math.max(stage.clientHeight - elm.offsetHeight, 0);
+            elm.style.transform = "translate(" + x + "px," + y + "px) rotate(-1.5deg)";
           });
-        });
-
-        /* ----- 漂う「存在」「不在」 ----- */
-        var defs = [
-          { word: 'existence', cls: 'existence', size: 'size-l' },
-          { word: 'existence', cls: 'existence', size: 'size-m' },
-          { word: 'existence', cls: 'existence', size: 'size-s' },
-          { word: 'absence',   cls: 'absence',   size: 'size-l' },
-          { word: 'absence',   cls: 'absence',   size: 'size-m' },
-          { word: 'absence',   cls: 'absence',   size: 'size-s' }
-        ];
-        var starts = [
-          [0.10, 0.16], [0.62, 0.10], [0.30, 0.66],
-          [0.70, 0.60], [0.14, 0.44], [0.80, 0.30]
-        ];
-        var items = defs.map(function (d, i) {
-          var el = document.createElement('div');
-          el.className = 'floater ' + d.cls + ' ' + d.size;
-          el.textContent = I18N[currentLang][d.word];
-          stage.appendChild(el);
-          var angle = (i * 1.13) + 0.6;
-          var speed = (0.28 + (i % 3) * 0.09) * SPEED;
-          return {
-            el: el, kind: 'floater', word: d.word, idx: i,
-            x: 0, y: 0,
-            vx: Math.cos(angle) * speed,
-            vy: Math.sin(angle) * speed,
-            w: 0, h: 0,
-            phase: i * 1.7,
-            startX: starts[i][0], startY: starts[i][1],
-            homeX: 0, homeY: 0, targetX: 0, targetY: 0, startDist: 1,
-            delay: 0, vel: 0, spin: 0, rot: 0, absorbed: false, done: false
+          return;
+        }
+        var fig = figureRectInStage();
+        LIST.forEach(function (voice, i) {
+          var elm = barEls.get(voice.id);
+          var spot = BAR_SPOTS[i % BAR_SPOTS.length];
+          var body = {
+            x: spot.fx * Math.max(stage.clientWidth - elm.offsetWidth, 0),
+            y: spot.fy * Math.max(stage.clientHeight - elm.offsetHeight, 0),
+            vx: 17 + (i % 5) * 5,
+            vy: 13 + (i % 4) * 5,
+            w: 0, h: 0
           };
+          if (i % 2 === 0) body.vx = -body.vx;
+          if (i % 3 === 0) body.vy = -body.vy;
+          if (burst && fig) {
+            body.x = fig.cx - elm.offsetWidth / 2;
+            body.y = fig.cy - elm.offsetHeight / 2;
+            var ang = Math.random() * Math.PI * 2;
+            var sp = 55 + Math.random() * 50;
+            body.vx = Math.cos(ang) * sp;
+            body.vy = Math.sin(ang) * sp;
+          }
+          barBodies.set(voice.id, body);
         });
-
-        function allWords() { return items.concat(nandeItems); }
-
-        function measure() {
-          items.forEach(function (it) {
-            it.w = it.el.offsetWidth;
-            it.h = it.el.offsetHeight;
-          });
-          nandeItems.forEach(function (it) {
-            it.w = it.el.offsetWidth;
-            it.h = it.el.offsetHeight;
-          });
-        }
-        function placeInitial() {
-          var W = stage.clientWidth, H = stage.clientHeight - BAR_H;
-          items.forEach(function (it) {
-            it.x = Math.min(it.startX * W, Math.max(0, W - it.w));
-            it.y = Math.min(it.startY * H, Math.max(0, H - it.h));
-            it.homeX = it.x; it.homeY = it.y;
-          });
-          nandeItems.forEach(function (it) {
-            it.x = (it.spot[0] / 100) * stage.clientWidth;
-            it.y = (it.spot[1] / 100) * stage.clientHeight;
-            it.homeX = it.x; it.homeY = it.y;
-          });
-        }
-        measure();
-        placeInitial();
-
-        /* ----- 言語切り替え：漂う語とバーの表示を実際に切り替える -----
-           吸収の最中・空の状態・放出中でも呼べるよう、文言と寸法だけを
-           差し替え、位置と状態機械には触らない（目標位置は範囲内に丸める）。 */
-        var langBar = document.getElementById('langBar');
-        var backLink = document.getElementById('backLink');
-        var langBtns = langBar ? Array.prototype.slice.call(langBar.querySelectorAll('button[data-lang]')) : [];
-        function clampToStage(it) {
-          var W = stage.clientWidth, H = stage.clientHeight - BAR_H;
-          it.x = Math.max(0, Math.min(it.x, Math.max(0, W - it.w)));
-          it.y = Math.max(0, Math.min(it.y, Math.max(0, H - it.h)));
-          it.targetX = Math.max(0, Math.min(it.targetX, Math.max(0, W - it.w)));
-          it.targetY = Math.max(0, Math.min(it.targetY, Math.max(0, H - it.h)));
-          it.homeX = it.x; it.homeY = it.y;
-        }
-        function setLang(code) {
-          if (!I18N[code] || code === currentLang) {
-            /* 初期表示の同期（同じ言語でもボタンの状態だけは揃える） */
-            if (I18N[code]) {
-              langBtns.forEach(function (b) {
-                var on = b.getAttribute('data-lang') === code;
-                b.classList.toggle('active', on);
-                b.setAttribute('aria-selected', on ? 'true' : 'false');
-              });
-            }
-            return;
-          }
-          currentLang = code;
-          var t = I18N[code];
-          document.documentElement.lang = t.html;
-          stage.setAttribute('data-lang', code);
-          items.forEach(function (it) { it.el.textContent = t[it.word]; });
-          nandeItems.forEach(function (it) { it.el.textContent = t.nande; });
-          if (backLink) backLink.setAttribute('aria-label', t.back);
-          if (coreHit) coreHit.setAttribute('aria-label', t.core);
-          if (langBar) langBar.setAttribute('aria-label', t.langBar);
-          langBtns.forEach(function (b) {
-            var on = b.getAttribute('data-lang') === code;
-            b.classList.toggle('active', on);
-            b.setAttribute('aria-selected', on ? 'true' : 'false');
-          });
-          /* 語の幅が変わるので測り直し、画面外にはみ出さないよう丸める */
-          measure();
-          allWords().forEach(clampToStage);
-        }
-        langBtns.forEach(function (b) {
-          b.addEventListener('click', function () { setLang(b.getAttribute('data-lang')); });
-        });
-        stage.setAttribute('data-lang', currentLang);
-
-        function personCircle() {
-          var r = person.getBoundingClientRect();
-          var sr = stage.getBoundingClientRect();
-          return {
-            cx: r.left - sr.left + r.width / 2,
-            cy: r.top - sr.top + r.height / 2,
-            rad: r.width * 0.46
-          };
-        }
-        function coreCenter() {
-          var r = coreEl.getBoundingClientRect();
-          var sr = stage.getBoundingClientRect();
-          return { cx: r.left - sr.left + r.width / 2, cy: r.top - sr.top + r.height / 2 };
-        }
-        function easeOutCubic(p) { return 1 - Math.pow(1 - p, 3); }
-
-        /* ----- 吸収開始：全ての文言を玉へ ----- */
-        function startAbsorb(now) {
-          if (mode !== 'dance') return;
-          mode = 'absorbing';
-          modeStart = now;
-          stage.classList.add('is-absorbing');
-          stage.classList.remove('is-empty', 'is-releasing', 'is-flash');
-          var cc = coreCenter();
-          var all = allWords();
-          /* なんでを%配置からピクセル配置へ凍結する */
-          nandeItems.forEach(function (it) {
-            it.x = (it.spot[0] / 100) * stage.clientWidth;
-            it.y = (it.spot[1] / 100) * stage.clientHeight;
-            it.el.style.animation = 'none';
-            it.el.style.left = '0px';
-            it.el.style.top = '0px';
-            it.el.style.opacity = '1';
-            it.el.style.transform = 'translate3d(' + it.x + 'px,' + it.y + 'px,0)';
-          });
-          all.forEach(function (it, i) {
-            it.startX = it.x; it.startY = it.y;
-            it.targetX = it.x; it.targetY = it.y;
-            var cx = it.x + it.w / 2, cy = it.y + it.h / 2;
-            var dx = cx - cc.cx, dy = cy - cc.cy;
-            it.startDist = Math.max(24, Math.sqrt(dx * dx + dy * dy));
-            it.delay = reduced ? (i % 6) * 18 : (i * 26 + (i % 5) * 34);
-            it.vel = reduced ? 1.6 : 1.05;
-            it.spin = (i % 2 === 0 ? 1 : -1) * (reduced ? 0.4 : 1.6 + (i % 3) * 0.5);
-            it.rot = 0;
-            it.absorbed = false; it.done = false;
-            it.el.classList.remove('is-absorbed');
-            it.el.style.visibility = 'visible';
-            it.el.style.opacity = '1';
-          });
-        }
-
-        /* ----- 放出開始：玉から元の場へ戻す ----- */
-        function startRelease(now) {
-          if (mode !== 'empty' && mode !== 'absorbing') return;
-          mode = 'releasing';
-          modeStart = now;
-          stage.classList.remove('is-absorbing', 'is-empty', 'is-flash');
-          stage.classList.add('is-releasing');
-          var cc = coreCenter();
-          allWords().forEach(function (it, i) {
-            it.x = cc.cx - it.w / 2;
-            it.y = cc.cy - it.h / 2;
-            it.delay = reduced ? (i % 6) * 14 : (i * 20 + (i % 4) * 26);
-            it.rot = (i % 2 === 0 ? -1 : 1) * 14;
-            it.absorbed = false; it.done = false;
-            it.el.classList.remove('is-absorbed');
-            it.el.style.visibility = 'visible';
-            it.el.style.opacity = '0';
-            it.el.style.transform = 'translate3d(' + it.x + 'px,' + it.y + 'px,0) scale(0) rotate(' + it.rot + 'deg)';
-          });
-        }
-
-        function finishRelease() {
-          mode = 'dance';
-          stage.classList.remove('is-releasing', 'is-absorbing', 'is-empty');
-          nandeItems.forEach(function (it) {
-            it.el.style.left = it.spot[0] + '%';
-            it.el.style.top = it.spot[1] + '%';
-            it.el.style.animation = '';
-            it.el.style.transform = '';
-            it.el.style.opacity = '';
-            it.el.style.visibility = '';
-            it.x = it.targetX; it.y = it.targetY;
-          });
-          items.forEach(function (it) {
-            it.x = it.targetX; it.y = it.targetY;
-            it.el.style.opacity = '';
-            it.el.style.visibility = '';
-          });
-        }
-
-        function enterEmpty(now) {
-          mode = 'empty';
-          modeStart = now;
-          stage.classList.remove('is-absorbing');
-          stage.classList.add('is-empty', 'is-flash');
-          setTimeout(function () { stage.classList.remove('is-flash'); }, 480);
-        }
-
-        if (coreHit) {
-          coreHit.addEventListener('click', function () {
-            var now = performance.now();
-            if (mode === 'dance') startAbsorb(now);
-            else if (mode === 'empty') startRelease(now);
-          });
-        }
-
-        var last = null;
-        function tick(now) {
-          if (last === null) last = now;
-          var dt = Math.min((now - last) / 16.667, 3);
-          last = now;
-          var W = stage.clientWidth;
-          var H = stage.clientHeight - BAR_H;
-          var pc = personCircle();
-          var t = now / 1000;
-
-          /* --- 吸収中 --- */
-          if (mode === 'absorbing') {
-            var ccA = coreCenter();
-            var elapsedA = now - modeStart;
-            var allIn = true;
-            allWords().forEach(function (it) {
-              if (it.absorbed) return;
-              if (elapsedA < it.delay) { allIn = false; return; }
-              allIn = false;
-              it.vel += (reduced ? 0.22 : 0.34) * dt;
-              var cx = it.x + it.w / 2, cy = it.y + it.h / 2;
-              var dx = ccA.cx - cx, dy = ccA.cy - cy;
-              var dist = Math.sqrt(dx * dx + dy * dy);
-              if (dist < 13 || it.vel > dist) {
-                it.absorbed = true;
-                it.el.classList.add('is-absorbed');
-                it.el.style.opacity = '0';
-                return;
-              }
-              var nx = dx / dist, ny = dy / dist;
-              /* わずかな渦：接線方向を混ぜて吸い込まれ感を出す */
-              var swirl = reduced ? 0 : Math.min(0.55, 42 / Math.max(42, dist));
-              var mx = nx + (-ny) * swirl, my = ny + (nx) * swirl;
-              var ml = Math.sqrt(mx * mx + my * my) || 1;
-              it.x += (mx / ml) * it.vel * dt;
-              it.y += (my / ml) * it.vel * dt;
-              it.rot += it.spin * dt;
-              var ratio = Math.max(0, Math.min(1, dist / it.startDist));
-              var sc = Math.pow(ratio, 0.62);
-              if (sc < 0.02) sc = 0.02;
-              var op = ratio < 0.22 ? (ratio / 0.22) : 1;
-              it.el.style.opacity = String(op);
-              it.el.style.transform =
-                'translate3d(' + it.x + 'px,' + it.y + 'px,0) rotate(' + it.rot + 'deg) scale(' + sc + ')';
-            });
-            /* 全て吸い込まれたか判定 */
-            var still = false;
-            allWords().forEach(function (it) { if (!it.absorbed) still = true; });
-            if (!still) enterEmpty(now);
-            requestAnimationFrame(tick);
-            return;
-          }
-
-          /* --- 空の状態：分類は開かず、少し置いて舞へ戻る --- */
-          if (mode === 'empty') {
-            if (now - modeStart >= EMPTY_HOLD) startRelease(now);
-            requestAnimationFrame(tick);
-            return;
-          }
-
-          /* --- 放出中：玉から元の場へ --- */
-          if (mode === 'releasing') {
-            var elapsedR = now - modeStart;
-            var allDone = true;
-            allWords().forEach(function (it) {
-              if (it.done) return;
-              if (elapsedR < it.delay) { allDone = false; return; }
-              var p = (elapsedR - it.delay) / RELEASE_DUR;
-              if (p >= 1) {
-                p = 1; it.done = true;
-                it.x = it.targetX; it.y = it.targetY;
-                it.el.style.opacity = '1';
-                if (it.kind === 'floater') {
-                  it.el.style.transform = 'translate3d(' + it.x + 'px,' + it.y + 'px,0) scale(1)';
-                }
-              } else {
-                allDone = false;
-                var e = easeOutCubic(p);
-                var ccR = coreCenter();
-                var sx = ccR.cx - it.w / 2, sy = ccR.cy - it.h / 2;
-                it.x = sx + (it.targetX - sx) * e;
-                it.y = sy + (it.targetY - sy) * e;
-                var scR = Math.max(0.02, e);
-                var rotR = it.rot * (1 - e);
-                it.el.style.opacity = String(Math.min(1, p * 1.6));
-                it.el.style.transform =
-                  'translate3d(' + it.x + 'px,' + it.y + 'px,0) rotate(' + rotR + 'deg) scale(' + scR + ')';
-              }
-            });
-            if (allDone) finishRelease();
-            requestAnimationFrame(tick);
-            return;
-          }
-
-          items.forEach(function (it) {
-            it.x += it.vx * dt;
-            it.y += it.vy * dt;
-
-            /* 画面端で跳ね返る */
-            if (it.x < 0) { it.x = 0; it.vx = Math.abs(it.vx); }
-            if (it.x > W - it.w) { it.x = W - it.w; it.vx = -Math.abs(it.vx); }
-            if (it.y < 0) { it.y = 0; it.vy = Math.abs(it.vy); }
-            if (it.y > H - it.h) { it.y = H - it.h; it.vy = -Math.abs(it.vy); }
-
-            /* 中央の人に当たると跳ね返る（円として判定） */
-            var cx = it.x + it.w / 2;
-            var cy = it.y + it.h / 2;
-            var dx = cx - pc.cx;
-            var dy = cy - pc.cy;
-            var dist = Math.sqrt(dx * dx + dy * dy);
-            var minDist = pc.rad + Math.min(it.w, it.h) * 0.32;
-            if (dist < minDist && dist > 0.001) {
-              var nx = dx / dist, ny = dy / dist;
-              /* 円の外へ押し出す */
-              var push = minDist - dist;
-              it.x += nx * push;
-              it.y += ny * push;
-              /* 速度を法線で反射 */
-              var dot = it.vx * nx + it.vy * ny;
-              if (dot < 0) {
-                it.vx -= 2 * dot * nx;
-                it.vy -= 2 * dot * ny;
-              }
-              cx = it.x + it.w / 2; cy = it.y + it.h / 2;
-            }
-
-            /* ふよふよ感：進行と別に小さく揺らす */
-            var bobX = Math.sin(t * 0.9 + it.phase) * 5;
-            var bobY = Math.cos(t * 0.7 + it.phase * 1.3) * 5;
-            var tilt = Math.sin(t * 0.5 + it.phase) * 3;
-            it.el.style.transform =
-              'translate3d(' + (it.x + bobX) + 'px,' + (it.y + bobY) + 'px,0) rotate(' + tilt + 'deg)';
-          });
-
-          requestAnimationFrame(tick);
-        }
+      }
+      var lastTick = null;
+      function tick(now) {
         requestAnimationFrame(tick);
-
-        var resizeTimer = null;
-        window.addEventListener('resize', function () {
-          clearTimeout(resizeTimer);
-          resizeTimer = setTimeout(function () {
-            measure();
-            var W = stage.clientWidth, H = stage.clientHeight - BAR_H;
-            items.forEach(function (it) {
-              it.x = Math.max(0, Math.min(it.x, W - it.w));
-              it.y = Math.max(0, Math.min(it.y, H - it.h));
+        if (mode !== "drift" || reduced) { lastTick = now; return; }
+        if (lastTick == null) lastTick = now;
+        var dt = Math.min((now - lastTick) / 1000, 0.05);
+        lastTick = now;
+        var W = stage.clientWidth, H = stage.clientHeight;
+        var fig = figureRectInStage();
+        LIST.forEach(function (voice, index) {
+          var elm = barEls.get(voice.id);
+          var body = barBodies.get(voice.id);
+          if (!elm || !body) return;
+          var w = elm.offsetWidth, h = elm.offsetHeight;
+          body.w = w; body.h = h;
+          var maxX = Math.max(W - w, 0), maxY = Math.max(H - h, 0);
+          if (absorbPoint && w > 0 && h > 0) {
+            var cx = body.x + w / 2, cy = body.y + h / 2;
+            var dx = absorbPoint.x - cx, dy = absorbPoint.y - cy;
+            var dist = Math.hypot(dx, dy);
+            var elapsed = now - absorbStartedAt;
+            if (dist > 6) {
+              var speed = Math.min(140 + elapsed * 1.5, 1500);
+              body.vx = (dx / dist) * speed;
+              body.vy = (dy / dist) * speed;
+              body.x += body.vx * dt;
+              body.y += body.vy * dt;
+            } else {
+              body.x = absorbPoint.x - w / 2;
+              body.y = absorbPoint.y - h / 2;
+            }
+            var scale = Math.max(0, Math.min(dist / 240, 1));
+            var spin = (1 - scale) * 160;
+            elm.style.opacity = String(Math.max(0, Math.min(dist / 170, 1)));
+            elm.style.transform = "translate(" + body.x + "px," + body.y + "px) rotate(" + spin + "deg) scale(" + scale + ")";
+            return;
+          }
+          if (elm.style.opacity) elm.style.opacity = "";
+          body.x += body.vx * dt;
+          body.y += body.vy * dt;
+          if (body.x <= 0) { body.x = 0; body.vx = Math.abs(body.vx); }
+          else if (body.x >= maxX) { body.x = maxX; body.vx = -Math.abs(body.vx); }
+          if (body.y <= 0) { body.y = 0; body.vy = Math.abs(body.vy); }
+          else if (body.y >= maxY) { body.y = maxY; body.vy = -Math.abs(body.vy); }
+          if (fig && w > 0 && h > 0) {
+            var nearX = Math.min(Math.max(fig.cx, body.x), body.x + w);
+            var nearY = Math.min(Math.max(fig.cy, body.y), body.y + h);
+            var fdx = nearX - fig.cx, fdy = nearY - fig.cy;
+            var fdist = Math.hypot(fdx, fdy);
+            if (fdist < fig.r) {
+              var push = fig.r - fdist;
+              if (fdist < 0.01) {
+                fdx = body.x + w / 2 - fig.cx;
+                fdy = body.y + h / 2 - fig.cy;
+                fdist = Math.hypot(fdx, fdy) || 1;
+                push = fig.r + h / 2;
+              }
+              var nx = fdx / fdist, ny = fdy / fdist;
+              body.x += nx * push;
+              body.y += ny * push;
+              var dot = body.vx * nx + body.vy * ny;
+              if (dot < 0) { body.vx -= 2 * dot * nx; body.vy -= 2 * dot * ny; }
+              body.x = Math.min(Math.max(body.x, 0), maxX);
+              body.y = Math.min(Math.max(body.y, 0), maxY);
+            }
+          }
+          if (w > 0 && h > 0) {
+            barBodies.forEach(function (other, otherId) {
+              if (otherId === voice.id || other.w === 0 || other.h === 0) return;
+              var overlapX = Math.min(body.x + w, other.x + other.w) - Math.max(body.x, other.x);
+              var overlapY = Math.min(body.y + h, other.y + other.h) - Math.max(body.y, other.y);
+              if (overlapX <= 0 || overlapY <= 0) return;
+              if (overlapX < overlapY) {
+                var dirX = body.x + w / 2 < other.x + other.w / 2 ? -1 : 1;
+                body.x += dirX * overlapX;
+                if ((dirX < 0 && body.vx > 0) || (dirX > 0 && body.vx < 0)) body.vx = -body.vx;
+              } else {
+                var dirY = body.y + h / 2 < other.y + other.h / 2 ? -1 : 1;
+                body.y += dirY * overlapY;
+                if ((dirY < 0 && body.vy > 0) || (dirY > 0 && body.vy < 0)) body.vy = -body.vy;
+              }
+              body.x = Math.min(Math.max(body.x, 0), maxX);
+              body.y = Math.min(Math.max(body.y, 0), maxY);
             });
-          }, 120);
+          }
+          var rot = Math.sin(now / 1300 + index * 1.7) * 2.4;
+          elm.style.transform = "translate(" + body.x + "px," + body.y + "px) rotate(" + rot + "deg)";
         });
+      }
 
-        /* フォント読み込み後に幅を測り直す */
-        if (document.fonts && document.fonts.ready) {
-          document.fonts.ready.then(function () {
-            measure();
-            if (mode === 'dance') allWords().forEach(clampToStage);
-          });
+      /* ---------- 吸収・間・放出 ---------- */
+      var driftOrb = null;
+      function setSucking(on) {
+        var ring = stage.querySelector("[data-suckring]");
+        if (ring) ring.hidden = !on;
+        if (driftOrb) driftOrb.disabled = on;
+      }
+      function enterInterlude() {
+        interludeEl.innerHTML = "";
+        interludeEl.classList.remove("dedication");
+        var btn = el("button", "interlude-btn dedication");
+        btn.type = "button";
+        btn.setAttribute("aria-label", "目次へ進む");
+        var l1 = el("span", "ded-line1 dedication-1", "ここに置かれているのは、分類される前の言葉たち");
+        var big = el("span", "ded-big dedication-2");
+        big.appendChild(el("span", "ded-dot", "これらの言葉たちが、やがて、"));
+        big.appendChild(el("span", "ded-dot", "ひとつのゲームサイトになりました。"));
+        btn.appendChild(l1);
+        btn.appendChild(big);
+        btn.addEventListener("click", skipInterlude);
+        interludeEl.appendChild(btn);
+        show("interlude");
+        if (interludeTimer) window.clearTimeout(interludeTimer);
+        interludeTimer = window.setTimeout(function () { show("filed"); }, 5400);
+      }
+      function skipInterlude() {
+        if (interludeTimer) window.clearTimeout(interludeTimer);
+        show("filed");
+      }
+      function startAbsorb() {
+        if (absorbing || mode !== "drift") return;
+        if (reduced) { enterInterlude(); return; }
+        var orb = stage.querySelector("[data-orb]");
+        if (!orb) { enterInterlude(); return; }
+        var oRect = orb.getBoundingClientRect();
+        var sRect = stage.getBoundingClientRect();
+        absorbPoint = { x: oRect.left + oRect.width / 2 - sRect.left, y: oRect.top + oRect.height / 2 - sRect.top };
+        absorbStartedAt = performance.now();
+        stage.querySelectorAll("[data-absorb]").forEach(function (elm, i) {
+          var r = elm.getBoundingClientRect();
+          var dx = oRect.left + oRect.width / 2 - (r.left + r.width / 2);
+          var dy = oRect.top + oRect.height / 2 - (r.top + r.height / 2);
+          var current = window.getComputedStyle(elm).transform;
+          var tx = 0, ty = 0;
+          if (current && current !== "none") {
+            elm.style.transform = current;
+            try {
+              var m = new DOMMatrixReadOnly(current);
+              tx = m.e; ty = m.f;
+            } catch (e) { tx = 0; ty = 0; }
+          }
+          elm.style.animation = "none";
+          void elm.offsetWidth;
+          var delay = (i % 10) * 35;
+          elm.style.transition = "transform 0.85s cubic-bezier(0.55, 0, 0.95, 0.45) " + delay + "ms, opacity 0.75s ease-in " + delay + "ms";
+          elm.style.transform = "translate(" + (tx + dx) + "px," + (ty + dy) + "px) scale(0.03) rotate(150deg)";
+          elm.style.opacity = "0";
+        });
+        absorbing = true;
+        stage.classList.add("absorbing");
+        setSucking(true);
+        absorbTimer = window.setTimeout(function () {
+          absorbPoint = null;
+          absorbing = false;
+          stage.classList.remove("absorbing");
+          setSucking(false);
+          clearSlip();
+          enterInterlude();
+        }, 1150);
+      }
+      function release() {
+        selectedId = null;
+        show("drift");
+        if (!reduced) {
+          releaseAt = performance.now();
+          initBars(true);
+          stage.classList.add("release-in");
+          if (releaseTimer) window.clearTimeout(releaseTimer);
+          releaseTimer = window.setTimeout(function () { stage.classList.remove("release-in"); }, 950);
         }
-      })();
+      }
+
+      /* ---------- カード（2ページ目） ---------- */
+      function cardShell(face, label, voice) {
+        var btn = el("button", "card");
+        btn.type = "button";
+        btn.setAttribute("aria-label", label);
+        btn.addEventListener("click", function () { openReader(voice.id); });
+        return btn;
+      }
+      function pad(elx) { elx.style.padding = "20px 24px"; return elx; }
+
+      function designedCard(voice, face, label, kind) {
+        var btn = pad(cardShell(face, label, voice));
+        btn.style.background = "#fff";
+        var drop = el("span", null, face.charAt(0));
+        drop.setAttribute("aria-hidden", "true");
+        drop.style.cssFloat = "left";
+        drop.style.margin = "4px 12px 0 0";
+        drop.style.lineHeight = "0.95";
+        var text = el("span");
+        text.style.display = "block";
+        if (kind === "future") {
+          drop.style.fontFamily = "var(--font-gothic)";
+          drop.style.fontSize = "64px";
+          drop.style.fontWeight = "900";
+          drop.style.color = "var(--ink)";
+          text.style.fontFamily = "var(--font-gothic)";
+          text.style.fontSize = "14px";
+          text.style.lineHeight = "1.95";
+          text.appendChild(accFrag(face.slice(1), "希望", { fontSize: "20px", fontWeight: "900" }));
+        } else {
+          drop.style.fontFamily = "var(--font-mincho)";
+          drop.style.fontSize = "76px";
+          drop.style.fontWeight = "700";
+          drop.style.color = "rgba(43,36,64,0.14)";
+          text.style.fontFamily = "var(--font-mincho)";
+          text.style.fontSize = "13px";
+          text.style.lineHeight = "2.3";
+          text.style.color = "var(--dim)";
+          text.appendChild(accFrag(face.slice(1), "何もなかった", { fontSize: "17px", fontWeight: "700", color: "var(--ink)" }));
+        }
+        btn.appendChild(drop);
+        btn.appendChild(text);
+        return btn;
+      }
+      function misunderstoodCard(voice, face, label) {
+        var btn = pad(cardShell(face, label, voice));
+        var sents = sentencesOf(face);
+        var head = sents.slice(0, -1);
+        var last = sents[sents.length - 1] || face;
+        var fade = [1, 0.72, 0.5, 0.34];
+        var wrap = el("span");
+        wrap.style.display = "flex";
+        wrap.style.height = "100%";
+        wrap.style.flexDirection = "column";
+        var headEl = el("span");
+        headEl.style.display = "block";
+        headEl.style.flex = "1";
+        headEl.style.minHeight = "0";
+        headEl.style.overflow = "hidden";
+        headEl.style.fontFamily = "var(--font-mincho)";
+        headEl.style.fontSize = "13px";
+        headEl.style.lineHeight = "1.9";
+        head.forEach(function (s, i) {
+          var sp = el("span", null, s);
+          sp.style.display = "block";
+          sp.style.opacity = String(fade[Math.min(i, fade.length - 1)]);
+          headEl.appendChild(sp);
+        });
+        var lastEl = el("span", null, last);
+        lastEl.style.display = "block";
+        lastEl.style.flex = "none";
+        lastEl.style.paddingTop = "12px";
+        lastEl.style.fontFamily = "var(--font-mincho)";
+        lastEl.style.fontSize = "19px";
+        lastEl.style.lineHeight = "1.65";
+        lastEl.style.fontWeight = "700";
+        wrap.appendChild(headEl);
+        wrap.appendChild(lastEl);
+        btn.appendChild(wrap);
+        return btn;
+      }
+      function angerCard(voice, face, label) {
+        var btn = pad(cardShell(face, label, voice));
+        var wrap = el("span");
+        wrap.style.display = "flex";
+        wrap.style.height = "100%";
+        wrap.style.flexDirection = "column";
+        var body = el("span", null, face);
+        body.style.display = "block";
+        body.style.flex = "1";
+        body.style.minHeight = "0";
+        body.style.overflow = "hidden";
+        body.style.fontFamily = "var(--font-mincho)";
+        body.style.fontSize = "14px";
+        body.style.lineHeight = "1.85";
+        var anger = el("span", null, "怒り");
+        anger.setAttribute("aria-hidden", "true");
+        anger.style.display = "block";
+        anger.style.flex = "none";
+        anger.style.paddingTop = "12px";
+        anger.style.textAlign = "right";
+        anger.style.fontFamily = "var(--font-gothic)";
+        anger.style.fontSize = "46px";
+        anger.style.lineHeight = "1";
+        anger.style.fontWeight = "900";
+        wrap.appendChild(body);
+        wrap.appendChild(anger);
+        btn.appendChild(wrap);
+        return btn;
+      }
+      function unknownCard(voice, face, label) {
+        var btn = cardShell(face, label, voice);
+        function layer(extra) {
+          var s = el("span", null, face);
+          s.setAttribute("aria-hidden", "true");
+          s.style.position = "absolute";
+          s.style.top = "0"; s.style.right = "0"; s.style.bottom = "0"; s.style.left = "0";
+          s.style.padding = "20px 24px";
+          s.style.fontFamily = "var(--font-gothic)";
+          s.style.fontSize = "13.5px";
+          s.style.lineHeight = "2.05";
+          for (var k in extra) s.style[k] = extra[k];
+          return s;
+        }
+        btn.appendChild(layer({ transform: "translate(8px,6px)", opacity: "0.18" }));
+        btn.appendChild(layer({ transform: "translate(-6px,11px)", opacity: "0.1" }));
+        var main = el("span");
+        main.style.position = "relative";
+        main.style.display = "block";
+        main.style.padding = "20px 24px";
+        main.style.fontFamily = "var(--font-gothic)";
+        main.style.fontSize = "13.5px";
+        main.style.lineHeight = "2.05";
+        main.appendChild(accFrag(face, "知らない", { fontSize: "19px", fontWeight: "900" }));
+        btn.appendChild(main);
+        return btn;
+      }
+      function valueCard(voice, face, label) {
+        var btn = pad(cardShell(face, label, voice));
+        var wrap = el("span");
+        wrap.style.display = "block";
+        wrap.style.fontFamily = "var(--font-mincho)";
+        wrap.style.fontSize = "14px";
+        wrap.style.lineHeight = "1.9";
+        sentencesOf(face).forEach(function (s, i) {
+          var sp = el("span");
+          sp.style.display = "block";
+          sp.style.marginBottom = "0.85em";
+          if (i >= 3 && i % 2 === 1) sp.style.textAlign = "right";
+          sp.appendChild(accFrag(s, "差し出す", { fontSize: "18px", fontWeight: "700" }));
+          wrap.appendChild(sp);
+        });
+        btn.appendChild(wrap);
+        return btn;
+      }
+      function foolCard(voice, face, label) {
+        var btn = pad(cardShell(face, label, voice));
+        var sents = sentencesOf(face);
+        var head = sents.slice(0, -1);
+        var last = sents[sents.length - 1] || face;
+        var wrap = el("span");
+        wrap.style.display = "flex";
+        wrap.style.height = "100%";
+        wrap.style.flexDirection = "column";
+        var headEl = el("span");
+        headEl.style.display = "block";
+        headEl.style.flex = "1";
+        headEl.style.minHeight = "0";
+        headEl.style.overflow = "hidden";
+        headEl.style.fontFamily = "var(--font-mincho)";
+        headEl.style.fontSize = "13px";
+        headEl.style.lineHeight = "1.9";
+        head.forEach(function (s) {
+          var sp = el("span", null, s);
+          sp.style.display = "block";
+          headEl.appendChild(sp);
+        });
+        var lastEl = el("span", null, last);
+        lastEl.style.display = "block";
+        lastEl.style.flex = "none";
+        lastEl.style.marginTop = "12px";
+        lastEl.style.fontFamily = "var(--font-mincho)";
+        lastEl.style.fontSize = "19px";
+        lastEl.style.lineHeight = "1.65";
+        lastEl.style.fontWeight = "700";
+        wrap.appendChild(headEl);
+        wrap.appendChild(lastEl);
+        btn.appendChild(wrap);
+        return btn;
+      }
+      function abnormalCard(voice, face, label) {
+        var btn = pad(cardShell(face, label, voice));
+        btn.classList.add("survey-grid");
+        var row = el("span");
+        row.setAttribute("aria-hidden", "true");
+        row.style.display = "flex";
+        row.style.flexWrap = "nowrap";
+        row.style.alignItems = "baseline";
+        row.style.gap = "0.9em";
+        row.style.overflow = "hidden";
+        for (var i = 0; i < 6; i++) {
+          var n = el("span", null, "正常");
+          n.style.fontFamily = "var(--font-gothic)";
+          n.style.fontSize = "11px";
+          n.style.letterSpacing = "0.18em";
+          n.style.whiteSpace = "nowrap";
+          n.style.color = "var(--dim)";
+          row.appendChild(n);
+        }
+        var ab = el("span", null, "異常");
+        ab.style.fontFamily = "var(--font-gothic)";
+        ab.style.fontSize = "22px";
+        ab.style.lineHeight = "1";
+        ab.style.fontWeight = "900";
+        ab.style.whiteSpace = "nowrap";
+        row.appendChild(ab);
+        var body = el("span");
+        body.style.display = "block";
+        body.style.marginTop = "16px";
+        body.style.fontFamily = "var(--font-gothic)";
+        body.style.fontSize = "13px";
+        body.style.lineHeight = "26px";
+        body.appendChild(accFrag(face, "異常", { fontSize: "19px", fontWeight: "900" }));
+        btn.appendChild(row);
+        btn.appendChild(body);
+        return btn;
+      }
+      function nameCard(voice, face, label) {
+        var btn = pad(cardShell(face, label, voice));
+        btn.style.background = "var(--paper)";
+        var sents = sentencesOf(face);
+        var wrap = el("span");
+        wrap.style.display = "block";
+        wrap.style.fontFamily = "var(--font-mincho)";
+        wrap.style.fontSize = "14px";
+        wrap.style.lineHeight = "2";
+        sents.forEach(function (s, i) {
+          var sp = el("span", null, s);
+          sp.style.display = "block";
+          sp.style.marginLeft = Math.min(i * 14, 56) + "px";
+          if (i === sents.length - 1) sp.style.fontWeight = "700";
+          wrap.appendChild(sp);
+        });
+        btn.appendChild(wrap);
+        return btn;
+      }
+      function noritoCard(voice, face, label) {
+        var btn = cardShell(face, label, voice);
+        btn.style.background = "var(--paper)";
+        [9, 15].forEach(function (inset) {
+          var f = el("span");
+          f.setAttribute("aria-hidden", "true");
+          f.style.position = "absolute";
+          f.style.top = inset + "px"; f.style.right = inset + "px";
+          f.style.bottom = inset + "px"; f.style.left = inset + "px";
+          f.style.border = "1px solid rgba(22,19,14,0.5)";
+          btn.appendChild(f);
+        });
+        var at = face.indexOf("。");
+        var invocation = at >= 0 ? face.slice(0, at + 1) : face;
+        var rest = at >= 0 ? face.slice(at + 1) : "";
+        var inner = el("span");
+        inner.style.position = "absolute";
+        inner.style.top = "30px"; inner.style.right = "30px";
+        inner.style.bottom = "30px"; inner.style.left = "30px";
+        inner.style.display = "block";
+        inner.style.overflow = "hidden";
+        inner.style.writingMode = "vertical-rl";
+        var txt = el("span");
+        txt.style.fontFamily = "var(--font-mincho)";
+        txt.style.lineHeight = "2.2";
+        txt.style.letterSpacing = "0.08em";
+        var inv = el("span", null, invocation);
+        inv.style.fontSize = "17px";
+        inv.style.fontWeight = "700";
+        var rst = el("span", null, rest);
+        rst.style.fontSize = "14px";
+        txt.appendChild(inv);
+        txt.appendChild(rst);
+        inner.appendChild(txt);
+        btn.appendChild(inner);
+        return btn;
+      }
+      function buildCard(voice) {
+        var isBook = voice.category === "picturebook";
+        var face = isBook ? "「けろっ」" : cardExcerpt(voice);
+        var label = isBook ? "「けろっ」" : firstSentence(voice);
+        var b = voice.body;
+        if (isBook) {
+          var btn = cardShell(face, label, voice);
+          btn.style.display = "flex";
+          btn.style.alignItems = "center";
+          btn.style.justifyContent = "center";
+          btn.style.padding = "0 24px";
+          var s = el("span", null, face);
+          s.style.display = "block";
+          s.style.fontFamily = "var(--font-maru)";
+          s.style.fontSize = "24px";
+          s.style.lineHeight = "2";
+          s.style.fontWeight = "500";
+          btn.appendChild(s);
+          var mq = window.matchMedia("(min-width: 640px)");
+          var setSize = function () { s.style.fontSize = mq.matches ? "30px" : "24px"; };
+          setSize();
+          return btn;
+        }
+        if (b.indexOf("彼女が人間を嫌いになったのは") === 0) return misunderstoodCard(voice, face, label);
+        if (b.indexOf("彼女は、自分の怒りがどこから来たのか") === 0) return angerCard(voice, face, label);
+        if (b.indexOf("人間は、他人のことを知らない") === 0) return unknownCard(voice, face, label);
+        if (b.indexOf("彼女は、自分に価値があるのかどうか") === 0) return valueCard(voice, face, label);
+        if (b.indexOf("彼は、愚かな人間が嫌いだった") === 0) return foolCard(voice, face, label);
+        if (b.indexOf("人間は、異常なものを恐れるのではない") === 0) return abnormalCard(voice, face, label);
+        if (b.indexOf("名前というものは") === 0) return nameCard(voice, face, label);
+        if (b.indexOf("掛けまくも畏き") === 0) return noritoCard(voice, face, label);
+        if (b.indexOf("彼は、未来について語る人間が嫌いだった") === 0) return designedCard(voice, face, label, "future");
+        if (b.indexOf("部屋には、何もなかった") === 0) return designedCard(voice, face, label, "room");
+        var gen = pad(cardShell(face, label, voice));
+        gen.classList.add("genko-card");
+        var gt = el("span", null, face);
+        gt.style.display = "block";
+        gt.style.fontFamily = "var(--font-mincho)";
+        gt.style.fontSize = "15px";
+        gt.style.lineHeight = "30px";
+        gen.appendChild(gt);
+        return gen;
+      }
+      function buildCards() {
+        var grid = document.getElementById("cardGrid");
+        var ordered = WORKS.slice().sort(function (a, b2) { return readingRank(a) - readingRank(b2); });
+        ordered.forEach(function (voice) {
+          var li = el("li");
+          li.appendChild(buildCard(voice));
+          grid.appendChild(li);
+        });
+      }
+
+      /* ---------- 読むページ ---------- */
+      var PULL_LINES = [
+        { start: "彼は、愚かな人間が嫌いだった", pull: "「そんなに考えて、結局何になるの？」" },
+        { start: "人間は、他人のことを知らない", pull: "「あなたが自分をどう理解しているのかは、少しわかった気がする」" }
+      ];
+      function pullFor(body) {
+        for (var i = 0; i < PULL_LINES.length; i++) {
+          if (body.indexOf(PULL_LINES[i].start) === 0 && body.indexOf(PULL_LINES[i].pull) >= 0) return PULL_LINES[i].pull;
+        }
+        return null;
+      }
+      function fictionHeader(voice) {
+        var b = voice.body;
+        var wide = window.matchMedia("(min-width: 640px)").matches;
+        if (b.indexOf("彼女が人間を嫌いになったのは") === 0) {
+          var d = el("div");
+          d.style.marginTop = "40px";
+          d.style.fontFamily = "var(--font-mincho)";
+          var lines = [
+            { t: "そうして出来上がったものを相手に渡し、相手が頷くのを待った。", o: 0.35, delay: "0.1s", size: "15px", lh: "2", bold: false, mt: "0" },
+            { t: "だが、頷きは理解の証明ではなかった。", o: 0.62, delay: "0.55s", size: wide ? "20px" : "18px", lh: "1.9", bold: false, mt: "8px" },
+            { t: "理解とは、他者を自分の認識の内部に収容する行為でもある。", o: 1, delay: "1s", size: wide ? "24px" : "20px", lh: "1.8", bold: true, mt: "12px" }
+          ];
+          lines.forEach(function (L) {
+            var p = el("p", "head-in", L.t);
+            p.style.margin = L.mt + " 0 0";
+            p.style.opacity = String(L.o);
+            p.style.setProperty("--o", String(L.o));
+            p.style.animationDelay = L.delay;
+            p.style.fontSize = L.size;
+            p.style.lineHeight = L.lh;
+            if (L.bold) p.style.fontWeight = "700";
+            d.appendChild(p);
+          });
+          return d;
+        }
+        if (b.indexOf("彼は、未来について語る人間が嫌いだった") === 0) {
+          var d2 = el("div");
+          d2.style.marginTop = "40px";
+          d2.style.fontFamily = "var(--font-gothic)";
+          var hope = el("p", "breathe", "希望");
+          hope.style.margin = "0";
+          hope.style.fontSize = wide ? "104px" : "76px";
+          hope.style.lineHeight = "1";
+          hope.style.fontWeight = "900";
+          var sub = el("p", null, "希望は未来を開く。同時に、現在を拘束することもある。");
+          sub.style.margin = "20px 0 0";
+          sub.style.maxWidth = "28rem";
+          sub.style.fontSize = "14px";
+          sub.style.lineHeight = "2";
+          d2.appendChild(hope);
+          d2.appendChild(sub);
+          return d2;
+        }
+        if (b.indexOf("部屋には、何もなかった") === 0) {
+          var d3 = el("div");
+          d3.style.marginTop = "56px";
+          d3.style.textAlign = "center";
+          d3.style.fontFamily = "var(--font-mincho)";
+          var p1 = el("p", null, "部屋には、");
+          p1.style.margin = "0";
+          p1.style.fontSize = "14px";
+          p1.style.letterSpacing = "0.2em";
+          p1.style.color = "var(--ink-dim)";
+          var p2 = el("p", "head-in", "何もなかった");
+          p2.style.margin = "24px 0 0";
+          p2.style.fontSize = wide ? "48px" : "36px";
+          p2.style.fontWeight = "700";
+          p2.style.letterSpacing = "0.3em";
+          p2.style.animationDuration = "2.8s";
+          var p3 = el("p", null, "机と椅子と、窓と、閉じられた扉。それだけだった。");
+          p3.style.margin = "32px 0 0";
+          p3.style.fontSize = "14px";
+          p3.style.lineHeight = "2";
+          p3.style.color = "var(--ink-dim)";
+          d3.appendChild(p1); d3.appendChild(p2); d3.appendChild(p3);
+          return d3;
+        }
+        if (b.indexOf("彼女は、自分の怒りがどこから来たのか") === 0) {
+          var d4 = el("div");
+          d4.style.marginTop = "40px";
+          d4.style.display = "flex";
+          d4.style.alignItems = "flex-end";
+          d4.style.justifyContent = "space-between";
+          d4.style.gap = "24px";
+          var q = el("p", null, "彼女は、自分の怒りがどこから来たのかを知りたかった。");
+          q.style.margin = "0";
+          q.style.maxWidth = "15rem";
+          q.style.fontFamily = "var(--font-mincho)";
+          q.style.fontSize = wide ? "18px" : "16px";
+          q.style.lineHeight = "2.1";
+          var a = el("p", "anger-pressure", "怒り");
+          a.style.margin = "0";
+          a.style.flex = "none";
+          a.style.fontFamily = "var(--font-gothic)";
+          a.style.fontSize = wide ? "96px" : "72px";
+          a.style.lineHeight = "1";
+          a.style.fontWeight = "900";
+          d4.appendChild(q); d4.appendChild(a);
+          return d4;
+        }
+        if (b.indexOf("人間は、他人のことを知らない") === 0) {
+          var d5 = el("div");
+          d5.style.position = "relative";
+          d5.style.marginTop = "40px";
+          d5.style.height = wide ? "144px" : "128px";
+          d5.style.fontFamily = "var(--font-gothic)";
+          var gA = el("p", "ghost-drift-a", "人間は、他人のことを知らない。");
+          gA.setAttribute("aria-hidden", "true");
+          gA.style.position = "absolute";
+          gA.style.top = "16px"; gA.style.left = "12px";
+          gA.style.margin = "0";
+          gA.style.fontSize = wide ? "24px" : "20px";
+          gA.style.fontWeight = "700";
+          gA.style.opacity = "0.18";
+          var gB = el("p", "ghost-drift-b", "人間は、他人のことを知らない。");
+          gB.setAttribute("aria-hidden", "true");
+          gB.style.position = "absolute";
+          gB.style.top = "36px"; gB.style.left = "0";
+          gB.style.margin = "0";
+          gB.style.fontSize = wide ? "24px" : "20px";
+          gB.style.fontWeight = "700";
+          gB.style.opacity = "0.1";
+          var main = el("p");
+          main.style.position = "absolute";
+          main.style.top = "0"; main.style.left = "4px";
+          main.style.margin = "0";
+          main.style.fontSize = wide ? "30px" : "24px";
+          main.style.fontWeight = "700";
+          main.appendChild(document.createTextNode("人間は、他人のことを"));
+          var big = el("span", null, "知らない");
+          big.style.fontSize = wide ? "48px" : "36px";
+          big.style.fontWeight = "900";
+          big.style.whiteSpace = "nowrap";
+          main.appendChild(big);
+          main.appendChild(document.createTextNode("。"));
+          d5.appendChild(gA); d5.appendChild(gB); d5.appendChild(main);
+          return d5;
+        }
+        if (b.indexOf("彼女は、自分に価値があるのかどうか") === 0) {
+          var d6 = el("div");
+          d6.style.marginTop = "40px";
+          d6.style.fontFamily = "var(--font-mincho)";
+          var l1 = el("p", "head-in");
+          l1.style.margin = "0";
+          l1.style.fontSize = wide ? "20px" : "18px";
+          l1.style.lineHeight = "2";
+          l1.appendChild(document.createTextNode("彼女は、自分に"));
+          var v1 = el("span", null, "価値");
+          v1.style.fontSize = wide ? "30px" : "26px";
+          v1.style.fontWeight = "700";
+          l1.appendChild(v1);
+          l1.appendChild(document.createTextNode("があるのかどうかを考えていた。"));
+          var l2 = el("p", "head-in");
+          l2.style.margin = "20px 0 0";
+          l2.style.textAlign = "right";
+          l2.style.fontSize = wide ? "18px" : "16px";
+          l2.style.lineHeight = "2";
+          l2.style.animationDelay = "0.4s";
+          l2.appendChild(document.createTextNode("価値があると判断されるためには、何を"));
+          var v2 = el("span", null, "差し出す");
+          v2.style.fontSize = wide ? "26px" : "22px";
+          v2.style.fontWeight = "700";
+          l2.appendChild(v2);
+          l2.appendChild(document.createTextNode("なければならないのか。"));
+          d6.appendChild(l1); d6.appendChild(l2);
+          return d6;
+        }
+        if (b.indexOf("彼は、愚かな人間が嫌いだった") === 0) {
+          var d7 = el("div");
+          d7.style.marginTop = "40px";
+          d7.style.fontFamily = "var(--font-mincho)";
+          var r1 = el("p", null, "彼は、愚かな人間が嫌いだった。");
+          r1.style.margin = "0";
+          r1.style.fontSize = wide ? "18px" : "16px";
+          r1.style.lineHeight = "2";
+          var r2 = el("p", null, "ただし、知識の少ない人間が嫌いだったわけではない。");
+          r2.style.margin = "8px 0 0";
+          r2.style.fontSize = "14px";
+          r2.style.lineHeight = "2";
+          r2.style.color = "var(--ink-dim)";
+          var r3 = el("p", "head-in");
+          r3.style.margin = "48px 0 0";
+          r3.style.fontSize = wide ? "30px" : "24px";
+          r3.style.lineHeight = "1.7";
+          r3.style.fontWeight = "700";
+          r3.style.animationDelay = "0.5s";
+          r3.appendChild(document.createTextNode("結論は最初から決まっていた。"));
+          r3.appendChild(el("br"));
+          r3.appendChild(document.createTextNode("そして理由は後からつくられた。"));
+          d7.appendChild(r1); d7.appendChild(r2); d7.appendChild(r3);
+          return d7;
+        }
+        if (b.indexOf("人間は、異常なものを恐れるのではない") === 0) {
+          var d8 = el("div", "survey-grid");
+          d8.style.marginTop = "40px";
+          d8.style.padding = "20px";
+          d8.style.fontFamily = "var(--font-gothic)";
+          var row = el("p");
+          row.setAttribute("aria-hidden", "true");
+          row.style.margin = "0";
+          row.style.display = "flex";
+          row.style.flexWrap = "nowrap";
+          row.style.alignItems = "baseline";
+          row.style.gap = "0.9em";
+          row.style.overflow = "hidden";
+          for (var i = 0; i < 6; i++) {
+            var n = el("span", "head-in", "正常");
+            n.style.fontSize = "11px";
+            n.style.letterSpacing = "0.18em";
+            n.style.whiteSpace = "nowrap";
+            n.style.color = "var(--dim)";
+            n.style.animationDelay = (0.15 + i * 0.18) + "s";
+            row.appendChild(n);
+          }
+          var ab = el("span", "head-in", "異常");
+          ab.style.fontSize = "22px";
+          ab.style.lineHeight = "1";
+          ab.style.fontWeight = "900";
+          ab.style.whiteSpace = "nowrap";
+          ab.style.animationDelay = "1.35s";
+          row.appendChild(ab);
+          var t1 = el("p");
+          t1.style.margin = "16px 0 0";
+          t1.style.fontSize = wide ? "24px" : "20px";
+          t1.style.lineHeight = "1.8";
+          t1.style.fontWeight = "700";
+          t1.appendChild(document.createTextNode("人間は、"));
+          var abig = el("span", null, "異常");
+          abig.style.fontSize = wide ? "34px" : "28px";
+          abig.style.fontWeight = "900";
+          abig.style.whiteSpace = "nowrap";
+          t1.appendChild(abig);
+          t1.appendChild(document.createTextNode("なものを恐れるのではない。"));
+          var t2 = el("p", null, "異常なものによって、正常である自分の根拠が失われることを恐れるのである。");
+          t2.style.margin = "8px 0 0";
+          t2.style.fontSize = wide ? "15px" : "14px";
+          t2.style.lineHeight = "26px";
+          d8.appendChild(row); d8.appendChild(t1); d8.appendChild(t2);
+          return d8;
+        }
+        return null;
+      }
+      function addProseParagraph(container, text, pull, isLead) {
+        if (!pull || text.indexOf(pull) < 0) {
+          container.appendChild(el("p", isLead ? "prose-lead" : "prose", text));
+          return;
+        }
+        var at = text.indexOf(pull);
+        var before = text.slice(0, at);
+        var after = text.slice(at + pull.length);
+        if (before) container.appendChild(el("p", isLead ? "prose-lead" : "prose", before));
+        container.appendChild(el("p", "prose-pull", pull));
+        if (after) container.appendChild(el("p", "prose", after));
+      }
+      function fictionReader(voice) {
+        var sheet = el("div", "sheet");
+        var header = fictionHeader(voice);
+        if (header) sheet.appendChild(header);
+        var bodyWrap = el("div");
+        bodyWrap.style.marginTop = "40px";
+        var pull = pullFor(voice.body);
+        var scenes = voice.body.split("_").map(function (scene) {
+          return scene.split(/\n\s*\n/).map(function (p) { return p.trim(); }).filter(Boolean);
+        }).filter(function (s) { return s.length > 0; });
+        var paraIndex = 0;
+        scenes.forEach(function (scene, si) {
+          if (si > 0) {
+            var sep = el("div", "scene-sep");
+            sep.setAttribute("aria-hidden", "true");
+            sep.appendChild(el("span", "line"));
+            sep.appendChild(el("span", "dot"));
+            sep.appendChild(el("span", "line"));
+            bodyWrap.appendChild(sep);
+          }
+          scene.forEach(function (para) {
+            var lead = paraIndex === 0;
+            paraIndex += 1;
+            addProseParagraph(bodyWrap, para, pull, lead);
+          });
+        });
+        sheet.appendChild(bodyWrap);
+        return sheet;
+      }
+      function essayReader(voice) {
+        var FOUR = [
+          "見つからないことと、存在しないことは同じではない。",
+          "理解できないことと、意味がないことも同じではない。",
+          "名前をつけられないことと、価値がないことも同じではない。",
+          "言葉にならないことと、何もないことも同じではない。"
+        ];
+        var sheet = el("div", "sheet");
+        var wide = window.matchMedia("(min-width: 640px)").matches;
+        if (voice.body.indexOf("名前というものは") === 0) {
+          var head = el("div");
+          head.style.marginTop = "40px";
+          head.style.fontFamily = "var(--font-mincho)";
+          var qs = [
+            { t: "なぜ悲しいのか。", ml: "0", delay: "0.1s" },
+            { t: "なぜ愛したのか。", ml: wide ? "40px" : "24px", delay: "0.4s" },
+            { t: "なぜある言葉に傷つき、別の言葉には何も感じなかったのか。", ml: wide ? "80px" : "48px", delay: "0.7s" }
+          ];
+          qs.forEach(function (q) {
+            var p = el("p", "head-in", q.t);
+            p.style.margin = "0";
+            p.style.marginLeft = q.ml;
+            p.style.fontSize = "16px";
+            p.style.lineHeight = "2";
+            p.style.animationDelay = q.delay;
+            head.appendChild(p);
+          });
+          var num = el("p", "head-in", "404");
+          num.style.margin = "32px 0 0";
+          num.style.fontFamily = "var(--font-gothic)";
+          num.style.fontSize = wide ? "72px" : "60px";
+          num.style.fontWeight = "900";
+          num.style.letterSpacing = "0.08em";
+          num.style.lineHeight = "1.1";
+          num.style.animationDelay = "1.05s";
+          var last = el("p", "head-in", "見つからないことと、存在しないことは同じではない。");
+          last.style.margin = "16px 0 0";
+          last.style.fontSize = wide ? "20px" : "18px";
+          last.style.lineHeight = "1.9";
+          last.style.fontWeight = "700";
+          last.style.animationDelay = "1.35s";
+          head.appendChild(num);
+          head.appendChild(last);
+          sheet.appendChild(head);
+        }
+        var wrap = el("div");
+        wrap.style.marginTop = "40px";
+        var start = voice.body.indexOf(FOUR[0]);
+        var end = start >= 0 ? voice.body.indexOf(FOUR[3], start) : -1;
+        var hasFour = start >= 0 && end >= 0;
+        var before = hasFour ? voice.body.slice(0, start) : voice.body;
+        var after = hasFour ? voice.body.slice(end + FOUR[3].length) : "";
+        function essayP(text) {
+          var p = el("p", null, text.trim());
+          p.style.margin = "0";
+          p.style.textAlign = "justify";
+          p.style.fontFamily = "var(--font-mincho)";
+          p.style.fontSize = wide ? "18px" : "16px";
+          p.style.lineHeight = "2.15";
+          p.style.whiteSpace = "pre-wrap";
+          return p;
+        }
+        if (before.trim()) wrap.appendChild(essayP(before));
+        if (hasFour) {
+          var four = el("div");
+          four.style.margin = "48px 0";
+          four.style.display = "flex";
+          four.style.flexDirection = "column";
+          four.style.gap = "20px";
+          FOUR.forEach(function (line) {
+            var p = el("p", null, line);
+            p.style.margin = "0";
+            p.style.fontFamily = "var(--font-mincho)";
+            p.style.fontSize = wide ? "24px" : "20px";
+            p.style.lineHeight = "1.625";
+            p.style.fontWeight = "700";
+            four.appendChild(p);
+          });
+          wrap.appendChild(four);
+        }
+        if (after.trim()) wrap.appendChild(essayP(after));
+        sheet.appendChild(wrap);
+        return sheet;
+      }
+      function noritoColumns(body, pull) {
+        var cols = [];
+        function pushText(text) {
+          var buf = "";
+          text.split(/(?<=。)/).filter(Boolean).forEach(function (sentence) {
+            if (buf && buf.length + sentence.length > 110) {
+              cols.push({ text: buf });
+              buf = sentence;
+            } else {
+              buf += sentence;
+            }
+          });
+          if (buf) cols.push({ text: buf });
+        }
+        var at = body.indexOf(pull);
+        if (at < 0) { pushText(body); return cols; }
+        pushText(body.slice(0, at));
+        cols.push({ text: pull, big: true });
+        pushText(body.slice(at + pull.length));
+        return cols;
+      }
+      function noritoReader(voice) {
+        var PULL = "在れ。在れ。在れ。そして、起こり続け給へ。";
+        var cols = noritoColumns(voice.body, PULL);
+        var sheet = el("div", "sheet");
+        sheet.style.position = "relative";
+        sheet.style.paddingLeft = "24px";
+        sheet.style.paddingRight = "24px";
+        [10, 16].forEach(function (inset) {
+          var f = el("span");
+          f.setAttribute("aria-hidden", "true");
+          f.style.pointerEvents = "none";
+          f.style.position = "absolute";
+          f.style.top = inset + "px"; f.style.right = inset + "px";
+          f.style.bottom = inset + "px"; f.style.left = inset + "px";
+          f.style.border = "1px solid rgba(22,19,14,0.5)";
+          sheet.appendChild(f);
+        });
+        var inner = el("div");
+        inner.style.position = "relative";
+        inner.style.padding = "0 12px";
+        var scroll = el("div", "norito-scroll");
+        var rowEl = el("div", "norito-cols");
+        var wide = window.matchMedia("(min-width: 640px)").matches;
+        cols.forEach(function (col, i) {
+          var c = el("div", "norito-col fade-in", col.text);
+          c.style.animationDelay = (i * 0.3) + "s";
+          if (col.big) {
+            c.style.fontSize = wide ? "36px" : "30px";
+            c.style.fontWeight = "700";
+          } else if (i === 0) {
+            c.style.fontSize = wide ? "24px" : "22px";
+            c.style.fontWeight = "500";
+          } else {
+            c.style.fontSize = wide ? "20px" : "18px";
+          }
+          rowEl.appendChild(c);
+        });
+        scroll.appendChild(rowEl);
+        inner.appendChild(scroll);
+        sheet.appendChild(inner);
+        return sheet;
+      }
+      function bookPages(body) {
+        var pages = [];
+        var page = [];
+        function push() { if (page.length > 0) { pages.push(page); page = []; } }
+        body.split("\n").forEach(function (raw) {
+          var line = raw.trim().replace(/^｛+/, "");
+          if (line === "_") { push(); return; }
+          if (!line) return;
+          if (/^＿{4,}$/.test(line)) { page.push({ kind: "ribbon" }); return; }
+          page.push({ kind: "text", text: line });
+        });
+        push();
+        return pages.length > 0 ? pages : [[{ kind: "text", text: body }]];
+      }
+      function pictureBookReader(voice) {
+        var pages = bookPages(voice.body);
+        var page = 0;
+        var wrap = el("div", "book-wrap");
+        var sheetEl = el("div", "book-sheet");
+        var pageEl = el("div", "book-page page-in");
+        var zoneL = el("button", "book-zone left");
+        zoneL.type = "button";
+        zoneL.setAttribute("aria-label", "前のページ");
+        var zoneR = el("button", "book-zone right");
+        zoneR.type = "button";
+        zoneR.setAttribute("aria-label", "次のページ");
+        sheetEl.appendChild(pageEl);
+        sheetEl.appendChild(zoneL);
+        sheetEl.appendChild(zoneR);
+        var nav = el("div", "book-nav");
+        var prevBtn = el("button", "book-btn", "← 前のページ");
+        prevBtn.type = "button";
+        var count = el("span", "book-count");
+        var nextBtn = el("button", "book-btn", "次のページ →");
+        nextBtn.type = "button";
+        nav.appendChild(prevBtn);
+        nav.appendChild(count);
+        nav.appendChild(nextBtn);
+        wrap.appendChild(sheetEl);
+        wrap.appendChild(nav);
+        function render() {
+          var current = pages[Math.min(page, pages.length - 1)] || [];
+          var fresh = el("div", "book-page page-in");
+          current.forEach(function (line) {
+            if (line.kind === "ribbon") {
+              var sp = el("span");
+              sp.setAttribute("aria-hidden", "true");
+              sp.style.display = "block";
+              sp.style.height = "24px";
+              fresh.appendChild(sp);
+            } else {
+              var p = el("p", "book-line");
+              if (page === 0 && line.text.indexOf("けろっ") >= 0) {
+                var hop = el("span", "kerop-hop", line.text);
+                hop.style.fontSize = window.matchMedia("(min-width: 640px)").matches ? "60px" : "48px";
+                p.appendChild(hop);
+              } else {
+                p.textContent = line.text;
+              }
+              fresh.appendChild(p);
+            }
+          });
+          sheetEl.replaceChild(fresh, pageEl);
+          pageEl = fresh;
+          var last = page >= pages.length - 1;
+          prevBtn.disabled = page === 0;
+          zoneL.disabled = page === 0;
+          nextBtn.disabled = last;
+          zoneR.disabled = last;
+          count.textContent = (Math.min(page, pages.length - 1) + 1) + " / " + pages.length;
+        }
+        function go(d) {
+          page = Math.min(Math.max(page + d, 0), pages.length - 1);
+          render();
+        }
+        prevBtn.addEventListener("click", function () { go(-1); });
+        nextBtn.addEventListener("click", function () { go(1); });
+        zoneL.addEventListener("click", function () { go(-1); });
+        zoneR.addEventListener("click", function () { go(1); });
+        render();
+        return wrap;
+      }
+      function renderReader(voice) {
+        var body = document.getElementById("readerBody");
+        body.innerHTML = "";
+        if (voice.category === "fiction") body.appendChild(fictionReader(voice));
+        else if (voice.category === "picturebook") body.appendChild(pictureBookReader(voice));
+        else if (voice.category === "essay") body.appendChild(essayReader(voice));
+        else if (voice.category === "norito") body.appendChild(noritoReader(voice));
+        else {
+          var sheet = el("div", "sheet");
+          var p = el("p", null, voice.body);
+          p.style.fontFamily = "var(--font-mincho)";
+          p.style.fontSize = "18px";
+          p.style.lineHeight = "2";
+          p.style.whiteSpace = "pre-wrap";
+          sheet.appendChild(p);
+          body.appendChild(sheet);
+        }
+        var idx = LIST.findIndex(function (v) { return v.id === voice.id; });
+        document.getElementById("prevBtn").disabled = !(idx > 0);
+        document.getElementById("nextBtn").disabled = !(idx >= 0 && idx < LIST.length - 1);
+      }
+      function openReader(id) {
+        selectedId = id;
+        var voice = null;
+        WORKS.forEach(function (v) { if (v.id === id) voice = v; });
+        if (!voice) return;
+        renderReader(voice);
+        show("reader");
+      }
+
+      /* ---------- 新しく書く（保存されない） ---------- */
+      var formCategory = "unclassified";
+      var chipsEl = document.getElementById("chips");
+      var ebody = document.getElementById("ebody");
+      var eformError = document.getElementById("eformError");
+      var chipBtns = [];
+      function chipClass(c) {
+        var cls = "chip";
+        if (c === "unclassified") cls += " dashed";
+        if (c === "scream") cls += " scream";
+        if (c === "picturebook") cls += " maru";
+        else if (c === "murmur") cls += " mono";
+        else if (["poem", "fiction", "haiku", "lyrics", "proverb", "essay", "norito"].indexOf(c) >= 0) cls += " mincho";
+        return cls;
+      }
+      CATEGORY_ORDER.forEach(function (c) {
+        var b = el("button", chipClass(c));
+        b.type = "button";
+        b.setAttribute("aria-label", "区分：" + CATS[c].ja);
+        var ja = el("span", null, CATS[c].ja);
+        var en = el("span", "en", CATS[c].en);
+        b.appendChild(ja);
+        b.appendChild(en);
+        b.addEventListener("click", function () { setFormCategory(c); });
+        chipsEl.appendChild(b);
+        chipBtns.push({ c: c, b: b });
+      });
+      function setFormCategory(c) {
+        formCategory = c;
+        chipBtns.forEach(function (x) {
+          var on = x.c === c;
+          x.b.classList.toggle("active", on);
+          x.b.setAttribute("aria-pressed", on ? "true" : "false");
+        });
+        ebody.rows = c === "scream" ? 3 : 8;
+        ebody.className = c === "scream" ? "ta-scream" : c === "murmur" ? "ta-murmur" : "";
+      }
+      setFormCategory("unclassified");
+
+      var slipWrap = document.getElementById("slipWrap");
+      function clearSlip() {
+        slipTimers.forEach(function (t) { window.clearTimeout(t); });
+        slipTimers = [];
+        ephemeral = null;
+        slipWrap.innerHTML = "";
+        slipWrap.hidden = true;
+      }
+      function makeSlip(category, body) {
+        clearSlip();
+        ephemeral = { category: category, body: body };
+        var slip = el("div", "slip drift-b");
+        slip.setAttribute("data-absorb", "");
+        slip.setAttribute("aria-hidden", "true");
+        var inner;
+        if (category === "scream") {
+          inner = el("div");
+          inner.style.background = "var(--ink)";
+          inner.style.padding = "28px 20px";
+          inner.style.transform = "rotate(-1deg)";
+          inner.style.boxShadow = "0 10px 30px rgba(43,36,64,0.35)";
+          var p = el("p", null, body);
+          p.style.margin = "0";
+          p.style.fontFamily = "var(--font-gothic)";
+          p.style.fontSize = "30px";
+          p.style.lineHeight = "1.25";
+          p.style.fontWeight = "900";
+          p.style.whiteSpace = "pre-wrap";
+          p.style.color = "var(--accent)";
+          inner.appendChild(p);
+        } else if (category === "murmur") {
+          inner = el("div");
+          inner.style.border = "1px solid rgba(255,255,255,0.7)";
+          inner.style.background = "rgba(255,255,255,0.6)";
+          inner.style.padding = "16px";
+          inner.style.boxShadow = "0 6px 20px rgba(43,36,64,0.10)";
+          inner.style.backdropFilter = "blur(2px)";
+          var p2 = el("p", null, body);
+          p2.style.margin = "0";
+          p2.style.fontFamily = "ui-monospace, monospace";
+          p2.style.fontSize = "14px";
+          p2.style.lineHeight = "1.625";
+          p2.style.whiteSpace = "pre-wrap";
+          p2.style.color = "var(--dim)";
+          inner.appendChild(p2);
+        } else if (category === "picturebook") {
+          inner = el("div");
+          inner.style.background = "#fff";
+          inner.style.borderRadius = "24px";
+          inner.style.padding = "28px 24px";
+          inner.style.color = "var(--ink)";
+          inner.style.boxShadow = "0 10px 30px rgba(43,36,64,0.25)";
+          inner.style.overflow = "hidden";
+          var p3 = el("p", "clamp6", body);
+          p3.style.margin = "0";
+          p3.style.fontFamily = "var(--font-maru)";
+          p3.style.fontSize = "16px";
+          p3.style.lineHeight = "2";
+          p3.style.fontWeight = "500";
+          p3.style.whiteSpace = "pre-wrap";
+          inner.appendChild(p3);
+        } else {
+          inner = el("div");
+          inner.style.background = "var(--paper)";
+          inner.style.padding = "28px 24px";
+          inner.style.color = "var(--ink)";
+          inner.style.boxShadow = "0 10px 30px rgba(43,36,64,0.30)";
+          var p4 = el("p", "clamp6", body);
+          p4.style.margin = "0";
+          p4.style.fontFamily = "var(--font-mincho)";
+          p4.style.fontSize = "16px";
+          p4.style.lineHeight = "2.2";
+          p4.style.whiteSpace = "pre-wrap";
+          inner.appendChild(p4);
+        }
+        slip.appendChild(inner);
+        slipWrap.appendChild(slip);
+        slipWrap.hidden = false;
+        slipTimers.push(window.setTimeout(function () { slip.style.opacity = "0"; }, 6000));
+        slipTimers.push(window.setTimeout(function () { clearSlip(); }, 7800));
+      }
+
+      document.getElementById("writeBtn").addEventListener("click", function () {
+        writing = true;
+        eform.hidden = false;
+        writeRow.hidden = true;
+      });
+      document.getElementById("eformCancel").addEventListener("click", function () {
+        writing = false;
+        eform.hidden = true;
+        writeRow.hidden = mode === "interlude" || mode === "reader";
+      });
+      eform.addEventListener("submit", function (ev) {
+        ev.preventDefault();
+        var body = ebody.value.trim();
+        if (!body) { eformError.hidden = false; return; }
+        eformError.hidden = true;
+        writing = false;
+        eform.hidden = true;
+        ebody.value = "";
+        if (mode !== "drift") show("drift");
+        else writeRow.hidden = false;
+        makeSlip(formCategory, body);
+      });
+
+      /* ---------- 前後・戻る・足元の光 ---------- */
+      document.getElementById("backBtn").addEventListener("click", function () {
+        selectedId = null;
+        show("filed");
+      });
+      document.getElementById("prevBtn").addEventListener("click", function () {
+        var idx = LIST.findIndex(function (v) { return v.id === selectedId; });
+        if (idx > 0) openReader(LIST[idx - 1].id);
+      });
+      document.getElementById("nextBtn").addEventListener("click", function () {
+        var idx = LIST.findIndex(function (v) { return v.id === selectedId; });
+        if (idx >= 0 && idx < LIST.length - 1) openReader(LIST[idx + 1].id);
+      });
+      document.getElementById("footLight").addEventListener("click", release);
+
+      /* ---------- 初期化 ---------- */
+      driftOrb = buildFigure(document.getElementById("figDrift"), false, startAbsorb);
+      buildFigure(document.getElementById("figFiled"), true, release);
+      buildBars();
+      buildCards();
+      show("drift");
+      initBars(false);
+      requestAnimationFrame(tick);
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(function () {
+          if (mode === "drift" && !absorbPoint) initBars(false);
+        });
+      }
+      var resizeTimer = null;
+      window.addEventListener("resize", function () {
+        window.clearTimeout(resizeTimer);
+        resizeTimer = window.setTimeout(function () {
+          if (mode === "drift" && !absorbPoint && !reduced) {
+            barBodies.forEach(function (body) {
+              body.x = Math.min(Math.max(body.x, 0), Math.max(stage.clientWidth - body.w, 0));
+              body.y = Math.min(Math.max(body.y, 0), Math.max(stage.clientHeight - body.h, 0));
+            });
+          }
+        }, 150);
+      });
     </script>
   </body>
 </html>
