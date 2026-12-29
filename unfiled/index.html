@@ -290,6 +290,7 @@
       @media (min-width: 640px) { .bar { max-width: 330px; } }
       .bar .bar-text {
         display: block;
+        pointer-events: none;
         overflow: hidden;
         text-overflow: ellipsis;
         white-space: nowrap;
@@ -347,7 +348,7 @@
       /* ---------- 間の文言 ---------- */
       .interlude {
         display: flex;
-        min-height: calc(100dvh - 11rem);
+        min-height: calc(100dvh - 6.5rem);
         flex-direction: column;
         align-items: center;
         justify-content: center;
@@ -373,29 +374,29 @@
         flex-direction: column;
         align-items: center;
         justify-content: center;
-        gap: 32px;
+        gap: 24px;
         padding: 40px 0;
       }
       .ded-line1 {
         display: block;
-        font-size: 11px;
-        line-height: 2;
-        letter-spacing: 0.08em;
+        font-size: clamp(11.5px, 3.4vw, 13px);
+        line-height: 1.8;
+        letter-spacing: 0.1em;
         white-space: nowrap;
         color: #fff;
         text-shadow: 0 1px 10px rgba(43, 36, 64, 0.45);
       }
-      @media (min-width: 640px) { .ded-line1 { font-size: 16px; letter-spacing: 0.14em; } }
+      @media (min-width: 640px) { .ded-line1 { font-size: 17px; letter-spacing: 0.16em; } }
       .ded-big {
         display: block;
         font-family: var(--font-mincho);
-        font-size: 5vw;
-        line-height: 1.625;
+        font-size: 4.6vw;
+        line-height: 1.7;
         font-weight: 700;
         color: #fff;
         text-shadow: 0 2px 14px rgba(43, 36, 64, 0.45);
       }
-      @media (min-width: 640px) { .ded-big { font-size: 30px; } }
+      @media (min-width: 640px) { .ded-big { font-size: 28px; } }
       .ded-dot {
         display: block;
         font-family: var(--font-dot);
