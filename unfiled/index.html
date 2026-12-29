@@ -200,6 +200,13 @@
         justify-content: center;
         border-radius: 50%;
       }
+      /* 当たり判定だけを広げる（見た目の玉はそのまま） */
+      .orb::after {
+        content: "";
+        position: absolute;
+        inset: -32px;
+        border-radius: 50%;
+      }
       .orb .suckring-el { position: absolute; width: 96px; height: 96px; border-radius: 50%; }
       .orb .halo-el { position: absolute; width: 96px; height: 96px; border-radius: 50%; }
       .orb .glow-el { position: relative; display: block; width: 56px; height: 56px; border-radius: 50%; }
@@ -921,21 +928,55 @@
         if (!fig) return null;
         var fr = fig.getBoundingClientRect();
         var sr = stage.getBoundingClientRect();
+        /* 玉の範囲：玉本体＋当たり判定の広がり（.orb::after の 32px）＋余白。
+           バーはこの円の中には入らない（玉が押せる状態を保つ）。 */
+        var orb = stage.querySelector("[data-orb]");
+        var r = fr.width * 0.37;
+        if (orb) {
+          var orc = orb.getBoundingClientRect();
+          if (orc.width > 0) r = orc.width / 2 + 32 + 18;
+        }
         return {
           cx: fr.left - sr.left + fr.width / 2,
           cy: fr.top - sr.top + fr.height / 2,
-          r: fr.width * 0.37
+          r: r
         };
+      }
+      /* バーを玉の範囲の外へ押し出す（速度の反射つき） */
+      function pushOutOfFigure(body, w, h, fig, maxX, maxY) {
+        var nearX = Math.min(Math.max(fig.cx, body.x), body.x + w);
+        var nearY = Math.min(Math.max(fig.cy, body.y), body.y + h);
+        var fdx = nearX - fig.cx, fdy = nearY - fig.cy;
+        var fdist = Math.hypot(fdx, fdy);
+        if (fdist >= fig.r) return;
+        var push = fig.r - fdist;
+        if (fdist < 0.01) {
+          fdx = body.x + w / 2 - fig.cx;
+          fdy = body.y + h / 2 - fig.cy;
+          fdist = Math.hypot(fdx, fdy) || 1;
+          push = fig.r + h / 2;
+        }
+        var nx = fdx / fdist, ny = fdy / fdist;
+        body.x += nx * push;
+        body.y += ny * push;
+        var dot = body.vx * nx + body.vy * ny;
+        if (dot < 0) { body.vx -= 2 * dot * nx; body.vy -= 2 * dot * ny; }
+        body.x = Math.min(Math.max(body.x, 0), maxX);
+        body.y = Math.min(Math.max(body.y, 0), maxY);
       }
       function initBars(burst) {
         barBodies.clear();
         if (reduced) {
+          var figR = figureRectInStage();
           LIST.forEach(function (voice, i) {
             var elm = barEls.get(voice.id);
             var spot = BAR_SPOTS[i % BAR_SPOTS.length];
-            var x = spot.fx * Math.max(stage.clientWidth - elm.offsetWidth, 0);
-            var y = spot.fy * Math.max(stage.clientHeight - elm.offsetHeight, 0);
-            elm.style.transform = "translate(" + x + "px," + y + "px) rotate(-1.5deg)";
+            var w = elm.offsetWidth, h = elm.offsetHeight;
+            var maxX = Math.max(stage.clientWidth - w, 0);
+            var maxY = Math.max(stage.clientHeight - h, 0);
+            var tmp = { x: spot.fx * maxX, y: spot.fy * maxY, vx: 0, vy: 0 };
+            if (figR && w > 0 && h > 0) pushOutOfFigure(tmp, w, h, figR, maxX, maxY);
+            elm.style.transform = "translate(" + tmp.x + "px," + tmp.y + "px) rotate(-1.5deg)";
           });
           return;
         }
@@ -959,6 +1000,11 @@
             var sp = 55 + Math.random() * 50;
             body.vx = Math.cos(ang) * sp;
             body.vy = Math.sin(ang) * sp;
+          } else if (fig && elm.offsetWidth > 0 && elm.offsetHeight > 0) {
+            /* 初期位置でも玉の範囲には置かない */
+            pushOutOfFigure(body, elm.offsetWidth, elm.offsetHeight, fig,
+              Math.max(stage.clientWidth - elm.offsetWidth, 0),
+              Math.max(stage.clientHeight - elm.offsetHeight, 0));
           }
           barBodies.set(voice.id, body);
         });
@@ -1007,28 +1053,7 @@
           else if (body.x >= maxX) { body.x = maxX; body.vx = -Math.abs(body.vx); }
           if (body.y <= 0) { body.y = 0; body.vy = Math.abs(body.vy); }
           else if (body.y >= maxY) { body.y = maxY; body.vy = -Math.abs(body.vy); }
-          if (fig && w > 0 && h > 0) {
-            var nearX = Math.min(Math.max(fig.cx, body.x), body.x + w);
-            var nearY = Math.min(Math.max(fig.cy, body.y), body.y + h);
-            var fdx = nearX - fig.cx, fdy = nearY - fig.cy;
-            var fdist = Math.hypot(fdx, fdy);
-            if (fdist < fig.r) {
-              var push = fig.r - fdist;
-              if (fdist < 0.01) {
-                fdx = body.x + w / 2 - fig.cx;
-                fdy = body.y + h / 2 - fig.cy;
-                fdist = Math.hypot(fdx, fdy) || 1;
-                push = fig.r + h / 2;
-              }
-              var nx = fdx / fdist, ny = fdy / fdist;
-              body.x += nx * push;
-              body.y += ny * push;
-              var dot = body.vx * nx + body.vy * ny;
-              if (dot < 0) { body.vx -= 2 * dot * nx; body.vy -= 2 * dot * ny; }
-              body.x = Math.min(Math.max(body.x, 0), maxX);
-              body.y = Math.min(Math.max(body.y, 0), maxY);
-            }
-          }
+          if (fig && w > 0 && h > 0) pushOutOfFigure(body, w, h, fig, maxX, maxY);
           if (w > 0 && h > 0) {
             barBodies.forEach(function (other, otherId) {
               if (otherId === voice.id || other.w === 0 || other.h === 0) return;
@@ -1048,8 +1073,62 @@
               body.y = Math.min(Math.max(body.y, 0), maxY);
             });
           }
+          /* バー同士の押し合いで玉の範囲へ戻っていないか、最後にもう一度押し出す */
+          if (fig && w > 0 && h > 0) pushOutOfFigure(body, w, h, fig, maxX, maxY);
           var rot = Math.sin(now / 1300 + index * 1.7) * 2.4;
           elm.style.transform = "translate(" + body.x + "px," + body.y + "px) rotate(" + rot + "deg)";
+        });
+        if (!absorbPoint) separateBars(fig, now);
+      }
+      /* バー同士が重なって押せなくならないよう、全ペアで押し分け直す（玉の範囲も保つ） */
+      function separateBars(fig, now) {
+        var W = stage.clientWidth, H = stage.clientHeight;
+        /* 傾き（±2.4°）で角がはみ出す分を見込んで、少し広げた箱同士で押し分ける */
+        var PAD_X = 4, PAD_Y = 8;
+        for (var iter = 0; iter < 4; iter++) {
+          var moved = false;
+          LIST.forEach(function (v1) {
+            var b1 = barBodies.get(v1.id);
+            if (!b1 || b1.w === 0) return;
+            LIST.forEach(function (v2) {
+              if (v2.id === v1.id) return;
+              var b2 = barBodies.get(v2.id);
+              if (!b2 || b2.w === 0) return;
+              var ox = Math.min(b1.x + b1.w + PAD_X, b2.x + b2.w + PAD_X) - Math.max(b1.x - PAD_X, b2.x - PAD_X);
+              var oy = Math.min(b1.y + b1.h + PAD_Y, b2.y + b2.h + PAD_Y) - Math.max(b1.y - PAD_Y, b2.y - PAD_Y);
+              if (ox <= 0 || oy <= 0) return;
+              moved = true;
+              if (ox < oy) {
+                var dirX = b1.x + b1.w / 2 < b2.x + b2.w / 2 ? -1 : 1;
+                b1.x += dirX * ox / 2;
+                b2.x -= dirX * ox / 2;
+                if ((dirX < 0 && b1.vx > 0) || (dirX > 0 && b1.vx < 0)) b1.vx = -b1.vx;
+                if ((dirX < 0 && b2.vx < 0) || (dirX > 0 && b2.vx > 0)) b2.vx = -b2.vx;
+              } else {
+                var dirY = b1.y + b1.h / 2 < b2.y + b2.h / 2 ? -1 : 1;
+                b1.y += dirY * oy / 2;
+                b2.y -= dirY * oy / 2;
+                if ((dirY < 0 && b1.vy > 0) || (dirY > 0 && b1.vy < 0)) b1.vy = -b1.vy;
+                if ((dirY < 0 && b2.vy < 0) || (dirY > 0 && b2.vy > 0)) b2.vy = -b2.vy;
+              }
+            });
+          });
+          LIST.forEach(function (v) {
+            var b = barBodies.get(v.id);
+            if (!b || b.w === 0) return;
+            var maxX = Math.max(W - b.w, 0), maxY = Math.max(H - b.h, 0);
+            b.x = Math.min(Math.max(b.x, 0), maxX);
+            b.y = Math.min(Math.max(b.y, 0), maxY);
+            if (fig) pushOutOfFigure(b, b.w, b.h, fig, maxX, maxY);
+          });
+          if (!moved) break;
+        }
+        LIST.forEach(function (v, idx) {
+          var b = barBodies.get(v.id);
+          var e = barEls.get(v.id);
+          if (!b || !e || b.w === 0) return;
+          var rot = Math.sin(now / 1300 + idx * 1.7) * 2.4;
+          e.style.transform = "translate(" + b.x + "px," + b.y + "px) rotate(" + rot + "deg)";
         });
       }
 
