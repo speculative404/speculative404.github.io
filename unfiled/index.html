@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <link rel="icon" href="data:," />
+    <title>UNFILED VOICES 静的版</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet" />
+    <style>
+      * { box-sizing: border-box; }
+      html, body { height: 100%; }
+      body {
+        margin: 0;
+        overflow: hidden;
+        font-family: "DotGothic16", sans-serif;
+      }
+
+      /* ---------- 夕景：多層グラデーションの空 ---------- */
+      .sky {
+        position: fixed;
+        inset: 0;
+        overflow: hidden;
+        background:
+          radial-gradient(ellipse 55% 38% at 18% 22%, rgba(255, 20, 147, 0.50), rgba(255, 20, 147, 0) 70%),
+          radial-gradient(ellipse 48% 34% at 84% 16%, rgba(10, 186, 181, 0.55), rgba(10, 186, 181, 0) 70%),
+          radial-gradient(ellipse 60% 40% at 78% 62%, rgba(255, 105, 180, 0.42), rgba(255, 105, 180, 0) 72%),
+          radial-gradient(ellipse 52% 36% at 12% 74%, rgba(10, 186, 181, 0.48), rgba(10, 186, 181, 0) 70%),
+          radial-gradient(ellipse 44% 30% at 52% 40%, rgba(255, 183, 197, 0.45), rgba(255, 183, 197, 0) 70%),
+          radial-gradient(ellipse 70% 34% at 50% 96%, rgba(255, 140, 90, 0.55), rgba(255, 140, 90, 0) 72%),
+          radial-gradient(ellipse 36% 26% at 64% 84%, rgba(10, 186, 181, 0.35), rgba(10, 186, 181, 0) 70%),
+          radial-gradient(ellipse 34% 24% at 34% 58%, rgba(255, 20, 147, 0.28), rgba(255, 20, 147, 0) 70%),
+          linear-gradient(180deg,
+            #3a2a6b 0%,
+            #6d3a8f 18%,
+            #b84a9e 36%,
+            #ff6b9d 54%,
+            #ff9e7d 70%,
+            #ffc98a 84%,
+            #ffe3ae 100%);
+      }
+      /* 空の色がごくゆっくり呼吸する */
+      .sky::after {
+        content: "";
+        position: absolute;
+        inset: -10%;
+        background:
+          radial-gradient(ellipse 40% 30% at 30% 34%, rgba(10, 186, 181, 0.30), rgba(10, 186, 181, 0) 70%),
+          radial-gradient(ellipse 42% 30% at 70% 30%, rgba(255, 20, 147, 0.30), rgba(255, 20, 147, 0) 70%);
+        animation: skyBreath 14s ease-in-out infinite alternate;
+        pointer-events: none;
+      }
+      @keyframes skyBreath {
+        from { opacity: 0.35; transform: translate3d(-1.5%, 0, 0) scale(1); }
+        to   { opacity: 1;    transform: translate3d(1.5%, -1%, 0) scale(1.04); }
+      }
+
+      /* ---------- 漂う「存在」「不在」 ---------- */
+      .floater {
+        position: absolute;
+        left: 0; top: 0;
+        white-space: nowrap;
+        line-height: 1;
+        letter-spacing: 0.08em;
+        will-change: transform;
+        user-select: none;
+        -webkit-user-select: none;
+        text-shadow: 0 2px 14px rgba(255, 255, 255, 0.35);
+      }
+      .floater.existence { color: #ff1493; }
+      .floater.absence   { color: #0abab5; }
+      .floater.size-l { font-size: clamp(42px, 9vw, 64px); }
+      .floater.size-m { font-size: clamp(30px, 6.5vw, 46px); }
+      .floater.size-s { font-size: clamp(20px, 4.5vw, 30px); }
+
+      /* ---------- 小さい白い「なんで」 ---------- */
+      .nande {
+        position: absolute;
+        color: #ffffff;
+        font-size: clamp(11px, 2.6vw, 15px);
+        letter-spacing: 0.1em;
+        white-space: nowrap;
+        user-select: none;
+        -webkit-user-select: none;
+        text-shadow: 0 1px 8px rgba(90, 30, 120, 0.45);
+        animation: sway 5s ease-in-out infinite alternate;
+        will-change: transform;
+      }
+      @keyframes sway {
+        from { transform: translate3d(-5px, -3px, 0) rotate(-4deg); }
+        to   { transform: translate3d(5px, 4px, 0) rotate(4deg); }
+      }
+
+      /* ---------- 中央の瞑想する人 ---------- */
+      .person {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        width: clamp(170px, 42vw, 280px);
+        transform: translate(-50%, -54%);
+        pointer-events: none;
+        z-index: 3;
+      }
+      .person svg {
+        display: block;
+        width: 100%;
+        height: auto;
+        filter: drop-shadow(0 6px 26px rgba(255, 255, 255, 0.45));
+      }
+      /* 真ん中の光：ティファニーブルーとピンクの混ざり */
+      .core {
+        position: absolute;
+        left: 50%;
+        top: 56%;
+        width: 34%;
+        aspect-ratio: 1;
+        transform: translate(-50%, -50%);
+        border-radius: 50%;
+        background: radial-gradient(circle,
+          rgba(255, 255, 255, 0.95) 0%,
+          rgba(255, 170, 220, 0.85) 26%,
+          rgba(10, 186, 181, 0.75) 55%,
+          rgba(255, 20, 147, 0.45) 78%,
+          rgba(10, 186, 181, 0) 100%);
+        filter: blur(2px);
+        mix-blend-mode: screen;
+        animation: twinkle 3.8s ease-in-out infinite alternate;
+      }
+      .core::after {
+        content: "";
+        position: absolute;
+        inset: -70%;
+        border-radius: 50%;
+        background: radial-gradient(circle,
+          rgba(255, 150, 210, 0.35) 0%,
+          rgba(10, 186, 181, 0.28) 45%,
+          rgba(255, 255, 255, 0) 70%);
+        animation: coreGlow 5.6s ease-in-out infinite alternate-reverse;
+      }
+      @keyframes coreGlow {
+        from { opacity: 0.5; transform: scale(0.9); }
+        to   { opacity: 1;   transform: scale(1.1); }
+      }
+      @keyframes twinkle {
+        from { opacity: 0.55; transform: translate(-50%, -50%) scale(0.86); }
+        to   { opacity: 1;    transform: translate(-50%, -50%) scale(1.12); }
+      }
+      .core { transform-origin: center; }
+      /* transform競合回避：core本体はtranslate込みでアニメーションする */
+      .core-halo {
+        position: absolute;
+        left: 50%;
+        top: 56%;
+        width: 60%;
+        aspect-ratio: 1;
+        transform: translate(-50%, -50%);
+        border-radius: 50%;
+        background: radial-gradient(circle,
+          rgba(255, 190, 225, 0.30) 0%,
+          rgba(140, 235, 230, 0.22) 50%,
+          rgba(255, 255, 255, 0) 72%);
+        animation: haloPulse 5.6s ease-in-out infinite alternate;
+        pointer-events: none;
+      }
+      @keyframes haloPulse {
+        from { opacity: 0.5; transform: translate(-50%, -50%) scale(0.92); }
+        to   { opacity: 1;   transform: translate(-50%, -50%) scale(1.08); }
+      }
+
+      /* ---------- 下部固定バー ---------- */
+      .bar {
+        position: fixed;
+        left: 0; right: 0; bottom: 0;
+        z-index: 10;
+        background: #ffffff;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        padding: 6px 10px calc(6px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        box-shadow: 0 -2px 16px rgba(60, 20, 90, 0.18);
+      }
+      .back {
+        flex: 0 0 auto;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 44px;
+        min-height: 40px;
+        padding: 0 10px;
+        font-size: 22px;
+        line-height: 1;
+        color: #333;
+        text-decoration: none;
+        border-radius: 8px;
+      }
+      .back:active { background: #f3eefb; }
+      .langs {
+        flex: 1 1 auto;
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        flex-wrap: wrap;
+        gap: 2px 4px;
+        font-size: 14px;
+      }
+      .langs span {
+        display: inline-flex;
+        align-items: center;
+        min-height: 36px;
+        padding: 4px 9px;
+        border-radius: 999px;
+        color: #8a8496;
+        white-space: nowrap;
+      }
+      .langs span.active {
+        color: #ffffff;
+        background: linear-gradient(120deg, #ff1493, #0abab5);
+        font-weight: bold;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .sky::after, .nande, .core, .core::after, .core-halo { animation: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="sky" id="stage" aria-hidden="true">
+      <!-- 中央の瞑想する人 -->
+      <div class="person" id="person">
+        <svg viewBox="0 0 320 300" role="img" aria-label="">
+          <g fill="#ffffff">
+            <!-- 頭 -->
+            <circle cx="160" cy="46" r="30" />
+            <!-- 体と腕：肩から膝へ流れる形 -->
+            <path d="M160 68
+                     C128 68 112 92 106 122
+                     C100 152 92 178 66 200
+                     C52 212 40 222 40 234
+                     L280 234
+                     C280 222 268 212 254 200
+                     C228 178 220 152 214 122
+                     C208 92 192 68 160 68 Z" />
+            <!-- あぐらの土台 -->
+            <path d="M28 234
+                     C60 216 108 208 160 208
+                     C212 208 260 216 292 234
+                     C300 252 288 268 252 274
+                     C210 281 110 281 68 274
+                     C32 268 20 252 28 234 Z" />
+          </g>
+          <!-- 交差した脚の気配（淡い線） -->
+          <g fill="none" stroke="rgba(190,140,200,0.35)" stroke-width="4" stroke-linecap="round">
+            <path d="M84 252 C120 236 200 236 236 252" />
+            <path d="M96 236 C130 224 190 224 224 236" />
+          </g>
+        </svg>
+        <div class="core-halo"></div>
+        <div class="core"></div>
+      </div>
+      <!-- 漂う文字と「なんで」はJSで配置 -->
+    </div>
+
+    <nav class="bar">
+      <a class="back" href="https://speculative404.github.io/" aria-label="戻る">←</a>
+      <div class="langs" aria-hidden="true">
+        <span class="active">日本語</span>
+        <span>English</span>
+        <span>中文</span>
+        <span>Z</span>
+        <span>GENZ</span>
+      </div>
+    </nav>
+
+    <script>
+      (function () {
+        var stage = document.getElementById('stage');
+        var person = document.getElementById('person');
+        var BAR_H = 64; // 下部バーのおおよその高さ（漂う範囲から除外）
+
+        var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var SPEED = reduced ? 0.25 : 1;
+
+        /* ----- 「なんで」16個 ----- */
+        var nandeSpots = [
+          [6, 10], [26, 6], [48, 12], [70, 8], [84, 14],
+          [12, 32], [79, 34], [4, 55], [84, 56],
+          [16, 78], [36, 88], [60, 84], [78, 76],
+          [30, 46], [66, 44], [50, 66]
+        ];
+        nandeSpots.forEach(function (p, i) {
+          var el = document.createElement('div');
+          el.className = 'nande';
+          el.textContent = 'なんで';
+          el.style.left = p[0] + '%';
+          el.style.top = p[1] + '%';
+          el.style.animationDuration = (3.8 + (i % 5) * 0.9) + 's';
+          el.style.animationDelay = (-i * 0.7) + 's';
+          stage.appendChild(el);
+        });
+
+        /* ----- 漂う「存在」「不在」 ----- */
+        var defs = [
+          { text: '存在', cls: 'existence', size: 'size-l' },
+          { text: '存在', cls: 'existence', size: 'size-m' },
+          { text: '存在', cls: 'existence', size: 'size-s' },
+          { text: '不在', cls: 'absence',   size: 'size-l' },
+          { text: '不在', cls: 'absence',   size: 'size-m' },
+          { text: '不在', cls: 'absence',   size: 'size-s' }
+        ];
+        var starts = [
+          [0.10, 0.16], [0.62, 0.10], [0.30, 0.66],
+          [0.70, 0.60], [0.14, 0.44], [0.80, 0.30]
+        ];
+        var items = defs.map(function (d, i) {
+          var el = document.createElement('div');
+          el.className = 'floater ' + d.cls + ' ' + d.size;
+          el.textContent = d.text;
+          stage.appendChild(el);
+          var angle = (i * 1.13) + 0.6;
+          var speed = (0.28 + (i % 3) * 0.09) * SPEED;
+          return {
+            el: el,
+            x: 0, y: 0,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            w: 0, h: 0,
+            phase: i * 1.7,
+            startX: starts[i][0], startY: starts[i][1]
+          };
+        });
+
+        function measure() {
+          items.forEach(function (it) {
+            it.w = it.el.offsetWidth;
+            it.h = it.el.offsetHeight;
+          });
+        }
+        function placeInitial() {
+          var W = stage.clientWidth, H = stage.clientHeight - BAR_H;
+          items.forEach(function (it) {
+            it.x = Math.min(it.startX * W, Math.max(0, W - it.w));
+            it.y = Math.min(it.startY * H, Math.max(0, H - it.h));
+          });
+        }
+        measure();
+        placeInitial();
+
+        function personCircle() {
+          var r = person.getBoundingClientRect();
+          var sr = stage.getBoundingClientRect();
+          return {
+            cx: r.left - sr.left + r.width / 2,
+            cy: r.top - sr.top + r.height / 2,
+            rad: r.width * 0.46
+          };
+        }
+
+        var last = null;
+        function tick(now) {
+          if (last === null) last = now;
+          var dt = Math.min((now - last) / 16.667, 3);
+          last = now;
+          var W = stage.clientWidth;
+          var H = stage.clientHeight - BAR_H;
+          var pc = personCircle();
+          var t = now / 1000;
+
+          items.forEach(function (it) {
+            it.x += it.vx * dt;
+            it.y += it.vy * dt;
+
+            /* 画面端で跳ね返る */
+            if (it.x < 0) { it.x = 0; it.vx = Math.abs(it.vx); }
+            if (it.x > W - it.w) { it.x = W - it.w; it.vx = -Math.abs(it.vx); }
+            if (it.y < 0) { it.y = 0; it.vy = Math.abs(it.vy); }
+            if (it.y > H - it.h) { it.y = H - it.h; it.vy = -Math.abs(it.vy); }
+
+            /* 中央の人に当たると跳ね返る（円として判定） */
+            var cx = it.x + it.w / 2;
+            var cy = it.y + it.h / 2;
+            var dx = cx - pc.cx;
+            var dy = cy - pc.cy;
+            var dist = Math.sqrt(dx * dx + dy * dy);
+            var minDist = pc.rad + Math.min(it.w, it.h) * 0.32;
+            if (dist < minDist && dist > 0.001) {
+              var nx = dx / dist, ny = dy / dist;
+              /* 円の外へ押し出す */
+              var push = minDist - dist;
+              it.x += nx * push;
+              it.y += ny * push;
+              /* 速度を法線で反射 */
+              var dot = it.vx * nx + it.vy * ny;
+              if (dot < 0) {
+                it.vx -= 2 * dot * nx;
+                it.vy -= 2 * dot * ny;
+              }
+              cx = it.x + it.w / 2; cy = it.y + it.h / 2;
+            }
+
+            /* ふよふよ感：進行と別に小さく揺らす */
+            var bobX = Math.sin(t * 0.9 + it.phase) * 5;
+            var bobY = Math.cos(t * 0.7 + it.phase * 1.3) * 5;
+            var tilt = Math.sin(t * 0.5 + it.phase) * 3;
+            it.el.style.transform =
+              'translate3d(' + (it.x + bobX) + 'px,' + (it.y + bobY) + 'px,0) rotate(' + tilt + 'deg)';
+          });
+
+          requestAnimationFrame(tick);
+        }
+        requestAnimationFrame(tick);
+
+        var resizeTimer = null;
+        window.addEventListener('resize', function () {
+          clearTimeout(resizeTimer);
+          resizeTimer = setTimeout(function () {
+            measure();
+            var W = stage.clientWidth, H = stage.clientHeight - BAR_H;
+            items.forEach(function (it) {
+              it.x = Math.max(0, Math.min(it.x, W - it.w));
+              it.y = Math.max(0, Math.min(it.y, H - it.h));
+            });
+          }, 120);
+        });
+
+        /* フォント読み込み後に幅を測り直す */
+        if (document.fonts && document.fonts.ready) {
+          document.fonts.ready.then(function () { measure(); });
+        }
+      })();
+    </script>
+  </body>
+</html>
