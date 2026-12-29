@@ -2101,8 +2101,8 @@ var ROLES = [
 var G = null;              // current game
 var COLLECTION = {};       // endingKey -> {count, date}
 var restartArmed = false;
-var VIEW = "permit";       // "permit"（許可範囲・既定） | "crt"（旧CRT）
-var SOUND = false;         // 音は初期OFF。タップでONにしたときだけ鳴る
+var VIEW = "permit";       // 表示は許可範囲（通常表示）に固定。旧CRTへの切替タブは廃止
+var SOUND = false;         // 音は再生しない状態に固定。音ON/OFFの切替タブは廃止
 var PREV_INSET = null;
 var Q_KEY = null, Q_SHOWN_AT = 0, PENDING_MINOR = -1;
 var SAVE_KEY = "normal-autosave-v2";
@@ -4608,8 +4608,8 @@ function loadGame(){
     var d=JSON.parse(raw);
     if(d && typeof d==="object"){
       G=sanitizeGame(d.G); COLLECTION=sanitizeCollection(d.C);
-      if(d.VIEW==="crt"||d.VIEW==="permit") VIEW=d.VIEW;
-      SOUND = d.SOUND===true;
+      VIEW="permit"; /* 過去の保存で旧CRTが選ばれていても通常表示で開く */
+      SOUND=false;   /* 過去の保存で音ONでも音は出ない */
       if(isLang(d.LANG)) LANG=d.LANG;
       /* 既存セーブ・再開を邪魔しない：記録がある人は研修案内済みとして扱う */
       TUT_SEEN = d.TUT_SEEN===true || !!G || Object.keys(COLLECTION).length>0;
@@ -4618,15 +4618,9 @@ function loadGame(){
   applyView(); applyLangBar();
 }
 function applyView(){
-  document.body.classList.toggle("permit",VIEW==="permit");
-  document.body.classList.toggle("crt",VIEW!=="permit");
-  var b=document.getElementById("view-toggle");
-  if(b) b.textContent = VIEW==="permit" ? t("viewPermit") : t("viewCrt");
-}
-function toggleView(){
-  VIEW = VIEW==="permit" ? "crt" : "permit";
-  applyView(); saveGame();
-  toast(VIEW==="permit" ? t("viewPermitToast") : t("viewCrtToast"));
+  VIEW="permit";
+  document.body.classList.add("permit");
+  document.body.classList.remove("crt");
 }
 /* 綺麗になるほど丸く淡く、自分が濃いほど手書きが残る */
 function purity(){ return G ? (G.stats.n+G.stats.ap)/2 : 50; }
@@ -4833,13 +4827,7 @@ function makeCitizenId(){
 
 /* 音：鐘・スタンプ・紙だけ。初期OFF、自動再生なし。 */
 var AUDIO_CTX=null;
-function soundLabel(){ return SOUND ? t("soundOn") : t("soundOff"); }
-function toggleSound(){
-  SOUND=!SOUND; saveGame();
-  document.querySelectorAll(".sound-toggle").forEach(function(b){ b.textContent=soundLabel(); });
-  toast(SOUND ? t("soundOnToast") : t("soundOffToast"));
-  if(SOUND) playBell();
-}
+/* 音の切替タブは廃止。SOUNDは常にfalseのため、以下の再生関数はすべて無音で戻る */
 function audioCtx(){
   if(!SOUND) return null;
   try{
@@ -4881,9 +4869,7 @@ function citizenShadows(share){
   return '<span class="citizen-shadows" aria-hidden="true">'+out+'</span>';
 }
 function bureauBar(right){
-  return '<div class="bureau-bar"><span class="dot"></span><span><b>'+esc(t("bureau"))+'</b></span><span class="sp"></span>'+(right||'<span class="rec">'+esc(t("rec"))+'</span>')+
-    '<button class="sound-toggle" onclick="toggleSound()" aria-label="'+esc(t("soundAria"))+'">'+soundLabel()+'</button>'+
-    '<button class="view-toggle" id="view-toggle" onclick="toggleView()" aria-label="'+esc(t("viewAria"))+'">'+(VIEW==="permit"?t("viewPermit"):t("viewCrt"))+'</button></div>';
+  return '<div class="bureau-bar"><span class="dot"></span><span><b>'+esc(t("bureau"))+'</b></span><span class="sp"></span>'+(right||'<span class="rec">'+esc(t("rec"))+'</span>')+'</div>';
 }
 function scrollTop(){ if(!SUPPRESS_SCROLL) window.scrollTo(0,0); }
 
@@ -5030,9 +5016,7 @@ function hudHTML(){
     '<p class="dist-note">'+distNote+'</p></div>';
   return '<div class="hud">' +
     '<div class="hud-top"><span><b>'+esc(G.citizenId)+'</b></span><span>'+esc(G.name||t("newCitizen"))+'</span><span class="sp"></span>' +
-    '<span>'+esc(t("question"))+' <b>'+Math.min(G.idx+1,20)+' / 20</b></span><span class="rec">'+esc(t("rec"))+'</span>' +
-    '<button class="sound-toggle" onclick="toggleSound()" aria-label="'+esc(t("soundAria"))+'">'+soundLabel()+'</button>'+
-    '<button class="view-toggle" id="view-toggle" onclick="toggleView()" aria-label="'+esc(t("viewAria"))+'">'+(VIEW==="permit"?t("viewPermit"):t("viewCrt"))+'</button></div>' +
+    '<span>'+esc(t("question"))+' <b>'+Math.min(G.idx+1,20)+' / 20</b></span><span class="rec">'+esc(t("rec"))+'</span></div>' +
     '<div class="progress"><i style="width:'+(G.answered/20*100)+'%"></i></div>' +
     '<div class="hud-main"><div class="hud-id"><div class="goddess-hud permit-only">'+goddessSVG(38,{})+'</div>' +
     '<div class="normality-box"><div class="lab">'+esc(t("normalityBox"))+'</div>' +
@@ -5648,8 +5632,8 @@ function doResume(){
     var data=decodeSave(code);
     COLLECTION=sanitizeCollection(data.C);
     G=sanitizeGame(data.G);
-    if(data.VIEW==="crt"||data.VIEW==="permit") VIEW=data.VIEW;
-    SOUND = data.SOUND===true;
+    VIEW="permit"; /* 復元コードに旧CRTや音ONが含まれていても通常表示・無音で開く */
+    SOUND=false;
     if(isLang(data.LANG)) LANG=data.LANG;
     TUT_SEEN = data.TUT_SEEN===true || !!G || Object.keys(COLLECTION).length>0;
     Q_KEY=null; PENDING_MINOR=-1;
