@@ -231,6 +231,38 @@
         justify-content: center;
       }
       .fig-overlay .fig-auto { pointer-events: auto; }
+      /* ---------- 1ページ目：小さい「なんで」の群れ（バーの後ろで揺れる） ---------- */
+      .nande-field {
+        pointer-events: none;
+        position: absolute;
+        inset: 0;
+        z-index: 5;
+        overflow: hidden;
+      }
+      .nande-field span {
+        position: absolute;
+        line-height: 1;
+        user-select: none;
+        color: #fff;
+        text-shadow: 0 0 6px rgba(255, 255, 255, 0.85);
+      }
+      /* ---------- 読むシートのファイル番号 ---------- */
+      .slip-meta {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        column-gap: 12px;
+        row-gap: 4px;
+        font-size: 10px;
+        letter-spacing: 0.2em;
+        color: var(--ink-dim);
+      }
+      /* ---------- 祝詞シート（広い画面では元ページの余白に合わせる） ---------- */
+      @media (min-width: 640px) {
+        .sheet-norito { padding-left: 40px; padding-right: 40px; }
+      }
+      .norito-inner { position: relative; padding: 0 12px; }
+      @media (min-width: 640px) { .norito-inner { padding: 0 20px; } }
       .bar {
         position: absolute;
         top: 0; left: 0;
@@ -619,6 +651,7 @@
         </form>
 
         <section class="stage" id="viewDrift" aria-label="整う">
+          <div class="nande-field" id="nandeField" aria-hidden="true"></div>
           <div class="fig-overlay"><div class="fig-auto" id="figDrift"></div></div>
           <div class="slip-wrap" id="slipWrap" hidden></div>
         </section>
@@ -836,6 +869,32 @@
         if (b.indexOf("掛けまくも畏き") === 0)
           return { base: "f-mincho", ls: "0.14em", word: "掛けまくも畏き", ws: { fontSize: "16px", fontWeight: "700" } };
         return { base: "f-mincho" };
+      }
+      /* ---------- 小さい「なんで」の群れ（1ページ目、バーの後ろ） ----------
+         元ページで消す前の状態：16個の小さい白い「なんで」がドット文字で
+         ステージいっぱいに揺れ、中心の光に触れると一緒に吸い込まれる。 */
+      var NANDE_SPOTS = [
+        { l: 6, t: 8, s: 13 }, { l: 24, t: 4, s: 11 }, { l: 42, t: 12, s: 15 },
+        { l: 60, t: 5, s: 12 }, { l: 78, t: 11, s: 14 }, { l: 90, t: 26, s: 11 },
+        { l: 10, t: 28, s: 13 }, { l: 32, t: 34, s: 16 }, { l: 66, t: 30, s: 12 },
+        { l: 88, t: 48, s: 14 }, { l: 4, t: 52, s: 11 }, { l: 20, t: 68, s: 13 },
+        { l: 48, t: 62, s: 15 }, { l: 74, t: 68, s: 12 }, { l: 34, t: 86, s: 14 },
+        { l: 62, t: 88, s: 11 }
+      ];
+      function buildNande() {
+        var field = document.getElementById("nandeField");
+        var drifts = ["drift-a", "drift-b", "drift-c"];
+        NANDE_SPOTS.forEach(function (spot, i) {
+          var s = el("span", "f-dot " + drifts[i % 3], "なんで");
+          s.setAttribute("data-absorb", "");
+          s.style.left = spot.l + "%";
+          s.style.top = spot.t + "%";
+          s.style.fontSize = spot.s + "px";
+          s.style.opacity = "0.7";
+          s.style.setProperty("--rot", ((i % 5) - 2) + "deg");
+          s.style.animationDelay = (-(i * 1.37)).toFixed(2) + "s";
+          field.appendChild(s);
+        });
       }
       var barBodies = new Map();
       var barEls = new Map();
@@ -1066,6 +1125,13 @@
       }
       function release() {
         selectedId = null;
+        /* 吸い込まれた時に付けた引き込みスタイルを戻し、「なんで」たちを舞へ返す */
+        stage.querySelectorAll("[data-absorb]").forEach(function (elm) {
+          elm.style.transition = "";
+          elm.style.transform = "";
+          elm.style.opacity = "";
+          elm.style.animation = "";
+        });
         show("drift");
         if (!reduced) {
           releaseAt = performance.now();
@@ -1423,6 +1489,12 @@
         }
         return null;
       }
+      /* 読むシートの頭に立つファイル番号（元ページの SlipMeta） */
+      function slipMeta(voice) {
+        var d = el("div", "slip-meta");
+        d.appendChild(el("span", null, "UV-" + String(voice.id).padStart(4, "0")));
+        return d;
+      }
       function fictionHeader(voice) {
         var b = voice.body;
         var wide = window.matchMedia("(min-width: 640px)").matches;
@@ -1669,6 +1741,7 @@
       }
       function fictionReader(voice) {
         var sheet = el("div", "sheet");
+        sheet.appendChild(slipMeta(voice));
         var header = fictionHeader(voice);
         if (header) sheet.appendChild(header);
         var bodyWrap = el("div");
@@ -1704,6 +1777,7 @@
           "言葉にならないことと、何もないことも同じではない。"
         ];
         var sheet = el("div", "sheet");
+        sheet.appendChild(slipMeta(voice));
         var wide = window.matchMedia("(min-width: 640px)").matches;
         if (voice.body.indexOf("名前というものは") === 0) {
           var head = el("div");
@@ -1729,7 +1803,7 @@
           num.style.fontSize = wide ? "72px" : "60px";
           num.style.fontWeight = "900";
           num.style.letterSpacing = "0.08em";
-          num.style.lineHeight = "1.1";
+          num.style.lineHeight = "1";
           num.style.animationDelay = "1.05s";
           var last = el("p", "head-in", "見つからないことと、存在しないことは同じではない。");
           last.style.margin = "16px 0 0";
@@ -1804,10 +1878,8 @@
       function noritoReader(voice) {
         var PULL = "在れ。在れ。在れ。そして、起こり続け給へ。";
         var cols = noritoColumns(voice.body, PULL);
-        var sheet = el("div", "sheet");
+        var sheet = el("div", "sheet sheet-norito");
         sheet.style.position = "relative";
-        sheet.style.paddingLeft = "24px";
-        sheet.style.paddingRight = "24px";
         [10, 16].forEach(function (inset) {
           var f = el("span");
           f.setAttribute("aria-hidden", "true");
@@ -1818,9 +1890,8 @@
           f.style.border = "1px solid rgba(22,19,14,0.5)";
           sheet.appendChild(f);
         });
-        var inner = el("div");
-        inner.style.position = "relative";
-        inner.style.padding = "0 12px";
+        var inner = el("div", "norito-inner");
+        inner.appendChild(slipMeta(voice));
         var scroll = el("div", "norito-scroll");
         var rowEl = el("div", "norito-cols");
         var wide = window.matchMedia("(min-width: 640px)").matches;
@@ -2117,6 +2188,7 @@
       /* ---------- 初期化 ---------- */
       driftOrb = buildFigure(document.getElementById("figDrift"), false, startAbsorb);
       buildFigure(document.getElementById("figFiled"), true, release);
+      buildNande();
       buildBars();
       buildCards();
       show("drift");
