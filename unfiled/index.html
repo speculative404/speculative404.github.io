@@ -220,13 +220,53 @@
         font-weight: bold;
       }
 
+      /* ---------- 玉のタップ領域と吸収中の光 ---------- */
+      .core-hit {
+        position: absolute;
+        left: 50%;
+        top: 56%;
+        width: 72%;
+        aspect-ratio: 1;
+        transform: translate(-50%, -50%);
+        border: 0;
+        padding: 0;
+        margin: 0;
+        border-radius: 50%;
+        background: transparent;
+        cursor: pointer;
+        pointer-events: auto;
+        z-index: 6;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .core-hit:focus-visible {
+        outline: 2px solid rgba(255, 255, 255, 0.9);
+        outline-offset: 2px;
+      }
+      .sky.is-absorbing .core {
+        animation-duration: 0.85s;
+      }
+      .sky.is-absorbing .core-halo,
+      .sky.is-empty .core-halo {
+        animation-duration: 1.4s;
+      }
+      .sky.is-empty .core {
+        animation-duration: 1.15s;
+      }
+      .sky.is-flash .core-halo {
+        transition: transform 0.45s ease-out, opacity 0.45s ease-out;
+        transform: translate(-50%, -50%) scale(1.45);
+        opacity: 1;
+      }
+      .floater, .nande { transform-origin: center center; }
+      .is-absorbed { visibility: hidden; }
+
       @media (prefers-reduced-motion: reduce) {
         .sky::after, .nande, .core, .core::after, .core-halo { animation: none; }
       }
     </style>
   </head>
   <body>
-    <div class="sky" id="stage" aria-hidden="true">
+    <div class="sky" id="stage">
       <!-- 中央の瞑想する人 -->
       <div class="person" id="person">
         <svg viewBox="0 0 320 300" role="img" aria-label="">
@@ -257,7 +297,8 @@
           </g>
         </svg>
         <div class="core-halo"></div>
-        <div class="core"></div>
+        <div class="core" id="core"></div>
+        <button type="button" class="core-hit" id="coreHit" aria-label="光を触る"></button>
       </div>
       <!-- 漂う文字と「なんで」はJSで配置 -->
     </div>
@@ -277,10 +318,18 @@
       (function () {
         var stage = document.getElementById('stage');
         var person = document.getElementById('person');
+        var coreEl = document.getElementById('core');
+        var coreHit = document.getElementById('coreHit');
         var BAR_H = 64; // 下部バーのおおよその高さ（漂う範囲から除外）
 
         var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         var SPEED = reduced ? 0.25 : 1;
+
+        /* ----- 吸収の状態 ----- */
+        var mode = 'dance'; // dance | absorbing | empty | releasing
+        var modeStart = 0;
+        var EMPTY_HOLD = reduced ? 700 : 1150;
+        var RELEASE_DUR = reduced ? 450 : 780;
 
         /* ----- 「なんで」16個 ----- */
         var nandeSpots = [
@@ -289,6 +338,7 @@
           [16, 78], [36, 88], [60, 84], [78, 76],
           [30, 46], [66, 44], [50, 66]
         ];
+        var nandeItems = [];
         nandeSpots.forEach(function (p, i) {
           var el = document.createElement('div');
           el.className = 'nande';
@@ -298,6 +348,12 @@
           el.style.animationDuration = (3.8 + (i % 5) * 0.9) + 's';
           el.style.animationDelay = (-i * 0.7) + 's';
           stage.appendChild(el);
+          nandeItems.push({
+            el: el, kind: 'nande', spot: p, idx: i,
+            x: 0, y: 0, w: 0, h: 0,
+            startX: 0, startY: 0, targetX: 0, targetY: 0, startDist: 1,
+            delay: 0, vel: 0, spin: 0, rot: 0, absorbed: false, done: false
+          });
         });
 
         /* ----- 漂う「存在」「不在」 ----- */
@@ -321,18 +377,26 @@
           var angle = (i * 1.13) + 0.6;
           var speed = (0.28 + (i % 3) * 0.09) * SPEED;
           return {
-            el: el,
+            el: el, kind: 'floater', idx: i,
             x: 0, y: 0,
             vx: Math.cos(angle) * speed,
             vy: Math.sin(angle) * speed,
             w: 0, h: 0,
             phase: i * 1.7,
-            startX: starts[i][0], startY: starts[i][1]
+            startX: starts[i][0], startY: starts[i][1],
+            homeX: 0, homeY: 0, targetX: 0, targetY: 0, startDist: 1,
+            delay: 0, vel: 0, spin: 0, rot: 0, absorbed: false, done: false
           };
         });
 
+        function allWords() { return items.concat(nandeItems); }
+
         function measure() {
           items.forEach(function (it) {
+            it.w = it.el.offsetWidth;
+            it.h = it.el.offsetHeight;
+          });
+          nandeItems.forEach(function (it) {
             it.w = it.el.offsetWidth;
             it.h = it.el.offsetHeight;
           });
@@ -342,6 +406,12 @@
           items.forEach(function (it) {
             it.x = Math.min(it.startX * W, Math.max(0, W - it.w));
             it.y = Math.min(it.startY * H, Math.max(0, H - it.h));
+            it.homeX = it.x; it.homeY = it.y;
+          });
+          nandeItems.forEach(function (it) {
+            it.x = (it.spot[0] / 100) * stage.clientWidth;
+            it.y = (it.spot[1] / 100) * stage.clientHeight;
+            it.homeX = it.x; it.homeY = it.y;
           });
         }
         measure();
@@ -356,6 +426,104 @@
             rad: r.width * 0.46
           };
         }
+        function coreCenter() {
+          var r = coreEl.getBoundingClientRect();
+          var sr = stage.getBoundingClientRect();
+          return { cx: r.left - sr.left + r.width / 2, cy: r.top - sr.top + r.height / 2 };
+        }
+        function easeOutCubic(p) { return 1 - Math.pow(1 - p, 3); }
+
+        /* ----- 吸収開始：全ての文言を玉へ ----- */
+        function startAbsorb(now) {
+          if (mode !== 'dance') return;
+          mode = 'absorbing';
+          modeStart = now;
+          stage.classList.add('is-absorbing');
+          stage.classList.remove('is-empty', 'is-releasing', 'is-flash');
+          var cc = coreCenter();
+          var all = allWords();
+          /* なんでを%配置からピクセル配置へ凍結する */
+          nandeItems.forEach(function (it) {
+            it.x = (it.spot[0] / 100) * stage.clientWidth;
+            it.y = (it.spot[1] / 100) * stage.clientHeight;
+            it.el.style.animation = 'none';
+            it.el.style.left = '0px';
+            it.el.style.top = '0px';
+            it.el.style.opacity = '1';
+            it.el.style.transform = 'translate3d(' + it.x + 'px,' + it.y + 'px,0)';
+          });
+          all.forEach(function (it, i) {
+            it.startX = it.x; it.startY = it.y;
+            it.targetX = it.x; it.targetY = it.y;
+            var cx = it.x + it.w / 2, cy = it.y + it.h / 2;
+            var dx = cx - cc.cx, dy = cy - cc.cy;
+            it.startDist = Math.max(24, Math.sqrt(dx * dx + dy * dy));
+            it.delay = reduced ? (i % 6) * 18 : (i * 26 + (i % 5) * 34);
+            it.vel = reduced ? 1.6 : 1.05;
+            it.spin = (i % 2 === 0 ? 1 : -1) * (reduced ? 0.4 : 1.6 + (i % 3) * 0.5);
+            it.rot = 0;
+            it.absorbed = false; it.done = false;
+            it.el.classList.remove('is-absorbed');
+            it.el.style.visibility = 'visible';
+            it.el.style.opacity = '1';
+          });
+        }
+
+        /* ----- 放出開始：玉から元の場へ戻す ----- */
+        function startRelease(now) {
+          if (mode !== 'empty' && mode !== 'absorbing') return;
+          mode = 'releasing';
+          modeStart = now;
+          stage.classList.remove('is-absorbing', 'is-empty', 'is-flash');
+          stage.classList.add('is-releasing');
+          var cc = coreCenter();
+          allWords().forEach(function (it, i) {
+            it.x = cc.cx - it.w / 2;
+            it.y = cc.cy - it.h / 2;
+            it.delay = reduced ? (i % 6) * 14 : (i * 20 + (i % 4) * 26);
+            it.rot = (i % 2 === 0 ? -1 : 1) * 14;
+            it.absorbed = false; it.done = false;
+            it.el.classList.remove('is-absorbed');
+            it.el.style.visibility = 'visible';
+            it.el.style.opacity = '0';
+            it.el.style.transform = 'translate3d(' + it.x + 'px,' + it.y + 'px,0) scale(0) rotate(' + it.rot + 'deg)';
+          });
+        }
+
+        function finishRelease() {
+          mode = 'dance';
+          stage.classList.remove('is-releasing', 'is-absorbing', 'is-empty');
+          nandeItems.forEach(function (it) {
+            it.el.style.left = it.spot[0] + '%';
+            it.el.style.top = it.spot[1] + '%';
+            it.el.style.animation = '';
+            it.el.style.transform = '';
+            it.el.style.opacity = '';
+            it.el.style.visibility = '';
+            it.x = it.targetX; it.y = it.targetY;
+          });
+          items.forEach(function (it) {
+            it.x = it.targetX; it.y = it.targetY;
+            it.el.style.opacity = '';
+            it.el.style.visibility = '';
+          });
+        }
+
+        function enterEmpty(now) {
+          mode = 'empty';
+          modeStart = now;
+          stage.classList.remove('is-absorbing');
+          stage.classList.add('is-empty', 'is-flash');
+          setTimeout(function () { stage.classList.remove('is-flash'); }, 480);
+        }
+
+        if (coreHit) {
+          coreHit.addEventListener('click', function () {
+            var now = performance.now();
+            if (mode === 'dance') startAbsorb(now);
+            else if (mode === 'empty') startRelease(now);
+          });
+        }
 
         var last = null;
         function tick(now) {
@@ -366,6 +534,90 @@
           var H = stage.clientHeight - BAR_H;
           var pc = personCircle();
           var t = now / 1000;
+
+          /* --- 吸収中 --- */
+          if (mode === 'absorbing') {
+            var ccA = coreCenter();
+            var elapsedA = now - modeStart;
+            var allIn = true;
+            allWords().forEach(function (it) {
+              if (it.absorbed) return;
+              if (elapsedA < it.delay) { allIn = false; return; }
+              allIn = false;
+              it.vel += (reduced ? 0.22 : 0.34) * dt;
+              var cx = it.x + it.w / 2, cy = it.y + it.h / 2;
+              var dx = ccA.cx - cx, dy = ccA.cy - cy;
+              var dist = Math.sqrt(dx * dx + dy * dy);
+              if (dist < 13 || it.vel > dist) {
+                it.absorbed = true;
+                it.el.classList.add('is-absorbed');
+                it.el.style.opacity = '0';
+                return;
+              }
+              var nx = dx / dist, ny = dy / dist;
+              /* わずかな渦：接線方向を混ぜて吸い込まれ感を出す */
+              var swirl = reduced ? 0 : Math.min(0.55, 42 / Math.max(42, dist));
+              var mx = nx + (-ny) * swirl, my = ny + (nx) * swirl;
+              var ml = Math.sqrt(mx * mx + my * my) || 1;
+              it.x += (mx / ml) * it.vel * dt;
+              it.y += (my / ml) * it.vel * dt;
+              it.rot += it.spin * dt;
+              var ratio = Math.max(0, Math.min(1, dist / it.startDist));
+              var sc = Math.pow(ratio, 0.62);
+              if (sc < 0.02) sc = 0.02;
+              var op = ratio < 0.22 ? (ratio / 0.22) : 1;
+              it.el.style.opacity = String(op);
+              it.el.style.transform =
+                'translate3d(' + it.x + 'px,' + it.y + 'px,0) rotate(' + it.rot + 'deg) scale(' + sc + ')';
+            });
+            /* 全て吸い込まれたか判定 */
+            var still = false;
+            allWords().forEach(function (it) { if (!it.absorbed) still = true; });
+            if (!still) enterEmpty(now);
+            requestAnimationFrame(tick);
+            return;
+          }
+
+          /* --- 空の状態：分類は開かず、少し置いて舞へ戻る --- */
+          if (mode === 'empty') {
+            if (now - modeStart >= EMPTY_HOLD) startRelease(now);
+            requestAnimationFrame(tick);
+            return;
+          }
+
+          /* --- 放出中：玉から元の場へ --- */
+          if (mode === 'releasing') {
+            var elapsedR = now - modeStart;
+            var allDone = true;
+            allWords().forEach(function (it) {
+              if (it.done) return;
+              if (elapsedR < it.delay) { allDone = false; return; }
+              var p = (elapsedR - it.delay) / RELEASE_DUR;
+              if (p >= 1) {
+                p = 1; it.done = true;
+                it.x = it.targetX; it.y = it.targetY;
+                it.el.style.opacity = '1';
+                if (it.kind === 'floater') {
+                  it.el.style.transform = 'translate3d(' + it.x + 'px,' + it.y + 'px,0) scale(1)';
+                }
+              } else {
+                allDone = false;
+                var e = easeOutCubic(p);
+                var ccR = coreCenter();
+                var sx = ccR.cx - it.w / 2, sy = ccR.cy - it.h / 2;
+                it.x = sx + (it.targetX - sx) * e;
+                it.y = sy + (it.targetY - sy) * e;
+                var scR = Math.max(0.02, e);
+                var rotR = it.rot * (1 - e);
+                it.el.style.opacity = String(Math.min(1, p * 1.6));
+                it.el.style.transform =
+                  'translate3d(' + it.x + 'px,' + it.y + 'px,0) rotate(' + rotR + 'deg) scale(' + scR + ')';
+              }
+            });
+            if (allDone) finishRelease();
+            requestAnimationFrame(tick);
+            return;
+          }
 
           items.forEach(function (it) {
             it.x += it.vx * dt;
