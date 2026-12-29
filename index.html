@@ -1168,9 +1168,87 @@
   }
   footer .f-tag{font-size:clamp(19px,3vw,25px);font-weight:700;margin:0 0 8px}
   footer .f-sub{font-family:"Courier New",monospace;font-weight:700;font-size:13px;color:var(--muted);margin:0 0 48px}
-  /* closing sign: the same 88x31 banner, blown up x8 with its dots showing */
+  /* closing sign: the same 88x31 banner, blown up x8 with its dots showing.
+     it is a button: tapping it opens the Wikipedia-style article search */
   .f-big{line-height:0}
   .f-big img{display:block;width:min(704px,100%);height:auto;image-rendering:pixelated}
+  .f-big-btn{
+    display:block;padding:0;margin:0;border:none;background:none;cursor:pointer;line-height:0;
+    max-width:100%;
+  }
+  .f-big-btn:active{transform:translate(1px,1px)}
+  .f-big-btn:focus-visible{outline:2px dotted var(--ink);outline-offset:4px}
+
+  /* ---------- Wikipedia-style article search (opened from the footer sign) ----------
+     white ground regardless of theme, like the guidebooks */
+  .wiki-overlay{
+    position:fixed;inset:0;z-index:200;overflow-y:auto;
+    background:#ffffff;color:#202122;
+    font-family:"Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  .wiki-overlay[hidden]{display:none}
+  .wiki-top{
+    border-bottom:1px solid #a7d7f9;background:#f8f9fa;
+    padding:10px 16px;display:flex;align-items:center;gap:10px;
+  }
+  .wiki-back{
+    font-family:inherit;font-size:14px;font-weight:700;color:#202122;cursor:pointer;
+    background:#ffffff;border:1px solid #a2a9b1;border-radius:2px;
+    padding:8px 14px;min-height:40px;
+  }
+  .wiki-back:active{background:#eaecf0}
+  .wiki-top .sp{flex:1}
+  .wiki-close{
+    width:40px;height:40px;min-height:40px;display:grid;place-items:center;cursor:pointer;
+    background:#ffffff;border:1px solid #a2a9b1;border-radius:2px;color:#202122;
+    font-size:20px;line-height:1;padding:0;
+  }
+  .wiki-close:active{background:#eaecf0}
+  .wiki-main{max-width:820px;margin:0 auto;padding:34px 20px 60px}
+  .wiki-brand{text-align:center;margin:6px 0 26px}
+  .wiki-globe{
+    width:74px;height:74px;margin:0 auto 8px;border:2px solid #202122;border-radius:50%;
+    display:grid;place-items:center;position:relative;overflow:hidden;
+    font-family:"Hiragino Mincho ProN","Yu Mincho",serif;font-size:40px;line-height:1;
+  }
+  .wiki-globe::before,.wiki-globe::after{
+    content:"";position:absolute;left:0;right:0;border-top:2px solid #202122;opacity:.55;
+  }
+  .wiki-globe::before{top:24px}
+  .wiki-globe::after{top:47px}
+  .wiki-wordmark{
+    font-family:"Hiragino Mincho ProN","Yu Mincho",serif;
+    font-size:clamp(34px,7vw,46px);letter-spacing:.14em;margin:0;line-height:1.15;
+  }
+  .wiki-tagline{font-size:13.5px;color:#54595d;margin:4px 0 0;letter-spacing:.28em}
+  .wiki-form{display:flex;gap:0;max-width:620px;margin:0 auto}
+  .wiki-form input{
+    flex:1;min-width:0;min-height:48px;padding:10px 14px;font-size:16px;font-family:inherit;
+    background:#ffffff;color:#202122;border:1px solid #a2a9b1;border-radius:2px 0 0 2px;outline:none;
+  }
+  .wiki-form input:focus{border-color:#3366cc;box-shadow:inset 0 0 0 1px #3366cc}
+  .wiki-form button{
+    min-height:48px;padding:10px 26px;font-size:15px;font-weight:700;font-family:inherit;cursor:pointer;
+    background:#3366cc;color:#ffffff;border:1px solid #3366cc;border-radius:0 2px 2px 0;white-space:nowrap;
+  }
+  .wiki-form button:active{background:#2a4b8d}
+  .wiki-results{max-width:620px;margin:30px auto 0}
+  .wiki-hint{font-size:14px;color:#54595d;text-align:center;margin:0}
+  .wiki-count{font-size:13px;color:#54595d;border-bottom:1px solid #eaecf0;padding-bottom:8px;margin:0 0 4px}
+  .wiki-hit{padding:16px 2px;border-bottom:1px solid #eaecf0}
+  .wiki-hit a{
+    font-family:"Hiragino Mincho ProN","Yu Mincho",serif;
+    font-size:21px;color:#0645ad;text-decoration:none;line-height:1.35;
+  }
+  .wiki-hit a:hover{text-decoration:underline}
+  .wiki-hit .wiki-url{font-size:12.5px;color:#14866d;margin:3px 0 0;word-break:break-all}
+  .wiki-hit .wiki-snip{font-size:14px;color:#202122;margin:5px 0 0;line-height:1.7}
+  .wiki-none{
+    background:#f8f9fa;border:1px solid #eaecf0;border-radius:2px;
+    padding:22px 20px;font-size:15px;line-height:1.8;text-align:center;
+  }
+  .wiki-none b{font-size:17px}
   .f-bottom{
     display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between;
     border-top:2px groove var(--chrome-light);margin-top:30px;padding:18px 0 28px;
@@ -3702,13 +3780,37 @@
   <div class="wrap">
     <p class="f-tag">探しているものは、まだ存在しないかもしれません。</p>
     <p class="f-sub">That's exactly why we're looking for it. — speculative404</p>
-    <div class="f-big"><img class="banner-img" src="data:image/png;base64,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" width="704" height="248" alt="speculative404のバナー" /></div>
+    <div class="f-big"><button class="f-big-btn" type="button" id="wikiOpen" aria-haspopup="dialog" aria-label="Wikipedia風ページを検索"><img class="banner-img" src="data:image/png;base64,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" width="704" height="248" alt="speculative404のバナー" /></button></div>
     <div class="f-bottom">
       <span>© 2026 speculative404 — ERROR IS A BEGINNING</span>
       <span>ALL RIGHTS RESERVED. SOME PAGES MISSING.</span>
     </div>
   </div>
 </footer>
+
+<!-- Wikipedia風ページ検索: フッターの大バナーをタップすると開く。
+     表示できるのは作ったWikipedia風ページだけ（記事リストは下のスクリプトの配列） -->
+<div class="wiki-overlay" id="wikiOverlay" role="dialog" aria-modal="true" aria-labelledby="wikiTitle" hidden>
+  <div class="wiki-top">
+    <button class="wiki-back" type="button" id="wikiBack">← 戻る</button>
+    <span class="sp"></span>
+    <button class="wiki-close" type="button" id="wikiClose" aria-label="閉じる">×</button>
+  </div>
+  <div class="wiki-main">
+    <div class="wiki-brand">
+      <div class="wiki-globe" aria-hidden="true">W</div>
+      <p class="wiki-wordmark" id="wikiTitle">Wikipedia</p>
+      <p class="wiki-tagline">フリー百科事典</p>
+    </div>
+    <form class="wiki-form" id="wikiForm" role="search">
+      <input type="search" id="wikiInput" placeholder="記事を検索（例: 404）" aria-label="記事を検索" autocomplete="off" />
+      <button type="submit">検索</button>
+    </form>
+    <div class="wiki-results" id="wikiResults" aria-live="polite">
+      <p class="wiki-hint">探している記事の名前を入力してください。</p>
+    </div>
+  </div>
+</div>
 
 <!-- 探しもの案内: first-visit guide window (minimizes to a taskbar button) -->
 <div class="guide-pop" id="guidePop" role="dialog" aria-labelledby="guideTitle" tabindex="-1" hidden>
@@ -13317,6 +13419,85 @@ statusSearching:"搜索中…",
           });
         });
       })();
+</script>
+<script>
+/* ===== Wikipedia-style article search, opened from the footer sign =====
+   Only articles that actually exist as Wikipedia-style pages are listed
+   here. Add future pages to WIKI_ARTICLES and they become searchable. */
+(function(){
+  var WIKI_ARTICLES = [
+    {
+      title: "404 (作品)",
+      url: "https://dystopiachan.github.io/#/wikipedia",
+      snippet: "MYARTWORKSの作品「404」についてのページ。",
+      keys: ["404", "404(作品)", "404作品", "よんまるよん"]
+    }
+  ];
+  var overlay = document.getElementById('wikiOverlay');
+  var openBtn = document.getElementById('wikiOpen');
+  var form = document.getElementById('wikiForm');
+  var input = document.getElementById('wikiInput');
+  var results = document.getElementById('wikiResults');
+  if (!overlay || !openBtn || !form || !input || !results) return;
+
+  function norm(s){
+    return String(s == null ? '' : s)
+      .replace(/[Ａ-Ｚａ-ｚ０-９]/g, function(c){ return String.fromCharCode(c.charCodeAt(0) - 0xFEE0); })
+      .replace(/（/g, '(').replace(/）/g, ')')
+      .replace(/[\u30A1-\u30F6]/g, function(c){ return String.fromCharCode(c.charCodeAt(0) - 0x60); })
+      .replace(/[\s　]/g, '')
+      .toLowerCase();
+  }
+  function esc(s){
+    return String(s).replace(/[&<>"']/g, function(c){
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+    });
+  }
+  function search(q){
+    var nq = norm(q);
+    if (!nq) {
+      results.innerHTML = '<p class="wiki-hint">探している記事の名前を入力してください。</p>';
+      return;
+    }
+    var hits = WIKI_ARTICLES.filter(function(a){
+      if (norm(a.title) === nq) return true;
+      return (a.keys || []).some(function(k){ return norm(k) === nq; });
+    });
+    if (!hits.length) {
+      results.innerHTML = '<div class="wiki-none"><b>見つかりませんでした</b><br />「' +
+        esc(q) + '」という記事は、まだ存在しません。</div>';
+      return;
+    }
+    var html = '<p class="wiki-count">' + hits.length + ' 件の記事が見つかりました</p>';
+    hits.forEach(function(a){
+      html += '<div class="wiki-hit"><a href="' + esc(a.url) + '">' + esc(a.title) +
+        '</a><p class="wiki-url">' + esc(a.url) + '</p><p class="wiki-snip">' +
+        esc(a.snippet) + '</p></div>';
+    });
+    results.innerHTML = html;
+  }
+  function openWiki(){
+    overlay.hidden = false;
+    document.body.style.overflow = 'hidden';
+    overlay.scrollTop = 0;
+    setTimeout(function(){ input.focus(); }, 30);
+  }
+  function closeWiki(){
+    overlay.hidden = true;
+    document.body.style.overflow = '';
+    openBtn.focus();
+  }
+  openBtn.addEventListener('click', openWiki);
+  document.getElementById('wikiClose').addEventListener('click', closeWiki);
+  document.getElementById('wikiBack').addEventListener('click', closeWiki);
+  document.addEventListener('keydown', function(e){
+    if (!overlay.hidden && (e.key === 'Escape' || e.key === 'Esc')) closeWiki();
+  });
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    search(input.value);
+  });
+})();
 </script>
 </body>
 </html>
