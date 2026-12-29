@@ -205,20 +205,39 @@
         gap: 2px 4px;
         font-size: 14px;
       }
-      .langs span {
+      .langs button {
         display: inline-flex;
         align-items: center;
         min-height: 36px;
         padding: 4px 9px;
+        border: 0;
+        margin: 0;
+        background: transparent;
+        font: inherit;
+        cursor: pointer;
         border-radius: 999px;
         color: #8a8496;
         white-space: nowrap;
+        -webkit-tap-highlight-color: transparent;
       }
-      .langs span.active {
+      .langs button.active {
         color: #ffffff;
         background: linear-gradient(120deg, #ff1493, #0abab5);
         font-weight: bold;
       }
+      .langs button:focus-visible {
+        outline: 2px solid #0abab5;
+        outline-offset: 1px;
+      }
+      /* 英語の漂う語は長いので、文字サイズを落として収める */
+      .sky[data-lang="en"] .floater.size-l,
+      .sky[data-lang="genz"] .floater.size-l { font-size: clamp(21px, 5.4vw, 36px); letter-spacing: 0.03em; }
+      .sky[data-lang="en"] .floater.size-m,
+      .sky[data-lang="genz"] .floater.size-m { font-size: clamp(17px, 4.4vw, 28px); letter-spacing: 0.03em; }
+      .sky[data-lang="en"] .floater.size-s,
+      .sky[data-lang="genz"] .floater.size-s { font-size: clamp(13px, 3.4vw, 20px); letter-spacing: 0.03em; }
+      .sky[data-lang="en"] .nande,
+      .sky[data-lang="genz"] .nande { letter-spacing: 0.04em; }
 
       /* ---------- 玉のタップ領域と吸収中の光 ---------- */
       .core-hit {
@@ -304,13 +323,13 @@
     </div>
 
     <nav class="bar">
-      <a class="back" href="https://speculative404.github.io/" aria-label="戻る">←</a>
-      <div class="langs" aria-hidden="true">
-        <span class="active">日本語</span>
-        <span>English</span>
-        <span>中文</span>
-        <span>Z</span>
-        <span>GENZ</span>
+      <a class="back" id="backLink" href="https://speculative404.github.io/" aria-label="戻る">←</a>
+      <div class="langs" id="langBar" role="tablist" aria-label="言語を選ぶ">
+        <button type="button" class="active" data-lang="ja" role="tab" aria-selected="true">日本語</button>
+        <button type="button" data-lang="en" role="tab" aria-selected="false">English</button>
+        <button type="button" data-lang="zh" role="tab" aria-selected="false">中文</button>
+        <button type="button" data-lang="z" role="tab" aria-selected="false">Z</button>
+        <button type="button" data-lang="genz" role="tab" aria-selected="false">GENZ</button>
       </div>
     </nav>
 
@@ -324,6 +343,18 @@
 
         var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         var SPEED = reduced ? 0.25 : 1;
+
+        /* ----- 5表示の文言（元ページ unfiled-voices の人格に倣う） -----
+           Zは日本語の若者言葉の温度で、語そのものは日本語のまま。
+           GENZは英語Gen Zスラングの別人格で、直訳にしない。 */
+        var I18N = {
+          ja:   { html: 'ja',    existence: '存在',      absence: '不在',    nande: 'なんで',   back: '戻る',               core: '光を触る',        langBar: '言語を選ぶ' },
+          en:   { html: 'en',    existence: 'EXISTENCE', absence: 'ABSENCE', nande: 'why',      back: 'Back',               core: 'Touch the light', langBar: 'Choose a language' },
+          zh:   { html: 'zh-CN', existence: '存在',      absence: '不在',    nande: '为什么',   back: '返回',               core: '触碰光',          langBar: '选择语言' },
+          z:    { html: 'ja',    existence: '存在',      absence: '不在',    nande: 'なんで',   back: '戻る',               core: '光、触ってみる',  langBar: '表示を選ぶ' },
+          genz: { html: 'en',    existence: 'existence', absence: 'absence', nande: 'why tho',  back: 'Back',               core: 'touch the light', langBar: 'Pick a rendering' }
+        };
+        var currentLang = 'ja';
 
         /* ----- 吸収の状態 ----- */
         var mode = 'dance'; // dance | absorbing | empty | releasing
@@ -358,12 +389,12 @@
 
         /* ----- 漂う「存在」「不在」 ----- */
         var defs = [
-          { text: '存在', cls: 'existence', size: 'size-l' },
-          { text: '存在', cls: 'existence', size: 'size-m' },
-          { text: '存在', cls: 'existence', size: 'size-s' },
-          { text: '不在', cls: 'absence',   size: 'size-l' },
-          { text: '不在', cls: 'absence',   size: 'size-m' },
-          { text: '不在', cls: 'absence',   size: 'size-s' }
+          { word: 'existence', cls: 'existence', size: 'size-l' },
+          { word: 'existence', cls: 'existence', size: 'size-m' },
+          { word: 'existence', cls: 'existence', size: 'size-s' },
+          { word: 'absence',   cls: 'absence',   size: 'size-l' },
+          { word: 'absence',   cls: 'absence',   size: 'size-m' },
+          { word: 'absence',   cls: 'absence',   size: 'size-s' }
         ];
         var starts = [
           [0.10, 0.16], [0.62, 0.10], [0.30, 0.66],
@@ -372,12 +403,12 @@
         var items = defs.map(function (d, i) {
           var el = document.createElement('div');
           el.className = 'floater ' + d.cls + ' ' + d.size;
-          el.textContent = d.text;
+          el.textContent = I18N[currentLang][d.word];
           stage.appendChild(el);
           var angle = (i * 1.13) + 0.6;
           var speed = (0.28 + (i % 3) * 0.09) * SPEED;
           return {
-            el: el, kind: 'floater', idx: i,
+            el: el, kind: 'floater', word: d.word, idx: i,
             x: 0, y: 0,
             vx: Math.cos(angle) * speed,
             vy: Math.sin(angle) * speed,
@@ -416,6 +447,55 @@
         }
         measure();
         placeInitial();
+
+        /* ----- 言語切り替え：漂う語とバーの表示を実際に切り替える -----
+           吸収の最中・空の状態・放出中でも呼べるよう、文言と寸法だけを
+           差し替え、位置と状態機械には触らない（目標位置は範囲内に丸める）。 */
+        var langBar = document.getElementById('langBar');
+        var backLink = document.getElementById('backLink');
+        var langBtns = langBar ? Array.prototype.slice.call(langBar.querySelectorAll('button[data-lang]')) : [];
+        function clampToStage(it) {
+          var W = stage.clientWidth, H = stage.clientHeight - BAR_H;
+          it.x = Math.max(0, Math.min(it.x, Math.max(0, W - it.w)));
+          it.y = Math.max(0, Math.min(it.y, Math.max(0, H - it.h)));
+          it.targetX = Math.max(0, Math.min(it.targetX, Math.max(0, W - it.w)));
+          it.targetY = Math.max(0, Math.min(it.targetY, Math.max(0, H - it.h)));
+          it.homeX = it.x; it.homeY = it.y;
+        }
+        function setLang(code) {
+          if (!I18N[code] || code === currentLang) {
+            /* 初期表示の同期（同じ言語でもボタンの状態だけは揃える） */
+            if (I18N[code]) {
+              langBtns.forEach(function (b) {
+                var on = b.getAttribute('data-lang') === code;
+                b.classList.toggle('active', on);
+                b.setAttribute('aria-selected', on ? 'true' : 'false');
+              });
+            }
+            return;
+          }
+          currentLang = code;
+          var t = I18N[code];
+          document.documentElement.lang = t.html;
+          stage.setAttribute('data-lang', code);
+          items.forEach(function (it) { it.el.textContent = t[it.word]; });
+          nandeItems.forEach(function (it) { it.el.textContent = t.nande; });
+          if (backLink) backLink.setAttribute('aria-label', t.back);
+          if (coreHit) coreHit.setAttribute('aria-label', t.core);
+          if (langBar) langBar.setAttribute('aria-label', t.langBar);
+          langBtns.forEach(function (b) {
+            var on = b.getAttribute('data-lang') === code;
+            b.classList.toggle('active', on);
+            b.setAttribute('aria-selected', on ? 'true' : 'false');
+          });
+          /* 語の幅が変わるので測り直し、画面外にはみ出さないよう丸める */
+          measure();
+          allWords().forEach(clampToStage);
+        }
+        langBtns.forEach(function (b) {
+          b.addEventListener('click', function () { setLang(b.getAttribute('data-lang')); });
+        });
+        stage.setAttribute('data-lang', currentLang);
 
         function personCircle() {
           var r = person.getBoundingClientRect();
@@ -678,7 +758,10 @@
 
         /* フォント読み込み後に幅を測り直す */
         if (document.fonts && document.fonts.ready) {
-          document.fonts.ready.then(function () { measure(); });
+          document.fonts.ready.then(function () {
+            measure();
+            if (mode === 'dance') allWords().forEach(clampToStage);
+          });
         }
       })();
     </script>
