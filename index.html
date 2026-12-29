@@ -2200,26 +2200,32 @@
 #ura .subs, #ura .ch__chev{ transition:none; }
 #ura .gate{ transition-duration:.01s; }
 }
-#ura.reader-open{ overflow:hidden; }
+/* リーダーは固定オーバーレイ＋内側スクロールではなく、裏の通常フローに
+   置く。スクロールは裏全体で1つだけ。開いている間は目録側を隠し、
+   バーだけを上部に残す（バーは最小の高さ）。 */
+#ura.reader-open .gate, #ura.reader-open .coins, #ura.reader-open .fall,
+#ura.reader-open main, #ura.reader-open .deep, #ura.reader-open .ura-torii-wrap,
+#ura.reader-open .norito, #ura.reader-open .ura-end,
+#ura.reader-open .ura-back{ display:none; }
 #ura .reader{
-        position:fixed; inset:0; z-index:80;
-        background:#fdfdfa;
-        overflow-y:auto; overscroll-behavior:contain;
-        -webkit-overflow-scrolling:touch;
+        position:relative; z-index:50;
+        background:#fdfdfa; color:#16161a;
+        overflow:visible;
+        min-height:100%;
       }
 #ura .reader[hidden]{ display:none; }
 #ura .reader__bar{
         position:sticky; top:0; z-index:6;
-        display:flex; align-items:center; gap:14px;
-        padding:10px 16px;
-        padding-top:max(10px, env(safe-area-inset-top, 0px));
+        display:flex; align-items:center; gap:12px;
+        padding:6px 12px;
+        padding-top:max(6px, env(safe-area-inset-top, 0px));
         background:rgba(255,255,255,.97);
         border-bottom:2px solid #16161a;
         box-shadow:0 4px 14px rgba(22,22,26,.08);
       }
 #ura .reader__back{
         appearance:none; flex:none;
-        min-height:44px; padding:8px 16px;
+        min-height:40px; padding:6px 14px;
         border:2px solid #16161a; border-radius:0;
         background:#fff; color:#16161a;
         font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
@@ -2233,6 +2239,29 @@
         font-size:14px; font-weight:700; letter-spacing:.05em; color:#16161a;
         white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
       }
+/* 表サイト側の全域要素スタイル（header / h1 / section / table / footer）が
+   本編に漏れるのを止める。漏れると header.report が sticky＋銀色になって
+   冒頭が上に貼り付き、h1 が白＋紺シャドウで二重になり、表にベベルと
+   銀色が付く。本編は各冊の体裁（白紙）が正。 */
+#ura .reader section{ padding:0; }
+#ura .reader .book header.report{ position:static; background:transparent; box-shadow:none; z-index:auto; }
+#ura .reader .book footer{ background:transparent; box-shadow:none; }
+#ura .reader .book h1{ color:var(--ink); text-shadow:none; word-break:normal; }
+#ura .reader .book h2{ text-shadow:none; }
+#ura .reader .book table{ background:transparent; box-shadow:none; max-width:100%; }
+#ura .reader .book th{ background:transparent; font-family:inherit; letter-spacing:normal; width:auto; }
+#ura .reader .book td{ font-weight:400; overflow-wrap:anywhere; }
+#ura .reader .book a{ overflow-wrap:anywhere; }
+#ura .reader .book img, #ura .reader .book svg, #ura .reader .book figure{ max-width:100%; }
+#ura .reader .book{ overflow-x:clip; }
+/* 表と長いURLを画面幅の中に収める：メタ表は固定レイアウト＋折り返し、
+   データ表はラッパー内の横スクロールに閉じ込める */
+#ura .reader .book .meta-table{ table-layout:fixed; }
+#ura .reader .book .meta-table th{ overflow-wrap:anywhere; }
+#ura .reader .book .table-wrap{ overflow-x:auto; max-width:100%; }
+@media (max-width:560px){
+#ura .reader .book .sheet .meta-table th{ white-space:normal; width:6.5em; }
+}
 #ura .book[hidden]{ display:none; }
 #ura .book-end{
         padding:10px 20px calc(52px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
@@ -13288,12 +13317,14 @@ statusSearching:"搜索中…",
         if (!reader || !readerBack) return;
         var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         var lastFocus = null;
+        var savedUraScroll = 0;
+        var uraScroller = document.getElementById('ura');
 
-        function barH(){ var b = reader.querySelector('.reader__bar'); return b ? b.offsetHeight : 56; }
+        function barH(){ var b = reader.querySelector('.reader__bar'); return b ? b.offsetHeight : 48; }
         function scrollToEl(el){
-          if (!el) { reader.scrollTop = 0; return; }
-          var y = el.getBoundingClientRect().top - reader.getBoundingClientRect().top + reader.scrollTop - barH() - 10;
-          reader.scrollTo({ top: Math.max(0, y), behavior: reduced ? 'auto' : 'smooth' });
+          if (!el) { uraScroller.scrollTop = 0; return; }
+          var y = el.getBoundingClientRect().top - uraScroller.getBoundingClientRect().top + uraScroller.scrollTop - barH() - 10;
+          uraScroller.scrollTo({ top: Math.max(0, y), behavior: reduced ? 'auto' : 'smooth' });
         }
         function resolveTarget(num, key){
           var m = MAP[num];
@@ -13320,9 +13351,10 @@ statusSearching:"搜索中…",
           b.hidden = false;
           if (readerTitle) readerTitle.textContent = title || '';
           lastFocus = document.activeElement;
+          savedUraScroll = uraScroller.scrollTop;
           reader.hidden = false;
-          document.getElementById('ura').classList.add('reader-open');
-          reader.scrollTop = 0;
+          uraScroller.classList.add('reader-open');
+          uraScroller.scrollTop = 0;
           var tid = resolveTarget(num, key);
           if (tid) scrollToEl(document.getElementById(tid));
           readerBack.focus({ preventScroll: true });
@@ -13330,7 +13362,8 @@ statusSearching:"搜索中…",
         function closeBook(){
           if (reader.hidden) return;
           reader.hidden = true;
-          document.getElementById('ura').classList.remove('reader-open');
+          uraScroller.classList.remove('reader-open');
+          uraScroller.scrollTop = savedUraScroll;
           if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
         }
         readerBack.addEventListener('click', closeBook);
