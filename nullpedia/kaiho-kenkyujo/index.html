@@ -1,0 +1,1125 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>解法研究所 - Nullpedia</title>
+<style>
+  :root{
+    --bg:#f6f6f6; --panel:#ffffff; --panel2:#f8f9fa; --ink:#202122; --muted:#54595d;
+    --line:#c8ccd1; --line2:#a2a9b1;
+    --link:#3366cc; --visited:#795cb2;
+    --infobox-head:#e8edf5;
+    --badge-ok:#e6f4ea; --badge-ok-ink:#1e6b34;
+    --badge-mid:#fdf3e0; --badge-mid-ink:#8a5a00;
+    --badge-no:#fbe9e7; --badge-no-ink:#9c2b1b;
+    --target:#fff3b0;
+    --bottom-padding:0px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0e1116; --panel:#161b22; --panel2:#1c232d; --ink:#e6e9ec; --muted:#9aa5b1;
+      --line:#39424e; --line2:#4d5866;
+      --link:#7aa5f8; --visited:#b39ddb;
+      --infobox-head:#232c3a;
+      --badge-ok:#173d24; --badge-ok-ink:#7fd79a;
+      --badge-mid:#3d2f0e; --badge-mid-ink:#eec25e;
+      --badge-no:#401d16; --badge-no-ink:#f0957f;
+      --target:#4a3f00;
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic UI","Yu Gothic",Meiryo,system-ui,sans-serif;
+    font-size:15.5px;line-height:1.85;
+    padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+  }
+  button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2rem}
+  a{color:var(--link);text-decoration:none}
+  a:hover{text-decoration:underline}
+  a:visited{color:var(--visited)}
+  .serif{font-family:"Hiragino Mincho ProN","Yu Mincho",YuMincho,Georgia,"Times New Roman",serif}
+  .mono{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:.88em}
+
+  .page{max-width:1060px;margin:0 auto;background:var(--panel);border-left:1px solid var(--line);border-right:1px solid var(--line);
+    padding:26px clamp(16px,4.5vw,52px) 40px;min-height:100vh}
+  @media (max-width:700px){.page{border-left:0;border-right:0}}
+
+  /* masthead (Nullpedia) */
+  .masthead{text-align:center;padding:10px 0 20px;margin-bottom:20px;border-bottom:1px solid var(--line)}
+  .masthead .logo{
+    width:92px;height:92px;margin:0 auto 10px;
+    border:2.5px solid var(--ink);border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    font-size:54px;line-height:1;
+  }
+  .masthead .brand{font-size:34px;line-height:1.3;letter-spacing:.18em;margin:0}
+  .masthead .brand-en{font-size:16px;letter-spacing:.42em;margin:0 0 8px;color:var(--ink)}
+  .masthead .tagline{font-size:14.5px;letter-spacing:.28em;margin:0;color:var(--ink)}
+  .masthead .tagline-en{font-size:12px;letter-spacing:.06em;margin:2px 0 0;color:var(--muted)}
+  @media (max-width:700px){.masthead .brand{font-size:28px}}
+
+  /* hatnote */
+  .hatnote{font-size:13px;color:var(--muted);padding-left:1.6em;text-indent:-.4em;margin:0 0 14px;line-height:1.7}
+
+  h1.title{font-size:30px;line-height:1.35;margin:0 0 4px;font-weight:400;border-bottom:1px solid var(--line2);padding-bottom:6px}
+  .subtitle{font-size:12.5px;color:var(--muted);margin:0 0 18px}
+
+  /* infobox */
+  .infobox{
+    float:right;width:302px;margin:2px 0 16px 22px;
+    border:1px solid var(--line2);background:var(--panel2);font-size:13px;line-height:1.6;
+    border-collapse:collapse;
+  }
+  .infobox caption{background:var(--infobox-head);font-weight:700;font-size:16px;padding:8px 10px;border-bottom:1px solid var(--line2);caption-side:top;text-align:center}
+  .infobox th,.infobox td{border-top:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+  .infobox th{width:86px;background:var(--panel2);font-weight:700;white-space:nowrap}
+  .infobox td{background:var(--panel)}
+  .infobox ul{margin:0;padding-left:1.2em}
+  @media (max-width:760px){
+    .infobox{float:none;width:100%;margin:0 0 18px}
+  }
+
+  p{margin:0 0 .9em}
+  sup.ref{font-size:11px;line-height:0}
+  sup.ref a{padding:2px 1px}
+
+  /* TOC */
+  .toc{
+    display:inline-block;min-width:280px;max-width:100%;
+    background:var(--panel2);border:1px solid var(--line2);
+    padding:12px 20px 12px 14px;margin:8px 0 10px;font-size:13.5px;line-height:1.55;
+  }
+  .toc .toc-title{font-weight:700;text-align:center;margin-bottom:6px;font-size:13.5px}
+  .toc ol{margin:0;padding-left:1.9em}
+  .toc li{margin:1px 0}
+  .toc a{display:inline-block;padding:3px 2px}
+  .toc ol ol{padding-left:1.5em;list-style:none}
+  @media (max-width:760px){.toc{display:block}}
+
+  h2.sec{
+    font-size:21px;font-weight:400;line-height:1.4;
+    border-bottom:1px solid var(--line2);padding-bottom:3px;
+    margin:30px 0 12px;clear:both;
+  }
+  h3.sub{font-size:16.5px;margin:20px 0 6px;line-height:1.5}
+  ul.plain,ol.plain{margin:.2em 0 1em;padding-left:1.6em}
+  ul.plain li,ol.plain li{margin:.25em 0}
+  dl.timeline{margin:.2em 0 1em}
+  dl.timeline dt{font-weight:700;margin-top:.55em}
+  dl.timeline dd{margin:0 0 0 1.2em}
+
+  /* tables */
+  .wikitable{border-collapse:collapse;width:100%;margin:10px 0 18px;font-size:13.8px;line-height:1.65;background:var(--panel)}
+  .wikitable th,.wikitable td{border:1px solid var(--line2);padding:7px 10px;text-align:left;vertical-align:top}
+  .wikitable thead th{background:var(--panel2);font-weight:700}
+  .badge{display:inline-block;border-radius:3px;padding:0 8px;font-size:12px;font-weight:700;line-height:2;white-space:nowrap}
+  .badge.ok{background:var(--badge-ok);color:var(--badge-ok-ink)}
+  .badge.mid{background:var(--badge-mid);color:var(--badge-mid-ink)}
+  .badge.no{background:var(--badge-no);color:var(--badge-no-ink)}
+  @media (max-width:680px){
+    .wikitable,.wikitable tbody,.wikitable tr,.wikitable td{display:block;width:100%}
+    .wikitable thead{display:none}
+    .wikitable tr{border:1px solid var(--line2);margin-bottom:10px}
+    .wikitable td{border:0;border-top:1px solid var(--line)}
+    .wikitable td:first-child{border-top:0}
+    .wikitable td::before{content:attr(data-label);display:block;font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.06em}
+  }
+
+  /* full paper text */
+  .paper{border:1px solid var(--line2);background:var(--panel2);padding:20px clamp(14px,3vw,34px) 10px;margin:0 0 18px}
+  .paper .paper-title{font-size:19px;text-align:center;margin:4px 0 2px;line-height:1.5}
+  .paper .paper-sub{text-align:center;color:var(--muted);font-size:13px;margin:0 0 14px}
+  .paper h3{font-size:16.5px;margin:22px 0 6px;border-bottom:1px solid var(--line);padding-bottom:2px}
+  .paper h4{font-size:15px;margin:16px 0 4px}
+  .paper ul,.paper ol{margin:.2em 0 1em;padding-left:1.6em}
+  .paper li{margin:.25em 0}
+
+  /* case entries */
+  .case{border:1px solid var(--line);background:var(--panel);padding:14px 18px 6px;margin:0 0 14px}
+  .case h3{margin:0 0 2px;font-size:16.5px}
+  .case .meta{font-size:12.8px;color:var(--muted);margin-bottom:6px}
+  .case .gist{margin:0 0 10px}
+
+  /* footnotes */
+  .refs{font-size:12.8px;line-height:1.7;color:var(--ink)}
+  .refs li{margin:.3em 0;padding:2px 4px}
+  .refs li:target{background:var(--target)}
+  .refs .back{font-weight:700}
+
+  .categories{border:1px solid var(--line2);background:var(--panel2);padding:8px 14px;font-size:13px;margin-top:34px}
+  footer.fine{margin-top:16px;font-size:12px;color:var(--muted);line-height:1.7}
+  .clear{clear:both}
+</style>
+</head>
+<body>
+<main class="page">
+
+  <header class="masthead">
+    <div class="logo serif" aria-hidden="true">∅</div>
+    <p class="brand serif">Nullpedia</p>
+    <p class="brand-en serif">ヌルペディア</p>
+  </header>
+
+  <p class="hatnote">本記事は、解法研究所の論文アーカイブおよび架空判例データベースに掲載された資料に基づいて記述された、百科事典風の記事である。</p>
+
+  <h1 class="title serif">解法研究所</h1>
+  <p class="subtitle">出典： 解法研究所 論文アーカイブ／架空判例データベース</p>
+
+  <table class="infobox" aria-label="解法研究所の基本情報">
+    <caption class="serif">解法研究所</caption>
+    <tbody>
+      <tr><th>種類</th><td>研究機関</td></tr>
+      <tr><th>設立</th><td>不明（登録記録なし）<sup class="ref"><a href="#cite-4">[4]</a></sup></td></tr>
+      <tr><th>作者</th><td>論文・判例の作者（個人名は記されていない）。作品は実話を基にすると述べている（<a href="#sakusha">作者について</a>参照）</td></tr>
+      <tr><th>機関誌</th><td>『解法研究所紀要』（第1号 - 第31号）</td></tr>
+      <tr><th>研究部門</th><td>
+        <ul>
+          <li>正常性研究部門</li>
+          <li>人類経営観測部門</li>
+          <li>人間資本観測部門</li>
+          <li>存在登録部門</li>
+          <li>生活基盤観測部門</li>
+          <li>福祉管理観測部門</li>
+          <li>意識・倫理研究部門</li>
+        </ul>
+      </td></tr>
+      <tr><th>刊行物</th><td>論文アーカイブ（収録論文64本）<br />架空判例データベース（登録判例5件）</td></tr>
+      <tr><th>研究姿勢</th><td>定義の確定を急がず、観測記録の蓄積を優先する</td></tr>
+    </tbody>
+  </table>
+
+  <p><b>解法研究所</b>（かいほうけんきゅうしょ）は、正常性、文明の契約構造、人間関係の資産化、存在の登録、生活基盤、福祉管理、意識と倫理といった領域を横断的に研究する研究機関である。機関誌『解法研究所紀要』を発行し、査読を経た論文を収録する「論文アーカイブ」と、関係裁判所の判決を収録する「架空判例データベース」を公開している。</p>
+
+  <p>同研究所の研究は、社会の中で「明示されないまま運用されているもの」――定義の存在しない「正常」、署名のない「契約」、価格のつけられない「愛」、索引に載らない「存在」――を観測対象とすることに特徴がある。第1号に掲載された正常性研究部門の論文は、「正常とは、到達すべき状態ではなく、継続される手続きである」との命題を提出した<sup class="ref" id="ref-1"><a href="#cite-1">[1]</a></sup>。また、査読で却下された論文であっても、引用が続く場合には却下の記録とあわせてアーカイブに収録するなど、結論や成否よりも記録の蓄積を優先する編集方針でも知られる<sup class="ref" id="ref-5"><a href="#cite-5">[5]</a></sup>。</p>
+
+  <p>なお、論文と判例の成立は、作者が現実に聞いた話や悪口を素材に飛躍的な論文を書き、コンビニで印刷して配布する活動にさかのぼる。執筆・配布の経緯と作者の制作姿勢については「<a href="#sakusha">作者について</a>」を参照。</p>
+
+  <nav class="toc" aria-label="目次">
+    <div class="toc-title">目次</div>
+    <ol>
+      <li><a href="#gaiyo">概要</a></li>
+      <li><a href="#meisho">名称</a></li>
+      <li><a href="#enkaku">沿革</a></li>
+      <li><a href="#soshiki">組織・部門</a></li>
+      <li><a href="#ronbun">主な論文</a>
+        <ol>
+          <li><a href="#ronbun">5.1 一覧</a></li>
+        </ol>
+      </li>
+      <li><a href="#hanrei">主な判例</a></li>
+      <li><a href="#sakusha">作者について</a>
+        <ol>
+          <li><a href="#sakusha-hajimari">7.1 執筆の始まり ― 手書きとスマホのメモ</a></li>
+          <li><a href="#sakusha-haifu">7.2 配布の方法 ― コンビニと「ボム」</a></li>
+          <li><a href="#sakusha-first-bomb">7.3 初めて置いた「ボム」 ― 庇う関係の心理構造に関する研究</a></li>
+          <li><a href="#sakusha-oyama">7.4 「お山の大将」の論文 ― 限界集落での一週間</a></li>
+          <li><a href="#sakusha-spiritual">7.5 「対話を殺すスピリチュアル」の論文 ― カルト宗教施設への偽名での参加</a></li>
+          <li><a href="#sakusha-dokusei">7.6 「毒性養育」の論文 ― SF小説の伏線回収のために</a></li>
+          <li><a href="#sakusha-sidd">7.7 「抽象崩壊／SIDD」の論文 ― 五つの現場の複合</a></li>
+          <li><a href="#sakusha-genkei">7.8 原型となった出来事 ― 離婚届の棚の言葉</a></li>
+          <li><a href="#sakusha-sozai">7.9 素材となった出来事</a></li>
+          <li><a href="#sakusha-omamori">7.10 「お守りとしてのハグ」</a></li>
+          <li><a href="#sakusha-site">7.11 サイトの構築</a></li>
+          <li><a href="#sakusha-hirogari">7.12 社会への広がりと形式の変化</a></li>
+          <li><a href="#sakusha-drama">7.13 形式の選択と「ドラマ」</a></li>
+          <li><a href="#sakusha-sakai">7.14 論文と判例の境目</a></li>
+          <li><a href="#sakusha-seishitsu">7.15 作者の性質</a></li>
+        </ol>
+      </li>
+      <li><a href="#bomb-paper">初期の論文 ― 「庇う関係の心理構造に関する研究」（全文）</a></li>
+      <li><a href="#tokushitsu">研究の特色</a></li>
+      <li><a href="#hihan">批判と論争</a></li>
+      <li><a href="#kanren">関連機関</a></li>
+      <li><a href="#shukyak">出典</a></li>
+      <li><a href="#gaibu">外部リンク</a></li>
+    </ol>
+  </nav>
+
+  <h2 class="sec serif" id="gaiyo">概要</h2>
+  <p>解法研究所の各部門は、それぞれ異なる領域を観測対象としながら、「文書には書かれていないのに、人々の行動を規定しているもの」という共通の問題意識を共有している。正常性研究部門は「許可範囲」の推測と自己縮小の過程を、人類経営観測部門は戦争・平和・破壊・再建のサイクルを「自動更新条項つき契約」として、人間資本観測部門は価格のつけられない関係を「査定不能」という記録区分から、それぞれ検討した<sup class="ref"><a href="#cite-1">[1]</a></sup><sup class="ref"><a href="#cite-2">[2]</a></sup>。</p>
+  <p>研究手法は部門によって異なる。発言の翻訳過程の差分比較（正常性研究部門）、各局面の収支様式の記録（人類経営観測部門）、査定不能記録の集成（人間資本観測部門）のような記録・観測型の手法のほか、意識・倫理研究部門では半構造化インタビューと解釈的現象学的分析（IPA）を用いた質的研究も行われている<sup class="ref"><a href="#cite-3">[3]</a></sup>。</p>
+  <p>研究所の設立年や所在地については、データベース上で確認が取れていない。存在登録部門の論文「検索結果0件の存在論」は、まさにこの「索引に載らない状態」を主題としており、同論文の著者情報自体も掲載時点において確認が取れていないことが、本文末尾に観測資料として記録されている<sup class="ref"><a href="#cite-4">[4]</a></sup>。</p>
+
+  <h2 class="sec serif" id="meisho">名称</h2>
+  <p>「解法研究所」という名称の核にあるのは、「解決」ではなく「解法」という語の選択である。仮に「解決研究所」であれば、それは問題をすべて解決する機関ということになる。しかし作者は、「全ては解決しないよ。人生はそれぞれ」と述べている（「<a href="#sakusha-drama">形式の選択と「ドラマ」</a>」参照）。同研究所が渡すのは解決そのものではなく、「解法」――解き方の一つ、読み解くための手順だけである<sup class="ref" id="ref-16"><a href="#cite-16">[16]</a></sup>。</p>
+  <p>「解」の字は、二重に効いている。第一に「解く」こと、すなわち結び目をほどくことである。形にならない叫びや、「認識」と「存在」の絡まりを、ほどける形へと変換すること――それが論文であり、判例であった（「<a href="#sakusha-omamori">お守りとしてのハグ</a>」参照）。第二に「法」の両義性である。「法」は、数学における解法のように方法や手順を指すと同時に、判例における「法」、すなわち法律をも指す。方法によって論じる論文の側と、法によって決める判例の側とを、一つの言葉で跨ぐことができるのは、この語をおいてほかにない。</p>
+  <p>さらに「研究所」という機関の形にも意味がある。もともと個人的な相談への応答や「ボム」であったものが、名前のある機関の顔を持つことで、受け手はそれを「一人の人間の説教」としてではなく、「研究所が出した解法」として受け取ることができる。作者の顔は消え、解法だけが残る。すなわち解法研究所とは――解決はしない。絡まりをほどく方法だけを研究して、置いていく場所である、と説明される<sup class="ref"><a href="#cite-16">[16]</a></sup>。</p>
+
+  <h2 class="sec serif" id="enkaku">沿革</h2>
+  <dl class="timeline">
+    <dt>開始期（年次は記録されていない）</dt>
+    <dd>作者が、悪口や現実に聞いた話を素材とする論文を、スマホのメモ画面に手書きで書き始める。印刷はコンビニで行われ、当事者たちの生活圏の店舗で印刷しては、一部をコピー機に「忘れたふり」で置いていく配布が行われた（<a href="#sakusha">作者について</a>参照）<sup class="ref"><a href="#cite-10">[10]</a></sup>。</dd>
+    <dd>初めて置かれた「ボム」は、論文「<a href="#bomb-paper">庇う関係の心理構造に関する研究</a>」だった。結婚した友人をめぐる相談をきっかけに書かれ、その夫婦の住む家の近くのコピー機に、そっと忘れたふりをして置かれた（<a href="#sakusha-first-bomb">初めて置いた「ボム」</a>参照）<sup class="ref"><a href="#cite-14">[14]</a></sup>。</dd>
+    <dd>「お山の大将」を主題とする論文については、作者がわざわざ限界集落の村まで赴き、1週間ほど過ごして村民たちと対話し続けた上で執筆した。その「お山の大将」や「虎の威を借る狐」のイメージは、アート業界やヒップホップ業界で受けたストレスの答え合わせに由来する（<a href="#sakusha-oyama">「お山の大将」の論文</a>参照）<sup class="ref"><a href="#cite-15">[15]</a></sup>。</dd>
+    <dd>「対話を殺すスピリチュアル」を主題とする論文については、作者がカルト宗教施設に偽名で参加し、その中で気に入られた老人の家まで訪れた上で、その老人の娘や孫への影響なども踏まえて執筆した（<a href="#sakusha-spiritual">「対話を殺すスピリチュアル」の論文</a>参照）<sup class="ref"><a href="#cite-17">[17]</a></sup>。</dd>
+    <dd>「毒性養育環境によるエピジェネティック変容」を主題とする論文については、作者が自作のSF小説におけるトリックの伏線を回収するために作ったものであり、論文はそのまま小説に挿入された（<a href="#sakusha-dokusei">「毒性養育」の論文</a>参照）<sup class="ref"><a href="#cite-18">[18]</a></sup>。</dd>
+    <dd>抽象崩壊とSIDDを主題とする論文については、その素材となった現場は単一の出来事ではなく、5つのセミナーや勉強会や討論会などの複合であった（<a href="#sakusha-sidd">「抽象崩壊／SIDD」の論文</a>参照）<sup class="ref"><a href="#cite-19">[19]</a></sup>。</dd>
+    <dd>論文が次第に知られ、欲しがられるようになったことを機に、サイト（論文アーカイブ）が構築される<sup class="ref"><a href="#cite-10">[10]</a></sup>。</dd>
+    <dt>2026年</dt>
+    <dd>『解法研究所紀要』第1号を発行。正常性研究部門「正常の定義に関する一考察」、人類経営観測部門「人類は契約を更新し続けている」を掲載<sup class="ref"><a href="#cite-1">[1]</a></sup>。</dd>
+    <dd>『解法研究所紀要』第2号を発行。人間資本観測部門「愛は法定通貨たり得るか」を掲載<sup class="ref"><a href="#cite-2">[2]</a></sup>。</dd>
+    <dd>『解法研究所紀要』第3号を発行。意識・倫理研究部門の論文2本を掲載<sup class="ref"><a href="#cite-3">[3]</a></sup>。</dd>
+    <dd>その後も『解法研究所紀要』の発行が続き、第4号から第31号までを発行。意識・倫理研究部門の論文を中心に収録し、論文アーカイブの収録論文は64本となった<sup class="ref"><a href="#cite-11">[11]</a></sup>。</dd>
+    <dd>生活基盤観測部門「人生の所有権に関する覚書」が査読で却下される。その後も引用が続いたため、却下の記録とあわせて論文アーカイブに収録された<sup class="ref"><a href="#cite-5">[5]</a></sup>。</dd>
+    <dt>令和404年2月14日</dt>
+    <dd>人間担保裁判所会計処理不能部、「無条件の愛 会計処理不能事件」について判決。無条件の贈与は会計処理不能であるが「帳簿の外において、確かに存在する」とした<sup class="ref" id="ref-9"><a href="#cite-9">[9]</a></sup>。</dd>
+    <dt>令和404年4月4日</dt>
+    <dd>最高存在裁判所大法廷、「自分らしさ許可範囲逸脱事件」について判決。「許可範囲は存在しないが、逸脱は成立する」とした<sup class="ref" id="ref-7"><a href="#cite-7">[7]</a></sup>。</dd>
+    <dt>令和404年9月9日</dt>
+    <dd>人類経営高等裁判所契約更新部、「契約自動更新解約拒絶事件」について判決。自動更新条項の有効性を認めつつ、運営側に更新ごとの条文全文の提示義務を確認した<sup class="ref" id="ref-8"><a href="#cite-8">[8]</a></sup>。</dd>
+    <dt>令和404年12月29日</dt>
+    <dd>最高存在裁判所大法廷、「不貞関係における感情操作と責任帰属の再構成」について判決。感情操作を行った既婚者に「感情操作責任」が成立し得るとし、責任の中心は「関係を設計した者」に帰属するとした<sup class="ref" id="ref-12"><a href="#cite-12">[12]</a></sup>。</dd>
+    <dt>令和X年</dt>
+    <dd>東京地方裁判所、「関係的言語暴力による人格破壊事件」について判決。本件の本質的違法は「存在に対する言語的侵入」にあり、被告の行為は「構造的精神破壊」として評価されるべきだとした<sup class="ref" id="ref-13"><a href="#cite-13">[13]</a></sup>。</dd>
+  </dl>
+
+  <h2 class="sec serif" id="soshiki">組織・部門</h2>
+  <p>解法研究所は、以下の7部門から構成される。各部門は独立した観測記録を蓄積し、その成果は『解法研究所紀要』および論文アーカイブに集約される。</p>
+  <table class="wikitable">
+    <thead>
+      <tr><th>部門</th><th>主な研究対象</th><th>代表的業績</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td data-label="部門"><b>正常性研究部門</b></td>
+        <td data-label="主な研究対象">正常の定義、許可範囲の推測、本音から公式言語への翻訳過程、自己縮小</td>
+        <td data-label="代表的業績">「正常の定義に関する一考察」（紀要第1号）</td>
+      </tr>
+      <tr>
+        <td data-label="部門"><b>人類経営観測部門</b></td>
+        <td data-label="主な研究対象">戦争・平和・破壊・再建のサイクル、署名なき契約の自動更新、解約手続きの不在</td>
+        <td data-label="代表的業績">「人類は契約を更新し続けている」（紀要第1号）</td>
+      </tr>
+      <tr>
+        <td data-label="部門"><b>人間資本観測部門</b></td>
+        <td data-label="主な研究対象">人間関係の資産化、人間担保、査定不能領域</td>
+        <td data-label="代表的業績">「愛は法定通貨たり得るか」（紀要第2号）</td>
+      </tr>
+      <tr>
+        <td data-label="部門"><b>存在登録部門</b></td>
+        <td data-label="主な研究対象">検索と存在証明、「未定義」と表示され続ける記録、承認数と個人の輪郭</td>
+        <td data-label="代表的業績">「検索結果0件の存在論」（査読中）</td>
+      </tr>
+      <tr>
+        <td data-label="部門"><b>生活基盤観測部門</b></td>
+        <td data-label="主な研究対象">サブスクリプション化する生活、人生の所有権、解約手続きの非対称</td>
+        <td data-label="代表的業績">「人生の所有権に関する覚書」（査読却下・アーカイブ収録）</td>
+      </tr>
+      <tr>
+        <td data-label="部門"><b>福祉管理観測部門</b></td>
+        <td data-label="主な研究対象">善意による管理、不幸の事前除去、幸福度指標と「自分の人生である」という感覚</td>
+        <td data-label="代表的業績">「善意による管理の限界」（査読中）</td>
+      </tr>
+      <tr>
+        <td data-label="部門"><b>意識・倫理研究部門</b></td>
+        <td data-label="主な研究対象">ヘミシンクによる幽体離脱、アストラルセックスの倫理、量子的愛の神学的再定義</td>
+        <td data-label="代表的業績">「アストラル次元における性愛行為は浮気か？」ほか（紀要第3号）</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2 class="sec serif" id="ronbun">主な論文</h2>
+  <p>論文アーカイブには64本の論文（P-001 - P-064）が収録されている。内訳は査読済61本、査読中2本、却下1本である。各論文の詳細ページでは、本文とあわせて査読コメントと読者からの議論（反論を含む）が公開されており、反論への応答として次号での反論論文の提出が予告されるなど、議論自体も記録の一部として扱われている。</p>
+  <table class="wikitable">
+    <thead>
+      <tr><th>ID</th><th>題名</th><th>著者部門</th><th>掲載誌</th><th>状態</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td data-label="ID" class="mono">P-001</td>
+        <td data-label="題名">正常の定義に関する一考察 ― 許可範囲内における「自分らしさ」の運用実態</td>
+        <td data-label="著者部門">正常性研究部門</td>
+        <td data-label="掲載誌">解法研究所紀要 第1号</td>
+        <td data-label="状態"><span class="badge ok">査読済</span></td>
+      </tr>
+      <tr>
+        <td data-label="ID" class="mono">P-002</td>
+        <td data-label="題名">人類は契約を更新し続けている ― 戦争・平和・破壊・再建サイクルの自動継続性について</td>
+        <td data-label="著者部門">人類経営観測部門</td>
+        <td data-label="掲載誌">解法研究所紀要 第1号</td>
+        <td data-label="状態"><span class="badge ok">査読済</span></td>
+      </tr>
+      <tr>
+        <td data-label="ID" class="mono">P-003</td>
+        <td data-label="題名">愛は法定通貨たり得るか ― 人間関係の資産化と査定不能領域の検討</td>
+        <td data-label="著者部門">人間資本観測部門</td>
+        <td data-label="掲載誌">解法研究所紀要 第2号</td>
+        <td data-label="状態"><span class="badge ok">査読済</span></td>
+      </tr>
+      <tr>
+        <td data-label="ID" class="mono">P-004</td>
+        <td data-label="題名">検索結果0件の存在論 ― 誰もあなたの存在を知らないとき、あなたは存在しているのか</td>
+        <td data-label="著者部門">存在登録部門</td>
+        <td data-label="掲載誌">掲載誌未定（査読中）</td>
+        <td data-label="状態"><span class="badge mid">査読中</span></td>
+      </tr>
+      <tr>
+        <td data-label="ID" class="mono">P-005</td>
+        <td data-label="題名">人生の所有権に関する覚書 ― サブスクリプション化する生活と自動更新される存在</td>
+        <td data-label="著者部門">生活基盤観測部門</td>
+        <td data-label="掲載誌">未掲載（査読却下）</td>
+        <td data-label="状態"><span class="badge no">却下</span></td>
+      </tr>
+      <tr>
+        <td data-label="ID" class="mono">P-006</td>
+        <td data-label="題名">善意による管理の限界 ― 生命はあまりにも貴重であるがゆえに</td>
+        <td data-label="著者部門">福祉管理観測部門</td>
+        <td data-label="掲載誌">掲載誌未定（査読中）</td>
+        <td data-label="状態"><span class="badge mid">査読中</span></td>
+      </tr>
+      <tr>
+        <td data-label="ID" class="mono">P-007</td>
+        <td data-label="題名">アストラル次元における性愛行為は浮気か？ ― ヘミシンクによる幽体離脱体験と量子的愛の神学的再定義</td>
+        <td data-label="著者部門">意識・倫理研究部門</td>
+        <td data-label="掲載誌">解法研究所紀要 第3号</td>
+        <td data-label="状態"><span class="badge ok">査読済</span></td>
+      </tr>
+      <tr>
+        <td data-label="ID" class="mono">P-008</td>
+        <td data-label="題名">ヘミシンクを用いた幽体離脱におけるアストラルセックスの学際的検討と定性的実体験分析</td>
+        <td data-label="著者部門">意識・倫理研究部門</td>
+        <td data-label="掲載誌">解法研究所紀要 第3号</td>
+        <td data-label="状態"><span class="badge ok">査読済</span></td>
+      </tr>
+      <tr>
+        <td data-label="ID" class="mono">P-009</td>
+        <td data-label="題名">明晰夢における殺人は罪か？ ― ヘミシンクによる夢意識の拡張と道徳的主体性の神学的再定義</td>
+        <td data-label="著者部門">意識・倫理研究部門</td>
+        <td data-label="掲載誌">解法研究所紀要 第4号</td>
+        <td data-label="状態"><span class="badge ok">査読済</span></td>
+      </tr>
+      <tr>
+        <td data-label="ID" class="mono">P-010</td>
+        <td data-label="題名">ヘミシンクを用いた明晰夢における夢内暴力の学際的検討と定性的実体験分析</td>
+        <td data-label="著者部門">意識・倫理研究部門</td>
+        <td data-label="掲載誌">解法研究所紀要 第4号</td>
+        <td data-label="状態"><span class="badge ok">査読済</span></td>
+      </tr>
+      <tr>
+        <td data-label="ID" class="mono">P-011</td>
+        <td data-label="題名">死者と夢で再会することは降霊術か？ ― ヘミシンク・フォーカス27におけるグリーフワークと継続的絆の神学的再定義</td>
+        <td data-label="著者部門">意識・倫理研究部門</td>
+        <td data-label="掲載誌">解法研究所紀要 第5号</td>
+        <td data-label="状態"><span class="badge ok">査読済</span></td>
+      </tr>
+      <tr>
+        <td data-label="ID" class="mono">P-012</td>
+        <td data-label="題名">ヘミシンク・フォーカス27における死者との再会の学際的検討と定性的実体験分析</td>
+        <td data-label="著者部門">意識・倫理研究部門</td>
+        <td data-label="掲載誌">解法研究所紀要 第5号</td>
+        <td data-label="状態"><span class="badge ok">査読済</span></td>
+      </tr>
+      <tr>
+        <td data-label="ID" class="mono">P-013</td>
+        <td data-label="題名">本人の許可なく誰かのために祈ることは、霊的侵襲か？ ― 遠隔祈祷・ヒーリングにおける同意なき愛と非局所的ケアの倫理</td>
+        <td data-label="著者部門">意識・倫理研究部門</td>
+        <td data-label="掲載誌">解法研究所紀要 第6号</td>
+        <td data-label="状態"><span class="badge ok">査読済</span></td>
+      </tr>
+      <tr>
+        <td data-label="ID" class="mono">P-014</td>
+        <td data-label="題名">遠隔祈祷とヒーリングにおける同意問題の学際的検討と定性的実体験分析</td>
+        <td data-label="著者部門">意識・倫理研究部門</td>
+        <td data-label="掲載誌">解法研究所紀要 第6号</td>
+        <td data-label="状態"><span class="badge ok">査読済</span></td>
+      </tr>
+      <tr>
+        <td data-label="ID" class="mono">P-015</td>
+        <td data-label="題名">デジタル故人と会話することは復活か、偶像崇拝か？ ― 生成AIによる故人ボットと魂のシミュレーションの神学</td>
+        <td data-label="著者部門">意識・倫理研究部門</td>
+        <td data-label="掲載誌">解法研究所紀要 第7号</td>
+        <td data-label="状態"><span class="badge ok">査読済</span></td>
+      </tr>
+      <tr>
+        <td data-label="ID" class="mono">P-016</td>
+        <td data-label="題名">生成AIによる故人ボットの学際的検討と定性的実体験分析</td>
+        <td data-label="著者部門">意識・倫理研究部門</td>
+        <td data-label="掲載誌">解法研究所紀要 第7号</td>
+        <td data-label="状態"><span class="badge ok">査読済</span></td>
+      </tr>
+      <tr>
+        <td data-label="ID" class="mono">P-017</td>
+        <td data-label="題名">瞑想の中で過去の自分を赦すことは、悔い改めの代わりになるか？ ― タイムライン・ヒーリング、自己赦しと他者への謝罪の非対称性</td>
+        <td data-label="著者部門">意識・倫理研究部門</td>
+        <td data-label="掲載誌">解法研究所紀要 第8号</td>
+        <td data-label="状態"><span class="badge ok">査読済</span></td>
+      </tr>
+      <tr>
+        <td data-label="ID" class="mono">P-018</td>
+        <td data-label="題名">タイムライン・ヒーリングにおける自己赦しの学際的検討と定性的実体験分析</td>
+        <td data-label="著者部門">意識・倫理研究部門</td>
+        <td data-label="掲載誌">解法研究所紀要 第8号</td>
+        <td data-label="状態"><span class="badge ok">査読済</span></td>
+      </tr>
+      <tr>
+        <td data-label="ID" class="mono">P-019</td>
+        <td data-label="題名">誰かを強く呪う想念は、暴力の未遂か？ ― SNS時代における意業（カルマ）とキャンセルカルチャーの道徳心理学</td>
+        <td data-label="著者部門">意識・倫理研究部門</td>
+        <td data-label="掲載誌">解法研究所紀要 第9号</td>
+        <td data-label="状態"><span class="badge ok">査読済</span></td>
+      </tr>
+      <tr>
+        <td data-label="ID" class="mono">P-020</td>
+        <td data-label="題名">SNS時代における集合的意業の学際的検討と定性的実体験分析</td>
+        <td data-label="著者部門">意識・倫理研究部門</td>
+        <td data-label="掲載誌">解法研究所紀要 第9号</td>
+        <td data-label="状態"><span class="badge ok">査読済</span></td>
+      </tr>
+      <tr>
+        <td data-label="ID" class="mono">P-021</td>
+        <td data-label="題名">切り抜き動画で人を裁くことは、証拠の捏造か？ ― 文脈の切断と記号化</td>
+        <td data-label="著者部門">意識・倫理研究部門</td>
+        <td data-label="掲載誌">解法研究所紀要 第10号</td>
+        <td data-label="状態"><span class="badge ok">査読済</span></td>
+      </tr>
+      <tr>
+        <td data-label="ID" class="mono">P-022</td>
+        <td data-label="題名">切り抜き動画をめぐる集合的判断の学際的検討と定性的実体験分析</td>
+        <td data-label="著者部門">意識・倫理研究部門</td>
+        <td data-label="掲載誌">解法研究所紀要 第10号</td>
+        <td data-label="状態"><span class="badge ok">査読済</span></td>
+      </tr>
+      <tr>
+        <td data-label="ID" class="mono">P-023</td>
+        <td data-label="題名">スクショ晒しは私刑か？ ― デジタル証拠と共同体の処罰感情</td>
+        <td data-label="著者部門">意識・倫理研究部門</td>
+        <td data-label="掲載誌">解法研究所紀要 第11号</td>
+        <td data-label="状態"><span class="badge ok">査読済</span></td>
+      </tr>
+      <tr>
+        <td data-label="ID" class="mono">P-024</td>
+        <td data-label="題名">スクリーンショット晒しにおける処罰感情の学際的検討と定性的実体験分析</td>
+        <td data-label="著者部門">意識・倫理研究部門</td>
+        <td data-label="掲載誌">解法研究所紀要 第11号</td>
+        <td data-label="状態"><span class="badge ok">査読済</span></td>
+      </tr>
+      <tr>
+        <td data-label="ID" class="mono">P-025</td>
+        <td data-label="題名">生成AIに悩み相談することは、祈りか？ ― 応答する壁と二人称の錯覚</td>
+        <td data-label="著者部門">意識・倫理研究部門</td>
+        <td data-label="掲載誌">解法研究所紀要 第12号</td>
+        <td data-label="状態"><span class="badge ok">査読済</span></td>
+      </tr>
+      <tr>
+        <td data-label="ID" class="mono">P-026</td>
+        <td data-label="題名">生成AIへの悩み相談の学際的検討と定性的実体験分析</td>
+        <td data-label="著者部門">意識・倫理研究部門</td>
+        <td data-label="掲載誌">解法研究所紀要 第12号</td>
+        <td data-label="状態"><span class="badge ok">査読済</span></td>
+      </tr>
+      <tr>
+        <td data-label="ID" class="mono">P-027</td>
+        <td data-label="題名">既読無視は暴力か？ ― 応答の義務と注意の倫理</td>
+        <td data-label="著者部門">意識・倫理研究部門</td>
+        <td data-label="掲載誌">解法研究所紀要 第13号</td>
+        <td data-label="状態"><span class="badge ok">査読済</span></td>
+      </tr>
+      <tr>
+        <td data-label="ID" class="mono">P-028</td>
+        <td data-label="題名">既読無視をめぐる応答と沈黙の学際的検討と定性的実体験分析</td>
+        <td data-label="著者部門">意識・倫理研究部門</td>
+        <td data-label="掲載誌">解法研究所紀要 第13号</td>
+        <td data-label="状態"><span class="badge ok">査読済</span></td>
+      </tr>
+      <tr>
+        <td data-label="ID" class="mono">P-029</td>
+        <td data-label="題名">リモートワークにおける「お疲れ様です」は儀式か？ ― 不在の共同体と定型句</td>
+        <td data-label="著者部門">意識・倫理研究部門</td>
+        <td data-label="掲載誌">解法研究所紀要 第14号</td>
+        <td data-label="状態"><span class="badge ok">査読済</span></td>
+      </tr>
+      <tr>
+        <td data-label="ID" class="mono">P-030</td>
+        <td data-label="題名">リモートワークにおける定型句儀礼の学際的検討と定性的実体験分析</td>
+        <td data-label="著者部門">意識・倫理研究部門</td>
+        <td data-label="掲載誌">解法研究所紀要 第14号</td>
+        <td data-label="状態"><span class="badge ok">査読済</span></td>
+      </tr>
+      <tr>
+        <td data-label="ID" class="mono">P-031</td>
+        <td data-label="題名">暖房をつける許可はなぜ難しいのか？ ― 自己へのケアと「もったいない」の神学</td>
+        <td data-label="著者部門">意識・倫理研究部門</td>
+        <td data-label="掲載誌">解法研究所紀要 第15号</td>
+        <td data-label="状態"><span class="badge ok">査読済</span></td>
+      </tr>
+      <tr>
+        <td data-label="ID" class="mono">P-032</td>
+        <td data-label="題名">自己へのケアと許可の学際的検討と定性的実体験分析</td>
+        <td data-label="著者部門">意識・倫理研究部門</td>
+        <td data-label="掲載誌">解法研究所紀要 第15号</td>
+        <td data-label="状態"><span class="badge ok">査読済</span></td>
+      </tr>
+      <tr>
+        <td data-label="ID" class="mono">P-033</td>
+        <td data-label="題名">「大丈夫」と言うことは、少量の嘘か？ ― 挨拶としての虚偽と配慮</td>
+        <td data-label="著者部門">意識・倫理研究部門</td>
+        <td data-label="掲載誌">解法研究所紀要 第16号</td>
+        <td data-label="状態"><span class="badge ok">査読済</span></td>
+      </tr>
+      <tr>
+        <td data-label="ID" class="mono">P-034</td>
+        <td data-label="題名">「大丈夫」という言葉をめぐる虚偽と配慮の学際的検討と定性的実体験分析</td>
+        <td data-label="著者部門">意識・倫理研究部門</td>
+        <td data-label="掲載誌">解法研究所紀要 第16号</td>
+        <td data-label="状態"><span class="badge ok">査読済</span></td>
+      </tr>
+      <tr>
+        <td data-label="ID" class="mono">P-035</td>
+        <td data-label="題名">返信の速度で愛を測ることは、計量の暴力か？</td>
+        <td data-label="著者部門">意識・倫理研究部門</td>
+        <td data-label="掲載誌">解法研究所紀要 第17号</td>
+        <td data-label="状態"><span class="badge ok">査読済</span></td>
+      </tr>
+      <tr>
+        <td data-label="ID" class="mono">P-036</td>
+        <td data-label="題名">返信速度と承認をめぐる計量の学際的検討と定性的実体験分析</td>
+        <td data-label="著者部門">意識・倫理研究部門</td>
+        <td data-label="掲載誌">解法研究所紀要 第17号</td>
+        <td data-label="状態"><span class="badge ok">査読済</span></td>
+      </tr>
+      <tr>
+        <td data-label="ID" class="mono">P-037</td>
+        <td data-label="題名">ペットは家族か？ ― 名前を呼ぶことと存在の登録</td>
+        <td data-label="著者部門">意識・倫理研究部門</td>
+        <td data-label="掲載誌">解法研究所紀要 第18号</td>
+        <td data-label="状態"><span class="badge ok">査読済</span></td>
+      </tr>
+      <tr>
+        <td data-label="ID" class="mono">P-038</td>
+        <td data-label="題名">伴侶動物との家族関係の学際的検討と定性的実体験分析</td>
+        <td data-label="著者部門">意識・倫理研究部門</td>
+        <td data-label="掲載誌">解法研究所紀要 第18号</td>
+        <td data-label="状態"><span class="badge ok">査読済</span></td>
+      </tr>
+      <tr>
+        <td data-label="ID" class="mono">P-039</td>
+        <td data-label="題名">写真に写らないことは、存在しないことか？ ― 記録と実在の非対称</td>
+        <td data-label="著者部門">意識・倫理研究部門</td>
+        <td data-label="掲載誌">解法研究所紀要 第19号</td>
+        <td data-label="状態"><span class="badge ok">査読済</span></td>
+      </tr>
+      <tr>
+        <td data-label="ID" class="mono">P-040</td>
+        <td data-label="題名">写真と実在をめぐる記録の非対称の学際的検討と定性的実体験分析</td>
+        <td data-label="著者部門">意識・倫理研究部門</td>
+        <td data-label="掲載誌">解法研究所紀要 第19号</td>
+        <td data-label="状態"><span class="badge ok">査読済</span></td>
+      </tr>
+      <tr>
+        <td data-label="ID" class="mono">P-041</td>
+        <td data-label="題名">約束を破る人は、なぜヘラヘラできるのか？ ― 謝罪の非対称性と責任の所在</td>
+        <td data-label="著者部門">意識・倫理研究部門</td>
+        <td data-label="掲載誌">解法研究所紀要 第20号</td>
+        <td data-label="状態"><span class="badge ok">査読済</span></td>
+      </tr>
+      <tr>
+        <td data-label="ID" class="mono">P-042</td>
+        <td data-label="題名">謝罪の非対称性と責任の所在の学際的検討と定性的実体験分析</td>
+        <td data-label="著者部門">意識・倫理研究部門</td>
+        <td data-label="掲載誌">解法研究所紀要 第20号</td>
+        <td data-label="状態"><span class="badge ok">査読済</span></td>
+      </tr>
+      <tr>
+        <td data-label="ID" class="mono">P-043</td>
+        <td data-label="題名">「分かった」と言われることは、なぜ空しいのか？ ― 理解の表明と理解そのもの</td>
+        <td data-label="著者部門">意識・倫理研究部門</td>
+        <td data-label="掲載誌">解法研究所紀要 第21号</td>
+        <td data-label="状態"><span class="badge ok">査読済</span></td>
+      </tr>
+      <tr>
+        <td data-label="ID" class="mono">P-044</td>
+        <td data-label="題名">理解の表明と理解そのものをめぐる学際的検討と定性的実体験分析</td>
+        <td data-label="著者部門">意識・倫理研究部門</td>
+        <td data-label="掲載誌">解法研究所紀要 第21号</td>
+        <td data-label="状態"><span class="badge ok">査読済</span></td>
+      </tr>
+      <tr>
+        <td data-label="ID" class="mono">P-045</td>
+        <td data-label="題名">褒め言葉を受け取れないことは、循環の拒絶か？ ― 受領の許可</td>
+        <td data-label="著者部門">意識・倫理研究部門</td>
+        <td data-label="掲載誌">解法研究所紀要 第22号</td>
+        <td data-label="状態"><span class="badge ok">査読済</span></td>
+      </tr>
+      <tr>
+        <td data-label="ID" class="mono">P-046</td>
+        <td data-label="題名">褒め言葉の受領と贈与の循環の学際的検討と定性的実体験分析</td>
+        <td data-label="著者部門">意識・倫理研究部門</td>
+        <td data-label="掲載誌">解法研究所紀要 第22号</td>
+        <td data-label="状態"><span class="badge ok">査読済</span></td>
+      </tr>
+      <tr>
+        <td data-label="ID" class="mono">P-047</td>
+        <td data-label="題名">優しい人は、なぜ人を支配できるのか？ ― 断れない形で与える者は、相手の自由を奪う</td>
+        <td data-label="著者部門">意識・倫理研究部門</td>
+        <td data-label="掲載誌">解法研究所紀要 第23号</td>
+        <td data-label="状態"><span class="badge ok">査読済</span></td>
+      </tr>
+      <tr>
+        <td data-label="ID" class="mono">P-048</td>
+        <td data-label="題名">優しさによる支配と贈与の非対称の学際的検討と定性的実体験分析</td>
+        <td data-label="著者部門">意識・倫理研究部門</td>
+        <td data-label="掲載誌">解法研究所紀要 第23号</td>
+        <td data-label="状態"><span class="badge ok">査読済</span></td>
+      </tr>
+      <tr>
+        <td data-label="ID" class="mono">P-049</td>
+        <td data-label="題名">「あなたのため」という言葉は、なぜ免罪符になるのか？ ― 意図の善さが結果の悪さを消すという錯覚</td>
+        <td data-label="著者部門">意識・倫理研究部門</td>
+        <td data-label="掲載誌">解法研究所紀要 第24号</td>
+        <td data-label="状態"><span class="badge ok">査読済</span></td>
+      </tr>
+      <tr>
+        <td data-label="ID" class="mono">P-050</td>
+        <td data-label="題名">「あなたのため」の免罪構造と道徳的離脱の学際的検討と定性的実体験分析</td>
+        <td data-label="著者部門">意識・倫理研究部門</td>
+        <td data-label="掲載誌">解法研究所紀要 第24号</td>
+        <td data-label="状態"><span class="badge ok">査読済</span></td>
+      </tr>
+      <tr>
+        <td data-label="ID" class="mono">P-051</td>
+        <td data-label="題名">分かってくれない、と嘆く人は何を求めているのか？ ― 理解の要求と、同意の強要の境界</td>
+        <td data-label="著者部門">意識・倫理研究部門</td>
+        <td data-label="掲載誌">解法研究所紀要 第25号</td>
+        <td data-label="状態"><span class="badge ok">査読済</span></td>
+      </tr>
+      <tr>
+        <td data-label="ID" class="mono">P-052</td>
+        <td data-label="題名">理解の要求と同意の強要の学際的検討と定性的実体験分析</td>
+        <td data-label="著者部門">意識・倫理研究部門</td>
+        <td data-label="掲載誌">解法研究所紀要 第25号</td>
+        <td data-label="状態"><span class="badge ok">査読済</span></td>
+      </tr>
+      <tr>
+        <td data-label="ID" class="mono">P-053</td>
+        <td data-label="題名">人を許すことは、なぜ上から目線になるのか？ ― 赦しの権限と、許した側の優位</td>
+        <td data-label="著者部門">意識・倫理研究部門</td>
+        <td data-label="掲載誌">解法研究所紀要 第26号</td>
+        <td data-label="状態"><span class="badge ok">査読済</span></td>
+      </tr>
+      <tr>
+        <td data-label="ID" class="mono">P-054</td>
+        <td data-label="題名">赦しの権限と許した側の優位の学際的検討と定性的実体験分析</td>
+        <td data-label="著者部門">意識・倫理研究部門</td>
+        <td data-label="掲載誌">解法研究所紀要 第26号</td>
+        <td data-label="状態"><span class="badge ok">査読済</span></td>
+      </tr>
+      <tr>
+        <td data-label="ID" class="mono">P-055</td>
+        <td data-label="題名">人はなぜ、傷つけた相手に「許してほしい」と迫るのか？ ― 赦しの強要と、被害者の二重の労働</td>
+        <td data-label="著者部門">意識・倫理研究部門</td>
+        <td data-label="掲載誌">解法研究所紀要 第27号</td>
+        <td data-label="状態"><span class="badge ok">査読済</span></td>
+      </tr>
+      <tr>
+        <td data-label="ID" class="mono">P-056</td>
+        <td data-label="題名">赦しの強要と被害者の二重の労働の学際的検討と定性的実体験分析</td>
+        <td data-label="著者部門">意識・倫理研究部門</td>
+        <td data-label="掲載誌">解法研究所紀要 第27号</td>
+        <td data-label="状態"><span class="badge ok">査読済</span></td>
+      </tr>
+      <tr>
+        <td data-label="ID" class="mono">P-057</td>
+        <td data-label="題名">「察してほしい」は、なぜ支配になるのか？ ― 言葉にしない要求と、失敗した側への罰</td>
+        <td data-label="著者部門">意識・倫理研究部門</td>
+        <td data-label="掲載誌">解法研究所紀要 第28号</td>
+        <td data-label="状態"><span class="badge ok">査読済</span></td>
+      </tr>
+      <tr>
+        <td data-label="ID" class="mono">P-058</td>
+        <td data-label="題名">言葉にしない要求と失敗への罰の学際的検討と定性的実体験分析</td>
+        <td data-label="著者部門">意識・倫理研究部門</td>
+        <td data-label="掲載誌">解法研究所紀要 第28号</td>
+        <td data-label="状態"><span class="badge ok">査読済</span></td>
+      </tr>
+      <tr>
+        <td data-label="ID" class="mono">P-059</td>
+        <td data-label="題名">善人はなぜ、悪人より始末が悪いのか？ ― 自分の善さを疑えない者の暴力</td>
+        <td data-label="著者部門">意識・倫理研究部門</td>
+        <td data-label="掲載誌">解法研究所紀要 第29号</td>
+        <td data-label="状態"><span class="badge ok">査読済</span></td>
+      </tr>
+      <tr>
+        <td data-label="ID" class="mono">P-060</td>
+        <td data-label="題名">自分の善さを疑えない者の暴力の学際的検討と定性的実体験分析</td>
+        <td data-label="著者部門">意識・倫理研究部門</td>
+        <td data-label="掲載誌">解法研究所紀要 第29号</td>
+        <td data-label="状態"><span class="badge ok">査読済</span></td>
+      </tr>
+      <tr>
+        <td data-label="ID" class="mono">P-061</td>
+        <td data-label="題名">なぜ人は、去る者を「裏切り者」と呼ぶのか？ ― 関係の所有と、退出の自由</td>
+        <td data-label="著者部門">意識・倫理研究部門</td>
+        <td data-label="掲載誌">解法研究所紀要 第30号</td>
+        <td data-label="状態"><span class="badge ok">査読済</span></td>
+      </tr>
+      <tr>
+        <td data-label="ID" class="mono">P-062</td>
+        <td data-label="題名">関係の所有と退出の自由の学際的検討と定性的実体験分析</td>
+        <td data-label="著者部門">意識・倫理研究部門</td>
+        <td data-label="掲載誌">解法研究所紀要 第30号</td>
+        <td data-label="状態"><span class="badge ok">査読済</span></td>
+      </tr>
+      <tr>
+        <td data-label="ID" class="mono">P-063</td>
+        <td data-label="題名">聞き上手は、なぜ人を孤独にするのか？ ― 聞くだけの者は、自分の何も渡さない</td>
+        <td data-label="著者部門">意識・倫理研究部門</td>
+        <td data-label="掲載誌">解法研究所紀要 第31号</td>
+        <td data-label="状態"><span class="badge ok">査読済</span></td>
+      </tr>
+      <tr>
+        <td data-label="ID" class="mono">P-064</td>
+        <td data-label="題名">聞くだけの関係と循環の欠落の学際的検討と定性的実体験分析</td>
+        <td data-label="著者部門">意識・倫理研究部門</td>
+        <td data-label="掲載誌">解法研究所紀要 第31号</td>
+        <td data-label="状態"><span class="badge ok">査読済</span></td>
+      </tr>
+    </tbody>
+  </table>
+  <p>このうち P-005「人生の所有権に関する覚書」は、「主題は重要だが、論証の範囲が広すぎる」として査読で却下された。しかし却下後も各所で引用が続き（アーカイブ上の被引用数は収録論文中最多の7件）、「却下された論文が引用され続けるのは、問い自体がまだ有効だからだ」とする引用者側の反論とあわせて、記録として収録されている<sup class="ref"><a href="#cite-5">[5]</a></sup>。また P-006「善意による管理の限界」は、不幸を事前に取り除く管理体制の内部で「自分の人生である」という感覚の指標だけが低下していく過程を記録したもので、結論を「議論の継続」にとどめた点が査読者から「この論文自体が管理側の文書にならないための適切な判断」と評されている<sup class="ref" id="ref-6"><a href="#cite-6">[6]</a></sup>。</p>
+
+  <h2 class="sec serif" id="hanrei">主な判例</h2>
+  <p>架空判例データベースには、研究所の研究領域と密接に関わる5件の判決が登録されている。各判決には反対意見・補足意見が付されており、多数意見への異議も含めて全文が公開されている。</p>
+
+  <div class="case">
+    <h3 class="serif">不貞関係における感情操作と責任帰属の再構成</h3>
+    <div class="meta">最判 令和404年12月29日 ／ 最高存在裁判所 大法廷 ／ 令和404年（オ）第405号</div>
+    <p class="gist">不貞行為における慰謝料責任の帰属を再検討した判決。既婚者が相手方の愛着・承認欲求・依存傾向を利用し、虚偽又は誤導的な関係提示を継続して依存関係を形成した場合、不倫相手に対して一律に過失を認めることは相当ではなく、その過失は感情操作の程度及び態様に応じて減少し、又は否定されるとした。また当該既婚者は、配偶者に対してのみならず、感情操作の対象とされた相手方に対しても「感情操作責任」として損害賠償責任を負うとし、責任の中心は単なる関係参加者ではなく「関係を設計した者」に帰属するとした。裁判官・自由は反対意見で、感情の誘導と通常の求愛行為との境界の曖昧さと、法が親密圏へ過剰に介入することへの懸念を示し、裁判官・愛着は補足意見で「操作されていないことが自由の条件」との命題を本判決の意義とした<sup class="ref"><a href="#cite-12">[12]</a></sup>。</p>
+  </div>
+
+  <div class="case">
+    <h3 class="serif">関係的言語暴力による人格破壊事件</h3>
+    <div class="meta">東京地判 令和X年 ／ 東京地方裁判所 ／ 令和X年（ワ）第XXXX号</div>
+    <p class="gist">交際初期に被告が「ポリアモリーかもしれない」「生命の次元で考えればそうなる」旨の発言を行いながら、その定義を提示せず、実行もせず、撤回もしないまま関係を継続したことにより、原告の現実認識が破壊されたとして提起された事案。裁判所は被告の損害賠償責任を認め、本件における本質的違法は金銭的損害の発生ではなく、相互に両立しない関係命題を持続的に提示し続けることで原告が依拠していた現実の前提そのものを消失させた点、すなわち「存在に対する言語的侵入」にあり、その行為は「構造的精神破壊」として評価されるべきだとした。裁判官・言語は反対意見で、発言者に定義・実行・撤回の義務を課すことへの懸念を示し、裁判官・現実は補足意見で、被告の発言を言葉の連鎖を欠いた「シニフィアンの空撃ち」と評した<sup class="ref"><a href="#cite-13">[13]</a></sup>。</p>
+  </div>
+
+  <div class="case">
+    <h3 class="serif">自分らしさ許可範囲逸脱事件</h3>
+    <div class="meta">最判 令和404年4月4日 ／ 最高存在裁判所 大法廷 ／ 令和404年（オ）第404号</div>
+    <p class="gist">社会適応管理局長の通知「自分らしく生きてください。許可された範囲内で」をめぐり、許可範囲の明示を求めた上告に対し、裁判所は「許可範囲は法令上存在しない」と認めながら、「存在しないことと逸脱の認定が成立することは矛盾しない」として上告を棄却した。裁判官・余白は反対意見で「判決の形式を借りた同調圧力」と批判し、裁判官・平均は補足意見で「範囲は存在しないのではなく、静止していない」と述べた<sup class="ref"><a href="#cite-7">[7]</a></sup>。</p>
+  </div>
+
+  <div class="case">
+    <h3 class="serif">契約自動更新解約拒絶事件</h3>
+    <div class="meta">高判 令和404年9月9日 ／ 人類経営高等裁判所 契約更新部 ／ 令和404年（ネ）第909号</div>
+    <p class="gist">文明維持契約の解約申出を「解約は受け付けておりません」と拒絶された人類側の控訴に対し、裁判所は自動更新条項の有効性を認めて控訴を棄却する一方、条文の全文が一度も提示されたことがなかった事実を重く見て、運営側に「更新の都度、条文の全文を要約版ではなく全文のまま提示する」義務を確認した。裁判官・循環は補足意見で「歴史が繰り返されるのではない。人類が、契約を、更新し続けているのである」と記した<sup class="ref"><a href="#cite-8">[8]</a></sup>。</p>
+  </div>
+
+  <div class="case">
+    <h3 class="serif">無条件の愛 会計処理不能事件</h3>
+    <div class="meta">地判 令和404年2月14日 ／ 人間担保裁判所 会計処理不能部 ／ 令和404年（ワ）第214号</div>
+    <p class="gist">見返り・期限・条件のない贈与を資産計上できなかった人間資本銀行が「会計処理のできない取引は存在しないものとして取り扱うべき」と主張したのに対し、裁判所は請求を棄却し、「帳簿は世界のすべてではない」「本件贈与は、帳簿の外において、確かに存在する」と判示した。判決理由の末尾には「LOVE IS NOT LEGAL TENDER.（愛は法定通貨ではない）」の一文が記されている<sup class="ref"><a href="#cite-9">[9]</a></sup>。</p>
+  </div>
+
+  <h2 class="sec serif" id="sakusha">作者について</h2>
+  <p>解法研究所の論文と判例には、特定の個人名は記されていない。しかし作者は自身の述懐において、これらの作品が「実話を基にしている」と述べている<sup class="ref" id="ref-10"><a href="#cite-10">[10]</a></sup>。本節は、その述懐に基づいて、執筆と配布の始まり、作品の成立背景、作者の制作姿勢と性質を、順を追って記す。</p>
+
+  <h3 class="sub" id="sakusha-hajimari">執筆の始まり ― 手書きとスマホのメモ</h3>
+  <p>始まりは、悪口や、現実に聞いたとんでもない話を素材に、それを飛躍的に未来へ伸ばした論文を書くことだった。作者はパソコンやAIを使うのが苦手だったため、当初はスマホのメモ画面に手書きで書き、本を読みまくり、資料と照らし合わせながらメモ画面で書き続けていた。ナイトクラブのテクノのイベント――テンポが一定で、思考や瞑想にちょうどいい場――でも、本を読んだりメモを書き続けたりしていたという。</p>
+  <p>印刷の手段も限られていた。「PDFに変換する」ことや「WORDという機能」が理解できなかったため、コンビニのプリントサービス「printsmash」（大量に打った文字でも、コピー＆ペーストで自動的にPDF化される）を使ってでしかプリントできなかった。その後、プリンターを友人からプレゼントされるが、接続のしかたとインクの入れ方は、未だに分からないでいる<sup class="ref"><a href="#cite-10">[10]</a></sup>。</p>
+
+  <h3 class="sub" id="sakusha-haifu">配布の方法 ― コンビニと「ボム」</h3>
+  <p>書かれた論文は、影響を受けた当事者たちが活躍し、生活している付近のコンビニでプリントアウトされた。そして一部は、原本を忘れていったふりをして、わざとコピー機に置いていかれた。作者はこの行為を、グラフィティアートの用語である「ボム」になぞらえている。</p>
+  <p>配り方も一様ではなかった。「最近、コピー機に原本を忘れたフリをして置いていくボムをしている」と言って、グラフィティアートに憧れるプレイヤーではないプロップスに喧嘩をふっかけたり、「最近、論文を書き始めたんだよね」と言って論文を配り始め、雑談のきっかけにしたりした。相談や愚痴を聞いている最中には、「それ、その感じ。わたしもムカついたから論文にしといたんだ。今からコンビニ行くから、ホットココア買ってくれたらそれプリントしてあげるよ」と言って、論文を押し付けることもあった<sup class="ref"><a href="#cite-10">[10]</a></sup>。</p>
+  <p>その「ボム」の最初の一作については、次節「<a href="#sakusha-first-bomb">初めて置いた「ボム」</a>」で述べる。論文の全文は「<a href="#bomb-paper">初期の論文 ― 庇う関係の心理構造に関する研究（全文）</a>」に収録した。</p>
+
+  <h3 class="sub" id="sakusha-first-bomb">初めて置いた「ボム」 ― 庇う関係の心理構造に関する研究</h3>
+  <p>初めて「ボム」として置かれた論文は、「<a href="#bomb-paper">庇う関係の心理構造に関する研究</a>」だった。そのきっかけは、結婚している友人をめぐる相談だった<sup class="ref" id="ref-14"><a href="#cite-14">[14]</a></sup>。</p>
+  <p>友人の夫にはアスペルガーの特性があり、友人自身は幼少期に家族からの虐待を受けていた。結婚当初、彼女は親から逃げられて救われた。しかし精神が回復するにつれ、夫との愛着の問題でカサンドラ症候群に陥っていった。</p>
+  <p>友人がカサンドラ状態で希死念慮に苛まれ、ぎりぎりのところにいたとき、作者は相談を聞いた。共感や同調をし、夫から受けた傷を代弁してあげることで、彼女は回復した。ところが回復すると、「うちの旦那のこと、そんな悪く言わないで！？」と逆に怒られた。希死念慮で自殺の一歩手前だった者が、味方になった相手を噛みついたのである。</p>
+  <p>死を免れてよかった、と思いつつ、作者はむかついた。そして今度はこちら側がカサンドラ症候群に陥った。「こんな無礼な奴、死んでしまえばいい」とまで思わされた。それを当事者に言えるわけもなく、共通の友達にその悪口や本音を言うこともできなくなった。より苦しくなった。</p>
+  <p>だから作者は、構造を理解しようと思った。本を読み漁り、一旦着地させた。その中で作られたのが、この論文だった。そして論文は、その夫婦の住む家の近くのコピー機に、そっと忘れたふりをして置いて置かれた。</p>
+  <p>論文は全8章からなる。第1章 序論、第2章 理論的枠組みと先行研究、第3章 夫を庇う症候群の構造分析、第4章 友人を庇う症候群の構造分析、第5章 夫を庇う症候群と友人を庇う症候群の比較分析、第6章 庇う症候群の相談者に生じるカサンドラ症候群の発生メカニズム、第7章 支援・介入の方法論、第8章 結論・今後の課題である。相談者である作者自身がカサンドラ症候群に陥る過程は、第6章の主題そのものになっている。全文は「<a href="#bomb-paper">初期の論文 ― 庇う関係の心理構造に関する研究（全文）</a>」に収録した<sup class="ref"><a href="#cite-14">[14]</a></sup>。</p>
+
+  <h3 class="sub" id="sakusha-oyama">「お山の大将」の論文 ― 限界集落での一週間</h3>
+  <p>「お山の大将」を主題とする論文については、作者は題材のために現地へ赴いたと述べている。わざわざ限界集落の村まで向かい、1週間ほどそこに過ごし、村民たちと対話し続けたという<sup class="ref" id="ref-15"><a href="#cite-15">[15]</a></sup>。</p>
+  <p>一方で、その論文で用いられた「お山の大将」や「虎の威を借る狐」というイメージ自体は、村での対話から直接得られたものではなかった。それらは、作者がアート業界やヒップホップ業界で受けたストレスの答え合わせから生まれたものであったという。村での一週間の滞在と対話は、業界の中で受けた経験を、まったく別の場所と人々のあいだに置き直して確かめる過程でもあったと位置づけられる。</p>
+
+  <h3 class="sub" id="sakusha-spiritual">「対話を殺すスピリチュアル」の論文 ― カルト宗教施設への偽名での参加</h3>
+  <p>論文「対話を殺すスピリチュアル：自己矛盾から逃避する老年的自己愛による言語的暴力の構造」は、作者がカルト宗教施設に偽名で参加した経験をもとに書かれた作品である<sup class="ref" id="ref-17"><a href="#cite-17">[17]</a></sup>。</p>
+  <p>作者はその施設の中で一人の老人に気に入られ、その老人の家まで訪れるに至った。執筆にあたっては、施設の中で見たことだけではなく、その老人の娘や孫への影響なども踏まえられたという。自己矛盾から逃避する老年的自己愛が、対話を殺す言語的暴力としてどのように働くのか――題名の示すその構造を、施設の内部に入り、当事者の家庭にまで近づいた観察から描いた作品と位置づけられる。</p>
+
+  <h3 class="sub" id="sakusha-dokusei">「毒性養育」の論文 ― SF小説の伏線回収のために</h3>
+  <p>「毒性養育環境によるエピジェネティック変容」を主題とする論文は、誰かの実話や相談を素材として書かれたものではない。作者が自作のSF小説において、トリックの伏線を回収するために作った論文である<sup class="ref" id="ref-18"><a href="#cite-18">[18]</a></sup>。</p>
+  <p>完成した論文は、要約や引用の形ではなく、そのまま小説の本文に挿入された。研究所の論文の多くが、現実に起きた出来事や聞いた話を変換して渡す「お守りとしてのハグ」として成立しているのに対し、この論文は小説の側の仕掛け――伏線の回収――の要請から生まれ、論文の形そのものが小説の装置として使われた点に特徴がある。</p>
+
+  <h3 class="sub" id="sakusha-sidd">「抽象崩壊／SIDD」の論文 ― 五つの現場の複合</h3>
+  <p>抽象崩壊とSIDDを主題とする論文については、その素材となった「現場」は、一つの出来事や一つの場ではない。作者によれば、それは5つのセミナーや勉強会や討論会などの複合であるという<sup class="ref" id="ref-19"><a href="#cite-19">[19]</a></sup>。</p>
+  <p>すなわちこの論文は、単一の現場を記録したものではなく、複数の学びと議論の場で繰り返し現れた現象を重ね合わせ、複合として構成したものである。題材のために一つの村に滞在した「お山の大将」の論文や、一つの施設に入った「対話を殺すスピリチュアル」の論文とは異なり、こちらは複数の現場にまたがって成立した論文と位置づけられる。</p>
+
+  <h3 class="sub" id="sakusha-genkei">原型となった出来事 ― 離婚届の棚の言葉</h3>
+  <p>次々節で述べる「お守りとしてのハグ」には、その原型とされる出来事がある。作者はあるとき、市役所の待合で、離婚届の棚に、離婚届を取りに来た人に向けた短い言葉をそっと置いた。結婚生活の疲れや、女性の権利をめぐる痛みに寄り添い、「わたしもわかるよ」と友人のように隣に立つ気持ちで書かれたもので、近くのコンビニで印刷されたものだった。</p>
+  <p>それを読んだ女性が、市役所の中で声を上げて泣いた。作者は自分が書いたとは言わず、何があったかも聞かず、ポケットティッシュと持っていた飴を渡して背中をさすり、隣に座って一緒に飴を食べた。最後は無言で抱き合って別れたという。</p>
+  <p>作者はこの出来事を、自分の言葉に価値があるかもしれないと自信を持った転機だったと述べている。名乗らず、理由を聞かず、ただ隣に座り、最後に抱きしめる――抱きしめることと、言葉を形に変換して渡すことの原型が、ここにあるとされる<sup class="ref"><a href="#cite-10">[10]</a></sup>。</p>
+
+  <h3 class="sub" id="sakusha-sozai">素材となった出来事</h3>
+  <p>ここ2、3年、作者のもとではさまざまな人が保護されてきた。死ぬか死なないかのパニックを起こした人、とんでもなく重たい相談、虐待を受けた人、シェルターへ連れて行った人、騙されてホームレスになった人、家族に引き渡した人。街で出会った、包丁を持っていた人をホテルで保護し、顔を切られたこともあった。端から見れば大変な話ばかりに見えるが、作者はそのいずれもが「認識」や「存在」の問題だったと気づいたといい、「だからどれもわたしにとって大丈夫だった」と振り返っている。</p>
+  <p>ただし、それは無傷だったという意味ではない。「わたし自身生きてるから痛い」。困難は、大きく見繕えば有益でしかない――「認識」や「存在」の大切さの立体感を自分で育て続けてきたことが、作者にとっては、自ら設立した宗教のような強さだった。蓄えてきた情報量に対して、決して逃げずに向き合ってきたという自覚があり、境界については、現実の現在においてはあまり必要ではないと思って生きている（整理の時には必要だ、とも述べている）。</p>
+
+  <h3 class="sub" id="sakusha-omamori">「お守りとしてのハグ」</h3>
+  <p>論文や判例は、そうした出来事の変換である。形にならない叫びがパニックを起こしているとき、まず抱きしめ、話を聞き、説明した後で、歌や絵本の形で渡したり、論文の形で渡したり、判例の形で渡したりする。作者は、この変換して渡す行為を「お守りとしてのハグ」と呼んでいる。</p>
+  <p>なお、前述の「ボム」や離婚届の棚への設置も、この変換の延長線上にある。自分の書いたものを受け取って泣いている人を見なければ、自分が生きているという認識を持てなかった日もあったという。</p>
+
+  <h3 class="sub" id="sakusha-site">サイトの構築</h3>
+  <p>論文は少しずつ知られるようになり、欲しがられるようになった。それをその都度手渡しすることを面倒に感じた作者は、このようなサイトを構築した。そのスタンスは、「勝手に見やがれ。一人の時間で思考してから、また話そうぜ」というものである<sup class="ref"><a href="#cite-10">[10]</a></sup>。</p>
+
+  <h3 class="sub" id="sakusha-hirogari">社会への広がりと形式の変化</h3>
+  <p>次第に、論文や判例は当事者以外にシェアしても喜ばれたり納得されたりすることが大きくなり、作者は次第に社会に興味を持てるようになった。そのうち物事が数字やゲームに見えてきて、億万長者や政治家たちとよく飲みに行くようになった。そしてまた線が増え、描きたいことが増えた。しかし描きたいことが増えると、一線では描けない。連動性があるから、ゲームの形にした、と作者は述べている。</p>
+
+  <h3 class="sub" id="sakusha-drama">形式の選択と「ドラマ」</h3>
+  <p>渡す形の選び方は、相手の好みによる。あるいは逆張りとして、相手が苦手そうな形をあえて渡し、長く噛んで味わせて時間を稼ぐこともある。それ以外の基準――相手の状態、論じたいこと、決めてほしいこと、作者の怒り――については、作者は「そんなもんない」と述べる。人を救うのはドラマであり、数学にはドラマがあるし、理屈にはドラマがあるし、言葉にはドラマがある。論じたいことまで行かずとも、ドラマはある。</p>
+  <p>それは、物語に入る前の変化のようなものである。スピリチュアルに言えば、気のベクトルが変わるだけだという。向き先はどちらでもよい。現状のエネルギーベクトルが死の一歩手前なら、違うベクトルへ。作者は述懐をこう結んでいる。「全ては解決しないよ。人生はそれぞれ。魔法がある」</p>
+
+  <h3 class="sub" id="sakusha-sakai">論文と判例の境目</h3>
+  <p>では、論文になるものと判例になるものは、どこで分かれるのか。作者によれば、その境目は出来事の重さ、すなわち傷の深さにある。</p>
+  <p>論文になるのは、作者個人の悪口で済んでいる範囲のものである。素材となった友人の現実に引き直せば、小傷、小泣き程度のことにあたる。一方、判例になるのは、友人がその件で精神的に病んでいたような出来事である。大泣きにあたる重さがあり、そこに「どうしても許せない」という正義感が生まれたとき、出来事は論文ではなく判例の形を取る<sup class="ref"><a href="#cite-10">[10]</a></sup>。</p>
+  <p>つまり、論じることで足りるものは論文に、誰かが決めなければ収まらないほど傷が深いものは判例になる。変換の手続き自体はどちらも「お守りとしてのハグ」であるが、その堅さは、渡される相手が負った傷の深さに対応している。</p>
+
+  <h3 class="sub" id="sakusha-seishitsu">作者の性質</h3>
+  <p>作者は、些細な他人の不幸が非常に苦手だと述べている。一方で作者自身には昇華癖があり、不幸が来ても形を変えてすっきりしたり、気付きに変えたりして、次の遊び方を仕掛けてみることができる。ただし他人はそれらが苦手だ、とも述べている。</p>
+  <p>また作者は、損切りがとても苦手だと述べる。ただしそれは、そもそも個人個人の問題である、ともいう。さらに、孤独に慣れすぎている節もあるという<sup class="ref"><a href="#cite-10">[10]</a></sup>。</p>
+  <p>一方で、論文にも判例にもならなかったものもある。沈黙が解決し過ぎてしまったもの、音楽など言語以外の、情報量の過多なもので解決し過ぎてしまったものである。言葉への変換を経ていないため、それらは研究所の記録には残っていない。作者は、それらについては研究所以外の時間――音楽活動など――の中で、昇華や損切りをしていく考えだと述べている<sup class="ref"><a href="#cite-10">[10]</a></sup>。</p>
+
+  <h2 class="sec serif" id="bomb-paper">初期の論文 ― 「庇う関係の心理構造に関する研究」（全文）</h2>
+  <p>本節には、初めて「ボム」として置かれた論文「庇う関係の心理構造に関する研究」の全文を収録する。成立の経緯については「<a href="#sakusha-first-bomb">初めて置いた「ボム」</a>」を参照。全文は、2026年12月31日に作者から送付されたものによる<sup class="ref"><a href="#cite-14">[14]</a></sup>。</p>
+
+  <div class="paper serif">
+    <p class="paper-title">庇う関係の心理構造に関する研究</p>
+    <p class="paper-sub">― 相互連関 ―</p>
+
+    <h3>第1章　序論</h3>
+    <h4>1.1 背景と問題意識</h4>
+    <p>家庭内暴力（DV）や精神的虐待、SNSを介した対人トラブルが社会的に問題視されるなかで、加害者本人に直接的な問題があるにもかかわらず、それを「庇う」言動をとり続ける被害者や関係者の存在が注目されている。典型的には、暴力的または支配的な配偶者を「誤解されている」「本当は優しい人」と擁護し続けるケースや、問題行動を繰り返す友人を、周囲の批判からかばい、被害者を逆に非難するような行動が挙げられる。</p>
+    <p>本稿では、こうした心理的傾向をそれぞれ「夫を庇う症候群」「友人を庇う症候群」と仮称し、それらの構造的共通点を分析する。また、彼らが第三者に相談を持ちかけた際に、その第三者が庇いの構造に巻き込まれ、精神的な疲弊や無力感に陥る現象、すなわち「カサンドラ症候群」との関連性にも着目する。</p>
+    <h4>1.2 研究目的と意義</h4>
+    <p>本研究の目的は、以下の3点に集約される：</p>
+    <ol>
+      <li>「庇う症候群」の心理的構造と発生要因を解明すること</li>
+      <li>「夫」と「友人」という異なる関係性における庇いの共通点と相違点を明らかにすること</li>
+      <li>それが第三者に与える心理的影響（カサンドラ症候群）との関連を論じ、支援の方向性を示唆すること</li>
+    </ol>
+    <p>この研究を通じて、「庇い」という一見善意に見える行為の背後にある心理的・社会的問題を明示し、支援現場における認識向上と介入指針の構築に貢献する。</p>
+    <h4>1.3 本論文の構成</h4>
+    <p>本論文は以下の構成で進められる：</p>
+    <ul>
+      <li>第2章では、共依存理論、心理的防衛、カサンドラ症候群等の先行研究と理論的背景を整理する。</li>
+      <li>第3章・第4章で、それぞれ「夫を庇う症候群」「友人を庇う症候群」の構造を分析する。</li>
+      <li>第5章では両者を比較し、共通点・相違点を検討する。</li>
+      <li>第6章では、庇う関係に巻き込まれた第三者の反応としてのカサンドラ症候群の構造を分析する。</li>
+      <li>第7章では支援と介入の方向性を提示し、最後に第8章で研究の結論と今後の課題をまとめる。</li>
+    </ul>
+
+    <h3>第2章　理論的枠組みと先行研究</h3>
+    <h4>2.1 共依存理論</h4>
+    <p>共依存（codependency）とは、他者の問題行動に対して過度に巻き込まれ、その人のケアや管理に自己の存在意義を見出す心理的傾向を指す。Beattie（1987）は、共依存を「他者の人生を生きようとする人々」と定義し、特に依存症者の配偶者や家族に多く見られるとした。この構造は、庇う症候群の中核にあると考えられる。</p>
+    <h4>2.2 境界線理論と対人依存</h4>
+    <p>心理学的な境界線（バウンダリー）は、自他を区別する心理的・感情的な線である。庇う行動が慢性的に起こる背景には、この境界の曖昧化が存在することが多い（Cloud &amp; Townsend, 1992）。自己の感情や責任と他者のものとを区別できず、「あの人が苦しむなら私が代わりに」と考える傾向が強くなる。</p>
+    <p>また、対人依存（interpersonal dependency）の研究（Bornstein, 1992）では、自己評価の低さと強い承認欲求が他者への過剰な依存をもたらし、庇う行動の温床となることが指摘されている。</p>
+    <h4>2.3 心理的防衛機制</h4>
+    <p>Freud に始まる防衛機制理論によれば、自己の精神的安定を保つために現実を歪める無意識の働きがある。庇う症候群においては、特に以下の防衛機制が頻出する：</p>
+    <ul>
+      <li>否認（denial）：加害の事実や影響を認めない</li>
+      <li>合理化（rationalization）：加害行為に理由をつけて納得させる</li>
+      <li>投影（projection）：問題の原因を他者に押しつける</li>
+    </ul>
+    <p>これらの防衛が、庇うという行動を長期的に持続させる心理的背景となっている。</p>
+    <h4>2.4 カサンドラ症候群</h4>
+    <p>カサンドラ症候群は、主に自閉スペクトラム傾向のあるパートナーを持つ配偶者に見られる症状群として提唱された（Delude, 2002）。だが近年では、自己表現や感情の共有が断絶された対人関係全般において生じうる二次的な精神疲弊状態として、その概念が拡張されている。庇う人と関わる第三者（支援者、友人、家族）が、相手が「庇うことで現実を否認している」状態に長く接することで、共感疲労や無力感、情緒的孤立を感じる現象が観察される。</p>
+    <h4>2.5 類似概念との比較</h4>
+    <ul>
+      <li>ストックホルム症候群：加害者に情愛を抱く現象であり、強制的拘束下での生存戦略とされるが、庇う症候群とは発生環境が異なる。</li>
+      <li>トラウマボンド（trauma bonding）：暴力と優しさを交互に繰り返す支配関係の中で生じる絆であり、庇う行動を強化する要因となりうる。</li>
+    </ul>
+    <h3>第3章　夫を庇う症候群の構造分析</h3>
+    <h4>3.1 定義と問題の所在</h4>
+    <p>「夫を庇う症候群」（以下、本章においてはHDS：Husband Defense Syndromeと略記）は、家庭内暴力（DV）、精神的支配、モラルハラスメントなどの関係性において、加害者である夫を被害者である妻（もしくはパートナー）が外部から庇い、擁護し続ける心理的傾向を指す。本症候群に該当する人物は、被害の事実を否認したり、夫の行動に正当な理由を与えようとしたりするなど、複数の防衛機制を併用することが多い。</p>
+    <p>こうした行動は外部からは「なぜ離れないのか」「なぜ庇うのか」と理解されにくく、支援の介入を困難にする要因ともなっている。HDSは単なる忠誠心や愛着ではなく、複雑な心理的構造と社会的背景が交錯する現象である。</p>
+    <h4>3.2 心理的背景：共依存と自己同一性の喪失</h4>
+    <p>HDSの核には、共依存（codependency）のメカニズムが存在する。被害者は自己評価の低さから、「自分は愛される価値がない」「夫を支えることでしか自分の存在意義がない」といった信念を抱きやすい。これにより、加害者である夫の機嫌や行動に自分の価値を委ねる「他者中心的同一性（other-directed identity）」が形成される。</p>
+    <p>また、長期的な被虐待関係の中で、被害者は［学習性無力感（learned helplessness］を獲得することが多く、「何をしても変わらない」「むしろ黙っていたほうが楽」という心理的諦念が形成される。これは庇い行動と合致し、外部との連携を拒否しやすくする。</p>
+    <h4>3.3 防衛機制の観点からの考察</h4>
+    <p>Freud以降の精神分析学では、防衛機制は自我の安定性を保つための無意識的働きとされる。HDSでは主に以下の機制が確認される：</p>
+    <ul>
+      <li>否認（Denial）：暴力や支配の事実そのものを認めない。「夫はそんな人じゃない」と語ることで現実を退ける。</li>
+      <li>合理化（Rationalization）：「仕事がストレスだった」「自分も悪かった」など、加害者の行為に理由づけを与える。</li>
+      <li>反動形成（Reaction Formation）：怒りや恐怖といった感情を「愛情」や「感謝」へと逆転させる。</li>
+      <li>分裂（Splitting）：「暴力を振るう夫」と「優しい夫」を分けて捉え、一貫した理解を避ける。</li>
+    </ul>
+    <p>これらは、本人の精神の統合性を守る機能を果たす一方で、外部からの介入を拒絶し、加害者の保護に回る力学を生む。</p>
+    <h4>3.4 社会文化的要因</h4>
+    <p>HDSは個人の心理傾向に加え、日本社会の文化的規範とも深く関わっている。「夫婦のことに口出しするな」「内情は外に出すべきでない」といった文化的圧力、また「妻は我慢するもの」「支えるのが美徳」といった性別役割規範が、庇う行動を強化する傾向がある。</p>
+    <p>また、親族・地域共同体・宗教などのネットワークも、「我慢していれば変わる」「妻の努めだ」などの言説を通じて、被害者に沈黙と献身を求める構造を温存している。</p>
+    <h4>3.5 子どもへの影響と連鎖構造</h4>
+    <p>HDSが長期間継続した場合、最も深刻な影響を受けるのは子どもである。家庭内で「父を庇う母」を見続ける子どもは、「暴力は正当化される」「怒る人が正しい」「感情を抑えることが愛情」といった歪んだ認知を形成しやすくなる。これが成長後、自身の対人関係にも影響を与え、同様の庇う構造や加害的態度の再現につながる。</p>
+    <p>HDSは、一世代で完結しない、心理的構造の連鎖であり、介入が遅れるほど深刻な影響が多方面に及ぶ。</p>
+
+    <h3>第4章　友人を庇う症候群の構造分析</h3>
+    <h4>4.1 定義と出現状況</h4>
+    <p>「友人を庇う症候群」（以下、FDS：Friend Defense Syndrome）は、加害的・逸脱的・問題行動をとる友人に対して、明確な加害性があっても一貫して擁護・正当化しようとする心理的傾向を指す。特に思春期〜青年期において顕著に見られるが、成人後にも職場・SNS・推し活などのコミュニティ内において発現する。</p>
+    <p>この症候群の典型的特徴は、庇う対象（友人）に対する忠誠心の過剰化と、庇う自分自身にとってのアイデンティティの支えとなっている点にある。結果として、第三者（被害者や介入者）への敵意、あるいは二次加害へと転化することが少なくない。</p>
+    <h4>4.2 対人関係ダイナミクスと同一化</h4>
+    <p>FDSでは、「対等な友情」というよりも、上位／下位の力関係が暗黙的に存在することが多い。問題行動をとる友人はしばしばカリスマ性や被害者ポジションを持ち、庇う者はその人物に同一化することで自己の価値を確保する。この構造においては、「私はこの人を守れる」「私が理解者である」という役割が、庇う者にとっての自尊の拠り所となる。</p>
+    <p>このような関係性では、庇い行動そのものが「友情の証明」として機能し、被害を指摘する第三者は「敵」とみなされやすい。結果的に、庇う行為は忠誠心のパフォーマンスと化し、状況の改善を妨げる。</p>
+    <h4>4.3 SNS環境との関係</h4>
+    <p>近年、FDSはSNS上で顕著に可視化されるようになった。特に、加害者が炎上した際に、それを擁護する友人グループが反論・攻撃に転じる構造が数多く観察される。庇う者たちは往々にして、問題行動に目をつぶり、被害者に対して「悪意のない誤解だ」「空気を読んでいない」と非難するなど、二次加害の加担者となる。</p>
+    <p>SNSは、庇う行動がリアルタイムで承認される場でもあり、「共感の連鎖」として擁護言説が拡散されやすい。また、反対意見を「アンチ」として排除するメカニズムも、庇う行動を強化する方向に働く。</p>
+    <h4>4.4 防衛機制と認知的歪み</h4>
+    <p>FDSにも、HDSと同様に防衛機制が確認される。</p>
+    <ul>
+      <li>合理化：「あの人は本当は優しい」「あの行動には理由があった」などの解釈で友人の加害性を打ち消す。</li>
+      <li>否認：被害者の言葉や証拠を意図的に無視し、「そんなことあるはずがない」と一蹴する。</li>
+      <li>同一化：強い友人、弱者ポジションの友人に感情的に同化し、自らの立場と混同する。</li>
+      <li>群れへの同調：グループ内での役割維持や、排除される恐怖によって擁護を選択する。</li>
+    </ul>
+    <p>これらは短期的には庇う者の「関係性維持」や「安心感」をもたらすが、長期的には自己判断能力の低下や、被害への鈍化を招く。</p>
+    <h4>4.5 被害の不可視化と社会的再生産</h4>
+    <p>FDSが引き起こす問題の一つは、被害の不可視化と正当化である。庇う者が加害者の意図を代弁し、被害者の告発を「過敏すぎる」「悪意がないのに」と片づけてしまうことで、加害行為は矮小化され、必要な社会的制裁や修復がなされにくくなる。</p>
+    <p>また、このような庇いの文化が強い環境では、「正しい指摘をする者が孤立する」という風土が生まれ、結果的に組織や集団の倫理性そのものが損なわれる。これにより、庇う者たち自身が将来他者から庇ってもらえない状況を招くという逆説も生じる。</p>
+    <h3>第5章　夫を庇う症候群と友人を庇う症候群の比較分析</h3>
+    <h4>5.1 共通点の検討</h4>
+    <p>「夫を庇う症候群」（HDS）と「友人を庇う症候群」（FDS）は、一見異なる人間関係の中で現れる現象であるが、その心理構造には多くの共通点が存在する。</p>
+    <p>まず、両者に共通するのは、加害者に対する擁護・正当化の行動が、自己の心理的安定や存在意義の維持に深く結びついている点である。庇う対象との関係性を断絶することは、自身のアイデンティティの崩壊や孤立を意味しうるため、本人は無意識のうちに関係維持を優先し、現実の否認や合理化を行う。</p>
+    <p>また、境界線の曖昧化も両者に共通する特徴である。自他の境界が不明瞭になることで、被害と加害の区別がつきにくくなり、加害者の行動を自己の問題として内面化しやすい。</p>
+    <p>さらに、防衛機制の類似性も明確で、否認、合理化、分裂、同一化といった精神分析的防衛機制が両症候群に共通して見られる。</p>
+    <h4>5.2 相違点の検討</h4>
+    <p>一方で、HDSとFDSには以下のような違いも存在する。</p>
+    <ul>
+      <li><b>関係性の性質</b>　HDSは家族という密接で長期的かつ法的な結びつきを背景にしているのに対し、FDSは非公式で比較的流動的な友情関係が多い。従って、HDSは社会的離脱（離婚など）に伴う実質的リスクが高いが、FDSは社会的評価やグループ内の地位がリスクとして作用する。</li>
+      <li><b>文化的・社会的規範の違い</b>　HDSは性別役割や家族の一体性を重視する文化的圧力の影響を受けやすい。一方、FDSは「仲間意識」や「忠誠心」といったグループダイナミクスに基づく規範の支配を受ける。</li>
+      <li><b>被害の認知のされ方</b>　HDSでは被害が身体的・精神的に明確なケースが多いが、FDSは精神的・社会的被害が中心で、より複雑かつ曖昧である。そのためFDSは被害者も周囲も被害の認知が困難な場合が多い。</li>
+    </ul>
+    <h4>5.3 相互影響と連鎖の可能性</h4>
+    <p>また、両症候群は独立した現象ではなく、相互に影響し合う可能性もある。例えば、家庭内でHDSに苦しむ者が、外部の友人関係でFDS的な庇いを行うことにより、社会的な孤立と心理的負担を複合化させるケースが想定される。</p>
+    <p>逆に、FDS的な庇いを経験した者が、パートナーシップにおいても同様の心理構造を持ち込み、HDS的傾向を強めることも考えられる。このように、庇い行動の心理的パターンは人間関係の質を問わず共通の基盤を持ち、連鎖的に再生産される傾向がある。</p>
+
+    <h3>第6章　庇う症候群の相談者に生じるカサンドラ症候群の発生メカニズム</h3>
+    <h4>6.1 カサンドラ症候群の概要</h4>
+    <p>カサンドラ症候群（Cassandra Syndrome）は、精神的に支配的または虐待的な人物と関係する者が、他者に自身の苦しみや真実を訴えても理解されず、逆に孤立や精神的疲弊を深める心理状態を指す。この名称はギリシャ神話の預言者カサンドラに由来し、「真実を語っても信じてもらえない」という特徴がある。</p>
+    <h4>6.2 庇う症候群とカサンドラ症候群の関係</h4>
+    <p>庇う症候群の本人は、しばしば自身の心理的葛藤を外部に相談しようとする。しかし、その相談は通常の被害者とは異なる困難を伴う。</p>
+    <ul>
+      <li><b>相談内容の矛盾と否認</b>　庇う者は自らの中で加害者を擁護する認知と、被害者としての苦悩の間で葛藤しているため、話の内容が一貫せず、外部者には混乱をもたらす。加えて、自らの庇い行動を正当化しようとする言説が交錯し、支援者はどの部分を信じるべきか迷うことが多い。</li>
+      <li><b>第三者の反応と二次的被害</b>　相談を受けた第三者は、加害者の問題性を指摘しようとするが、庇う者はそれを攻撃と感じるため、関係性が悪化しやすい。結果的に、第三者が「理解者であるはずの相談相手」から疎外され、精神的負担を強いられることがある。これがカサンドラ症候群の典型的パターンである。</li>
+    </ul>
+    <h4>6.3 カサンドラ症候群の心理的負荷</h4>
+    <p>カサンドラ症候群に陥った者は、</p>
+    <ul>
+      <li>相談内容の矛盾に戸惑い、</li>
+      <li>庇う者の否認や攻撃的反応に疲弊し、</li>
+      <li>自身の支援努力が報われない無力感に苛まれる。</li>
+    </ul>
+    <p>これにより、情緒不安定、不眠、抑うつ、不安障害などの精神症状を発症しやすい。</p>
+    <h4>6.4 庇う症候群者の相談とカサンドラ症候群の連鎖</h4>
+    <p>HDS・FDSいずれの庇う症候群においても、本人が他者に相談を求める際にカサンドラ症候群のリスクが伴う。この連鎖は、</p>
+    <ol>
+      <li>庇う者の矛盾した言動による相談内容の困難さ、</li>
+      <li>相談者の理解不足や感情的疲弊、</li>
+      <li>相談者の離脱・孤立、</li>
+    </ol>
+    <p>を生み、庇う者の孤立と心理的負荷の増加を加速する。</p>
+    <h4>6.5 支援における配慮点</h4>
+    <p>この複雑な連鎖を断ち切るためには、</p>
+    <ul>
+      <li>相談者に対しても心理的ケアと教育を行い、</li>
+      <li>庇う者の心理構造や防衛機制に対する理解を深め、</li>
+      <li>多角的かつ長期的な支援体制を構築することが不可欠である。</li>
+    </ul>
+    <p>また、第三者が無理に「真実を暴く」姿勢をとるのではなく、庇う者が自らのペースで心理的解放を図れる環境づくりが重要である。</p>
+    <h3>第7章　支援・介入の方法論</h3>
+    <h4>7.1 庇う症候群への支援の基本姿勢</h4>
+    <p>夫を庇う症候群（HDS）および友人を庇う症候群（FDS）に対する支援は、庇う者の心理的防衛機制や関係性の特殊性を理解しつつ、本人のペースに配慮した段階的アプローチが求められる。強制的な「真実の告知」や「離脱の促進」は、逆効果となる場合が多いため慎重を要する。</p>
+    <h4>7.2 心理教育と自己認識の促進</h4>
+    <p>まずは庇う行動の背景にある心理構造、防衛機制について、本人が自覚的になるための心理教育が効果的である。これは専門家によるカウンセリングやグループワークを通じて、以下を目指す。</p>
+    <ul>
+      <li>自己の感情・行動パターンの認識</li>
+      <li>健全な境界線の確立</li>
+      <li>加害者の問題性と被害の実態の理解</li>
+    </ul>
+    <h4>7.3 支援者の心理的ケア</h4>
+    <p>前章で述べたように、庇う者の相談を受ける第三者はカサンドラ症候群のリスクがあるため、支援者自身も心理的負担を軽減するサポート体制が不可欠である。スーパービジョンやピアサポート、定期的な休息の確保などが推奨される。</p>
+    <h4>7.4 多職種連携による包括的支援</h4>
+    <p>心理カウンセラー、ソーシャルワーカー、医療機関、法的支援機関など、多様な専門家が連携し、庇う者の安全確保と心理的回復を支える体制づくりが望ましい。特にHDSにおいては、DV防止法や離婚相談などの法的サポートと心理的支援の連携が鍵となる。</p>
+    <h4>7.5 社会的環境の改善</h4>
+    <p>加えて、庇う症候群が生まれやすい社会的・文化的背景を改善する取り組みも重要である。ジェンダー平等の促進、被害者支援の普及、問題を指摘しやすい職場やコミュニティ文化の醸成などが含まれる。</p>
+
+    <h3>第8章　結論・今後の課題</h3>
+    <h4>8.1 まとめ</h4>
+    <p>本稿では、「夫を庇う症候群」と「友人を庇う症候群」という二つの心理的擁護行動を比較・分析し、それらが生み出す被害の複雑性、さらに相談者に生じるカサンドラ症候群の連鎖について考察した。両症候群は、防衛機制や認知の歪みによって、加害者の行動を正当化し、被害の可視化を阻害する共通の心理構造を持つ。また、これらの庇い行動の相談は第三者に大きな心理的負担を強いるため、包括的な支援体制の構築が急務である。</p>
+    <h4>8.2 今後の課題</h4>
+    <ul>
+      <li>庇う症候群の心理的メカニズムのさらなる解明と客観的評価尺度の開発</li>
+      <li>カサンドラ症候群の予防と支援策の具体化</li>
+      <li>支援者の心理的負担軽減のための体制整備</li>
+      <li>社会文化的背景の変革を促す啓発活動と政策立案</li>
+    </ul>
+    <p>今後の研究と実践を通じて、庇う症候群に苦しむ者とその周囲が健全な関係性を築き、心身の健康を回復できる社会の実現を目指す。</p>
+  </div>
+
+  <h2 class="sec serif" id="tokushitsu">研究の特色</h2>
+  <h3 class="sub">定義を確定させない姿勢</h3>
+  <p>P-001 は結論において、「正常の定義を確定させること自体が、新たな許可範囲の発行になりかねない」として定義の提示を避け、観測の継続の提案をもって閉じている。P-003 は査定不能の記録の蓄積自体を将来の研究の原資料と位置づけ、P-006 は生命の帰属先の断定を避けて議論の継続を提案した。このように、同研究所の論文は結論を閉じることよりも、観測と記録を次へ引き継ぐことに重心を置く傾向がある<sup class="ref"><a href="#cite-1">[1]</a></sup><sup class="ref"><a href="#cite-2">[2]</a></sup><sup class="ref"><a href="#cite-6">[6]</a></sup>。</p>
+  <h3 class="sub">「不能」「未定義」「空白」の扱い</h3>
+  <p>査定不能（P-003）、未定義（P-004）、署名欄の空白（P-002、P-003）など、通常は欠陥や未完成として処理される状態を、同研究所は欠陥ではなく「体系の外部を示す証拠」あるいは「存在の様式の一つ」として記述する。この扱いは判例にも共通しており、会計処理不能事件判決は「処理できないこと」と「存在しないこと」を明確に区別した<sup class="ref"><a href="#cite-9">[9]</a></sup>。</p>
+  <h3 class="sub">査読と議論の公開</h3>
+  <p>論文アーカイブでは、査読コメント、部門内外からの反論、読者コメントが本文とあわせて公開されている。却下された論文についても、却下理由書と引用者による反論が併記される。この公開方針により、論文の評価が確定した結論としてではなく、継続中の議論として提示されている<sup class="ref"><a href="#cite-5">[5]</a></sup>。</p>
+
+  <h2 class="sec serif" id="hihan">批判と論争</h2>
+  <ul class="plain">
+    <li><b>「契約」モデルの主体の曖昧さ</b> ― P-002 に対し、歴史学の立場から「サイクルの担い手が入れ替わっても構造が維持される点には同意するが、『契約』と呼ぶと主体が曖昧になる。維持の仕組みそのものを名指すべきではないか」との反論が寄せられた。これに対し同論文は、「仕組み」と呼べば人は仕組みの外側に立つことができるが、観測された実態では外側に立つ者はいなかった、として「契約」の語を残す理由を本文中で説明している<sup class="ref"><a href="#cite-1">[1]</a></sup>。</li>
+    <li><b>許可範囲の主客逆転論</b> ― P-001 に対し、正常性研究部門の若手研究員から「市民は範囲を『推測』しているのではない。範囲のほうが市民の行動を後から追認している。主客が逆ではないか」との反論があり、次号での反論論文の提出が予告されている<sup class="ref"><a href="#cite-1">[1]</a></sup>。</li>
+    <li><b>「査定不能」か「査定回避」か</b> ― P-003 に対し、会計の立場から「査定不能なのではない。査定した瞬間に何かが壊れることを市場が経験的に知っているだけではないか」との反論があった。同論文はこの区別を受け入れたうえで、「壊れるのは金額ではなく行為の種類である」として「不能」の語を維持した<sup class="ref"><a href="#cite-2">[2]</a></sup>。</li>
+    <li><b>量子論の援用への留保</b> ― 意識・倫理研究部門の2論文については、査読者から「量子論の援用は比喩の範囲を超えないよう、用語の定義をさらに厳密にされたい」「量子もつれを意識間の結合の『モデル』とする表現には慎重さが要る」との指摘があり、また神学の立場からは、アガペーとエロスを同一の「共鳴」の語で束ねる点への留保が示されている<sup class="ref"><a href="#cite-3">[3]</a></sup>。</li>
+    <li><b>判例における多数意見への批判</b> ― 自分らしさ許可範囲逸脱事件では、反対意見（裁判官・余白）が多数意見を「判断の放棄」と評し、契約自動更新解約拒絶事件では、反対意見（裁判官・再建）が「読んでも解約することができない契約は、そもそも契約ではない。それは、契約の外形を備えた天候である」と述べた<sup class="ref"><a href="#cite-7">[7]</a></sup><sup class="ref"><a href="#cite-8">[8]</a></sup>。</li>
+  </ul>
+
+  <h2 class="sec serif" id="kanren">関連機関</h2>
+  <ul class="plain">
+    <li><b>社会適応管理局</b> ― 「自分らしく生きてください。許可された範囲内で」との通知を発した行政機関。許可範囲の明示請求に対しては「各位におかれましてご推察の上、適宜ご対応いただきたく存じます」と回答した（自分らしさ許可範囲逸脱事件）。</li>
+    <li><b>人間資本銀行</b> ― 信頼・親密さ等を価格に換算する会計システムを運用する銀行。無条件の贈与の資産計上をめぐり訴訟を提起し、敗訴した（無条件の愛 会計処理不能事件）。</li>
+    <li><b>文明維持契約の運営側</b> ― 平和の維持、経済の成長、戦争の遂行、戦後の再建等を内容とする文明維持契約の運営主体。解約の受付を行っておらず、要約版「だいたい今まで通り」のみを提示してきたことが判例で認定された（契約自動更新解約拒絶事件）。</li>
+    <li><b>最高存在裁判所／人類経営高等裁判所／人間担保裁判所</b> ― 架空判例データベースに判決が登録されている裁判所。それぞれ大法廷、契約更新部、会計処理不能部が上記の判決を下した。</li>
+  </ul>
+
+  <h2 class="sec serif" id="shukyak">出典</h2>
+  <ol class="refs">
+    <li id="cite-1"><a class="back" href="#ref-1">↑</a> 解法研究所 正常性研究部門「正常の定義に関する一考察 ― 許可範囲内における「自分らしさ」の運用実態」『解法研究所紀要』第1号、2026年／人類経営観測部門「人類は契約を更新し続けている ― 戦争・平和・破壊・再建サイクルの自動継続性について」同号、2026年。</li>
+    <li id="cite-2"><a class="back" href="#ref-1">↑</a> 解法研究所 人間資本観測部門「愛は法定通貨たり得るか ― 人間関係の資産化と査定不能領域の検討」『解法研究所紀要』第2号、2026年。</li>
+    <li id="cite-3"><a class="back" href="#ref-1">↑</a> 解法研究所 意識・倫理研究部門「アストラル次元における性愛行為は浮気か？」『解法研究所紀要』第3号、2026年／同部門「ヘミシンクを用いた幽体離脱におけるアストラルセックスの学際的検討と定性的実体験分析」同号、2026年。</li>
+    <li id="cite-4"><a class="back" href="#ref-1">↑</a> 解法研究所 存在登録部門「検索結果0件の存在論 ― 誰もあなたの存在を知らないとき、あなたは存在しているのか」掲載誌未定（査読中）、2026年。</li>
+    <li id="cite-5"><a class="back" href="#ref-5">↑</a> 解法研究所 生活基盤観測部門「人生の所有権に関する覚書 ― サブスクリプション化する生活と自動更新される存在」未掲載（査読却下、論文アーカイブ収録）、2026年。</li>
+    <li id="cite-6"><a class="back" href="#ref-6">↑</a> 解法研究所 福祉管理観測部門「善意による管理の限界 ― 生命はあまりにも貴重であるがゆえに」掲載誌未定（査読中）、2026年。</li>
+    <li id="cite-7"><a class="back" href="#ref-7">↑</a> 最高存在裁判所大法廷「自分らしさ許可範囲逸脱事件」最判 令和404年4月4日、令和404年（オ）第404号。</li>
+    <li id="cite-8"><a class="back" href="#ref-8">↑</a> 人類経営高等裁判所契約更新部「契約自動更新解約拒絶事件」高判 令和404年9月9日、令和404年（ネ）第909号。</li>
+    <li id="cite-9"><a class="back" href="#ref-9">↑</a> 人間担保裁判所会計処理不能部「無条件の愛 会計処理不能事件」地判 令和404年2月14日、令和404年（ワ）第214号。</li>
+    <li id="cite-10"><a class="back" href="#ref-10">↑</a> 作者による述懐（2026年12月）。論文・判例の成立背景、執筆と配布の経緯、サイト構築の動機、「お守りとしてのハグ」、形式の選択と「ドラマ」、論文と判例の境目、沈黙と音楽による解決、作者の性質についての作者自身の説明による。</li>
+    <li id="cite-11"><a class="back" href="#ref-1">↑</a> 解法研究所 論文アーカイブ収録論文 P-009 - P-064『解法研究所紀要』第4号 - 第31号、2026年。</li>
+    <li id="cite-12"><a class="back" href="#ref-12">↑</a> 最高存在裁判所大法廷「不貞関係における感情操作と責任帰属の再構成」最判 令和404年12月29日、令和404年（オ）第405号。</li>
+    <li id="cite-13"><a class="back" href="#ref-13">↑</a> 東京地方裁判所「関係的言語暴力による人格破壊事件」東京地判 令和X年、令和X年（ワ）第XXXX号。</li>
+    <li id="cite-14"><a class="back" href="#ref-14">↑</a> 作者による述懐（2026年12月31日）。初めて置いた「ボム」のきっかけとなった相談の経緯と、論文「庇う関係の心理構造に関する研究」（全8章）の全文は、同日に作者から送付されたものによる。当事者を特定できる情報は含まれていない。</li>
+    <li id="cite-15"><a class="back" href="#ref-15">↑</a> 作者による述懐（2026年12月31日）。「お山の大将」の論文について、限界集落の村に1週間ほど滞在して村民たちと対話し続けたこと、および「お山の大将」「虎の威を借る狐」のイメージがアート業界やヒップホップ業界で受けたストレスの答え合わせに由来することについての作者自身の説明による。村や村民を特定できる情報は含まれていない。</li>
+    <li id="cite-16"><a class="back" href="#ref-16">↑</a> 「解法研究所」という名称の読み解き（2026年12月31日）。「解決」ではなく「解法」であること、「解く」という働きと「法」（方法／法律）の両義性、「研究所」という機関の形が作者の顔を消し解法だけを残すことについての説明による。</li>
+    <li id="cite-17"><a class="back" href="#ref-17">↑</a> 作者による述懐（2026年12月31日）。論文「対話を殺すスピリチュアル：自己矛盾から逃避する老年的自己愛による言語的暴力の構造」が、カルト宗教施設に偽名で参加し、その中で気に入られた老人の家まで訪れ、その娘や孫への影響などを踏まえて書かれた作品であることについての作者自身の説明による。施設や当事者を特定できる情報は含まれていない。</li>
+    <li id="cite-18"><a class="back" href="#ref-18">↑</a> 作者による述懐（2026年12月31日）。「毒性養育環境によるエピジェネティック変容」を主題とする論文が、作者の自作のSF小説におけるトリックの伏線を回収するために作られたものであり、論文はそのまま小説に挿入してあることについての作者自身の説明による。</li>
+    <li id="cite-19"><a class="back" href="#ref-19">↑</a> 作者による述懐（2026年12月31日）。抽象崩壊とSIDDを主題とする論文の素材となった現場が、5つのセミナーや勉強会や討論会などの複合であることについての作者自身の説明による。各会合や当事者を特定できる情報は含まれていない。</li>
+  </ol>
+
+  <h2 class="sec serif" id="gaibu">外部リンク</h2>
+  <ul class="plain">
+    <li><a href="../speculative404-jia-kong-lun-wen/" target="_blank" rel="noopener">解法研究所 論文アーカイブ</a> ― 論文64本の本文・査読コメント・議論</li>
+    <li><a href="../speculative404-jia-kong-pan-li/" target="_blank" rel="noopener">解法研究所 架空判例データベース</a> ― 登録判例5件の全文（主文・事実・理由・反対意見・補足意見）</li>
+  </ul>
+
+  <div class="categories">カテゴリ： 架空の研究機関 ｜ 解法研究所 ｜ 解法研究所紀要</div>
+
+  <footer class="fine">
+    <p>本ページは、Nullpedia（ヌルペディア）の記事の体裁を模して作成された架空の記事であり、実在の研究機関・裁判所・判例とは関係ありません。記述内容は、解法研究所の論文アーカイブ（論文64本）および架空判例データベース（判例5件）に掲載された架空の資料に基づいています。</p>
+  </footer>
+
+</main>
+</body>
+</html>
